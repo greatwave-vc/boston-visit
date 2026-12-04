@@ -271,7 +271,7 @@ button.card:active { transform: scale(.985); }
 .card.numbered .ltags { grid-column: 2 / -1; }
 .meta .ltag { font-size: 12px; }
 
-/* Route map: an inline SVG drawn from MAP. Its colors follow the page theme */
+/* Route map: an inline SVG drawn from MAP. The overview above it is drawn from MAP_OVER. Colors follow the page theme */
 :root { --map-water: #DAE6EE; --map-land: #F6F3E9; --map-shore: #B7CAD8; --map-park: #CDE1C1; --map-bld: #E7E0CE; --map-street: #DED7C5; --map-street-major: #D2C9B3;
   --map-walk: #0F2440; --map-ferry: #396B8C; --map-label: #334155; --map-water-label: #6C8FA9;
   --map-pin: #0F2440; --map-pin-ring: #FFFFFF; --map-pin-text: #FFFFFF; --map-pin-hover: #396B8C; }
@@ -285,6 +285,8 @@ button.card:active { transform: scale(.985); }
   --map-pin: #FFFFFF; --map-pin-ring: #0F2440; --map-pin-text: #0F2440; --map-pin-hover: #B4C9D8; }
 .rmap { margin: 6px 0 16px; }
 .rmap-frame { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; background: var(--map-water); box-shadow: var(--shadow-xs); }
+.rmap-cap { margin: 0 0 5px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text-muted); }
+.rmap-frame + .rmap-cap { margin-top: 12px; }
 .rmap-svg { display: block; width: 100%; height: auto; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .rmap-svg text { font-family: var(--font-display); }
 :root[lang="ja"] .rmap-svg .m-lbl.ja { font-family: var(--font-ja); }
@@ -302,6 +304,12 @@ button.card:active { transform: scale(.985); }
 :root[lang="en"] .m-lbl.water { letter-spacing: .05em; }
 .m-lbl.small { font-size: 16px; fill: var(--map-water-label); stroke: none; }
 .m-lbl.area { font-size: 19px; font-weight: 500; letter-spacing: .06em; opacity: .82; }
+/* Overview: land is the background, water is one path, and a frame marks the area of the route map */
+.m-oland { fill: var(--map-land); }
+.m-owater { fill: var(--map-water); fill-rule: evenodd; stroke: var(--map-shore); stroke-width: 1.2; stroke-linejoin: round; }
+.m-frame { fill: var(--map-land); fill-opacity: .6; stroke: var(--map-walk); stroke-width: 2.6; stroke-linejoin: round; }
+.m-lbl.frame { font-size: 24px; font-weight: 700; }
+.m-lbl.sub { font-size: 16px; font-weight: 500; }
 .m-scale { fill: none; stroke: var(--map-water-label); stroke-width: 2; }
 .m-north { fill: var(--map-water-label); }
 .m-pin { cursor: pointer; outline: none; }
@@ -318,6 +326,8 @@ button.card:active { transform: scale(.985); }
 .rmap-note + .rmap-note { margin-top: 1px; }
 .rmap-credit { margin: 3px 0 0; font-size: 12px; overflow-wrap: anywhere; word-break: normal; }
 .rmap-credit a { display: inline-block; line-height: 1.25; padding-top: 10px; margin-top: -10px; }
+.rmap-credit .cr { white-space: nowrap; }
+@media (max-width: 300px) { .rmap-credit .cr { white-space: normal; } }
 /* Stop numbers under the time: the same numbers as the pins on the route map */
 .item .time .nums { display: flex; gap: 4px; margin-top: 6px; }
 .nb { width: 20px; height: 20px; border-radius: 50%; background: var(--map-pin); color: var(--map-pin-text); font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0; display: flex; align-items: center; justify-content: center; flex: none; }
@@ -394,8 +404,9 @@ button.card:active { transform: scale(.985); }
    6. Change the date in UI.updated in both languages.
    7. GUIDE holds the background of each place: key facts, topic notes, history and sources. Add a fact only with its source.
    8. DAYS.d0 is the day before the visit, d1 is December 9 and d2 is December 10.
-   9. The route map is drawn from MAP. A place in ROUTE gets a pin when MAP.pins holds its position.
-      The numbers under a time in the schedule are the same numbers as the pins.
+   9. Two maps share one figure. The overview is drawn from MAP_OVER (the whole day) and the route map from MAP
+      (the morning walk). A place in ROUTE gets a pin on the map whose pins list holds its position.
+      Stop 1 is the hotel. The numbers under a time in the schedule are the same numbers as the pins.
   10. A schedule row can carry alt, a second possible time shown under the first with "or", and list, the stop's number in our deck
       ボストン視察先候補 (October 2026). A place takes lists, one or more of those numbers. LIST holds the stop name
       for each number, worded as in the deck. The tag shows the two-digit number, then the name.
@@ -421,7 +432,7 @@ var UI = {
     routeLede: `名称を押すと、概要、品川との関係、くわしい解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     or: `または`,
     passby: `道中で通る場所`,
-    passbyLede: `順路の番号のない場所。出発地、歩いて通る場所、昼食会場など`,
+    passbyLede: `順路の番号のない場所。歩いて通る場所、昼食会場など`,
     placesLede: `各見学先について、品川との関係、現地で見る点、開発の基礎情報、歴史、出典を掲載`,
     themeLede: `「テーマ3」などは、12月にお送りした資料の7つのテーマの番号`,
     themeWord: `テーマ`,
@@ -445,13 +456,24 @@ var UI = {
     mapWalk: `徒歩（順路の目安）`,
     mapFerry: `フェリー`,
     mapNote: `番号を押すと、その見学先の解説を表示`,
-    mapNote2: `地図は午前の順路。午後のオールストン、GSD、夕食の会場は範囲外`,
+    mapNote2: `車での移動の線は省略`,
     mapCredit: `地図データ：`,
     mapCreditSep: `、`,
     mapHarbor: `ボストン港`,
     mapStation: `サウス・|ステーション`,
     mapLunch: `昼食`,
     mapSeaport: `シーポート地区`,
+    mapOverAria: `12月9日に訪れる場所の全体図`,
+    mapOverCap: `12月9日の全体図`,
+    mapCap: `午前の順路（全体図の枠内を拡大）`,
+    mapHotel: `ホテル`,
+    mapDinner: `夕食`,
+    mapCambridge: `ケンブリッジ`,
+    mapAllston: `オールストン`,
+    mapBoston: `ボストン`,
+    mapRiver: `チャールズ川`,
+    mapTo: `から`,
+    mapFrame: `下の地図`,
     background: `背景知識`,
     bgLede: `当日の見学先の多くに共通する、ボストンの3つの背景`,
     copy: `住所をコピー`,
@@ -470,7 +492,7 @@ var UI = {
     routeLede: `Tap a name for what it is, why it matters for Shinagawa, and the background. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     or: `or`,
     passby: `Along the way`,
-    passbyLede: `Places without a route number: the start, places the group walks past and the lunch venue.`,
+    passbyLede: `Places without a route number: places the group walks past and the lunch venue.`,
     placesLede: `For each stop: what Shinagawa can take from it, what to look for, developer facts, history and sources.`,
     themeLede: `Theme numbers refer to the seven themes of the deck sent in December.`,
     themeWord: `Theme `,
@@ -494,13 +516,24 @@ var UI = {
     mapWalk: `On foot (approximate route)`,
     mapFerry: `Ferry`,
     mapNote: `Tap a number to open that stop.`,
-    mapNote2: `The map shows the morning route. Allston, GSD and the dinner venue are outside it.`,
+    mapNote2: `Car trips are not drawn.`,
     mapCredit: `Map data: `,
     mapCreditSep: `, `,
     mapHarbor: `Boston Harbor`,
     mapStation: `South|Station`,
     mapLunch: `Lunch`,
     mapSeaport: `Seaport`,
+    mapOverAria: `Overview map of the places visited on December 9`,
+    mapOverCap: `Overview of December 9`,
+    mapCap: `Morning walking route (the framed area, enlarged)`,
+    mapHotel: `Hotel`,
+    mapDinner: `Dinner`,
+    mapCambridge: `Cambridge`,
+    mapAllston: `Allston`,
+    mapBoston: `Boston`,
+    mapRiver: `Charles River`,
+    mapTo: ` to `,
+    mapFrame: `map below`,
     background: `Background`,
     bgLede: `Three pieces of Boston background that explain most of the stops.`,
     copy: `Copy address`,
@@ -562,10 +595,9 @@ var DAYS = {
     map: true,
     items: [
       { time: { ja: `8:20`, en: `8:20 AM` },
-        title: { ja: `チャールズ・ホテルの|ロビーに集合`, en: `Meet in The Charles Hotel lobby` },
+        links: [{ id: 'charles-square', label: { ja: `チャールズ・ホテルの|ロビーに集合`, en: `Meet in The Charles Hotel lobby` } }],
         detail: { ja: `出発の前に、ホテルのある複合施設「チャールズ・スクエア」の中庭を約5分見学`,
-                  en: `First, about 5 minutes in the courtyard of Charles Square, the complex the hotel belongs to.` },
-        link: { id: 'charles-square', label: { ja: `チャールズ・スクエアの解説`, en: `About Charles Square` } } },
+                  en: `First, about 5 minutes in the courtyard of Charles Square, the complex the hotel belongs to.` } },
       { time: { ja: `8:30`, en: `8:30 AM` },
         title: { ja: `チャールズ・ホテルを出発`, en: `Leave The Charles Hotel` },
         detail: { ja: `車2台で、水族館近くの船着き場（セントラル・ワーフ）へ`, en: `Two cars to Central Wharf, the ferry landing by the Aquarium.` } },
@@ -685,7 +717,7 @@ var P = {
                   `On the 10th, the fall studio's final review is held here. The dinner discussion follows at the Harvard Faculty Club`] }
   },
   'ferry': {
-    n: 1, lists: [4],
+    n: 2, lists: [4],
     time: { ja: `9:10発`, en: `9:10 AM` },
     name: { ja: `港内フェリー|（ハーバー・ループ）`, en: `Harbor Loop ferry` },
     short: { ja: `港内フェリー`, en: `Harbor Loop ferry` },
@@ -706,7 +738,7 @@ var P = {
                   `On-call water taxis, at about $20 per person, also run all year`] }
   },
   'fish-pier': {
-    n: 2, lists: [8],
+    n: 3, lists: [8],
     time: { ja: `9:25頃から9:50頃`, en: `about 9:25 to 9:50 AM` },
     short: { ja: `フィッシュ・ピア`, en: `Fish Pier` },
     name: { ja: `フリン海事産業パークと|フィッシュ・ピア`, en: `Flynn Marine Park and Fish Pier` },
@@ -736,7 +768,7 @@ var P = {
                   `A public waterfront path, the Harborwalk, is required by state law`] }
   },
   'fort-point': {
-    n: 3, lists: [7, 1],
+    n: 4, lists: [7, 1],
     time: { ja: `10:15頃から11:10頃`, en: `about 10:15 to 11:10 AM` },
     name: { ja: `フォート・ポイント水路と|サウス・ステーション・|タワー`, en: `Fort Point Channel and South Station Tower` },
     short: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` },
@@ -753,7 +785,7 @@ var P = {
                   `South Station Tower, by Hines, is 51 floors built over 13 tracks. The group sees it from inside the station`] }
   },
   'greenway': {
-    n: 4, lists: [5],
+    n: 5, lists: [5],
     time: { ja: `11:10頃から11:45頃`, en: `about 11:10 to 11:45 AM` },
     name: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
     short: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
@@ -770,7 +802,7 @@ var P = {
                   `Run by a nonprofit on donations, a charge on neighboring property owners (about $1.6M in 2025), earned income and public money`] }
   },
   'markets': {
-    n: 5, lists: [6],
+    n: 6, lists: [6],
     time: { ja: `11:45頃から12:15頃`, en: `about 11:45 AM to 12:15 PM` },
     name: { ja: `クインシー・マーケット`, en: `Quincy Market` },
     alt: { ja: `Quincy Market`, en: `` },
@@ -801,7 +833,7 @@ var P = {
                   `Parking fees repay the building cost and pay for the park's upkeep`] }
   },
   'allston': {
-    n: 6, lists: [9],
+    n: 7, lists: [9],
     time: { ja: `14:30頃から15:00頃`, en: `about 2:30 to 3:00 PM` },
     name: { ja: `ハーバード大学の|キャンパス`, en: `Harvard campus` },
     short: { ja: `ハーバード大学の|新研究キャンパス`, en: `Harvard's Enterprise Research Campus` },
@@ -818,14 +850,17 @@ var P = {
   }
 };
 var GUIDED = ['gsd'];
-var ROUTE = ['ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston'];
-var PASSBY = ['charles-square', 'seaport', 'boston-public-market', 'post-office-square', 'winthrop-center'];
+var ROUTE = ['charles-square', 'ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston'];
+var PASSBY = ['seaport', 'boston-public-market', 'post-office-square', 'winthrop-center'];
 
 /* ---------- Route map data ----------
    Made by scripts/map_make.py. Land: City of Boston neighborhood boundaries (Boston Redevelopment Authority).
    Streets, parks, landmark buildings and the Harbor Loop ferry line: OpenStreetMap, December 3, 2026.
    Map units: 720 wide, 506 high, north up, about 3.1 m per unit. To move a pin, change its x and y in pins.
-   walk is the dotted walking line; it follows streets and shows the order of the stops, not an exact path. */
+   walk is the dotted walking line; it follows streets and shows the order of the stops, not an exact path.
+   MAP_OVER, the overview, is made by scripts/ov_make.py. Water: the Charles River from the City of Cambridge
+   water bodies layer, the harbor from the City of Boston neighborhood polygons. Places: OpenStreetMap, December 4, 2026.
+   Map units: 720 wide, 320 high, north up, about 12 m per unit. frame is the area of the route map. */
 /* MAP-DATA-START */
 var MAP = {
   w: 720,
@@ -841,6 +876,17 @@ var MAP = {
   pins: { 'ferry': [367, 119], 'fish-pier': [637, 411], 'fort-point': [334, 364], 'greenway': [299, 208], 'markets': [203, 71] },
   arrive: [581, 423],
   lunch: [157, 270]
+};
+var MAP_OVER = {
+  w: 720,
+  h: 320,
+  scale: 83.4,
+  water: 'M521,107L520,102L521,100L527,94L528,92L531,91L529,87L529,86L534,84L545,91L555,85L555,83L544,77L545,76L550,72L564,81L568,81L568,79L563,74L563,72L557,64L557,63L559,63L565,71L567,71L568,69L570,70L572,70L575,73L576,73L576,72L566,60L565,58L566,57L568,58L581,73L582,73L587,69L597,81L599,80L599,79L589,67L593,63L592,61L593,57L594,57L604,68L605,68L606,66L593,49L595,47L597,48L600,46L604,50L606,49L598,41L600,35L604,28L602,24L602,23L604,23L612,32L613,33L614,31L610,12L605,10L597,9L592,9L590,10L583,7L583,6L587,-1L590,0L592,1L613,5L613,5L615,-6L651,-6L652,-3L653,0L654,5L655,7L655,11L657,13L653,15L646,16L646,19L647,21L646,23L647,24L650,24L652,28L655,29L655,30L652,30L652,32L657,33L657,36L658,38L657,43L651,42L650,43L653,45L653,51L655,53L656,56L658,59L655,63L652,65L651,69L647,74L641,71L638,71L635,69L633,69L633,70L639,74L637,78L639,80L636,81L634,80L633,81L633,82L635,84L635,85L633,85L632,86L633,88L632,92L634,93L636,92L638,94L636,99L636,100L639,100L644,103L644,106L646,107L647,110L650,109L651,110L646,123L647,124L651,121L653,122L650,130L655,132L661,136L653,148L654,150L661,154L670,142L673,142L679,147L682,146L684,143L690,148L685,158L683,162L684,164L685,163L692,150L696,152L698,152L701,154L705,153L706,157L709,159L710,164L720,165L721,160L723,159L726,162L726,283L719,280L708,299L707,299L702,295L712,276L711,275L709,276L707,275L707,273L706,272L695,291L689,290L685,297L684,298L682,297L681,294L674,290L687,266L687,265L682,262L680,262L667,287L666,287L660,284L674,258L674,257L666,253L665,253L651,279L650,279L647,277L648,274L645,272L658,248L655,247L650,255L645,253L642,255L635,251L640,240L640,239L631,235L622,235L614,238L607,245L565,321L563,322L552,322L543,325L543,323L555,318L558,311L558,309L561,307L583,261L582,258L584,255L586,255L591,245L589,241L591,240L593,240L595,236L599,228L597,226L598,222L603,221L602,219L599,218L604,215L603,213L600,214L599,214L599,212L601,211L601,206L600,205L596,206L595,201L600,200L602,202L606,202L608,199L608,195L607,194L593,197L592,196L592,194L613,190L613,185L612,184L604,187L601,184L599,183L594,184L592,183L592,173L594,172L600,174L602,177L606,176L607,173L612,171L611,170L603,171L592,166L592,163L594,162L603,166L604,164L604,159L608,160L609,159L608,157L606,157L604,158L599,157L599,155L601,154L602,148L599,146L591,144L592,142L605,144L606,143L605,141L599,140L599,137L597,136L597,134L602,134L603,133L603,131L600,130L603,129L603,127L595,128L595,127L595,126L601,124L599,118L597,118L591,123L588,120L597,110L596,108L595,108L589,115L588,115L586,113L587,110L583,107L585,102L584,101L578,109L575,108L573,109L563,107L553,107L547,109L541,116L537,117L537,119L535,120L533,118L524,124L523,122L522,116L525,108L524,107ZM-6,144L-6,132L-3,128L8,118L14,117L21,112L26,108L31,102L32,97L31,92L23,79L24,71L28,66L32,62L40,58L45,57L55,58L61,60L70,67L80,77L85,85L90,97L97,104L99,105L106,103L121,102L129,105L136,111L142,123L143,130L143,141L142,150L143,152L143,178L144,180L146,198L143,216L146,223L147,233L152,239L163,246L181,254L189,255L193,253L198,252L201,253L205,252L222,252L230,250L245,243L253,241L264,237L336,204L338,204L341,202L391,179L399,178L400,176L403,175L404,173L403,172L401,171L400,168L385,167L378,164L378,163L379,162L394,165L404,165L438,118L438,117L434,114L423,107L420,109L418,108L416,105L418,103L423,103L446,119L447,121L449,122L451,122L455,125L456,127L455,129L459,132L466,122L447,109L447,107L450,105L452,105L462,111L464,109L465,113L467,114L469,114L470,110L479,105L480,103L483,104L484,102L486,103L488,104L490,105L491,103L494,103L495,101L499,103L516,103L518,110L516,112L517,115L516,116L513,116L504,113L495,108L494,108L493,109L496,112L495,113L492,113L484,115L473,121L471,125L467,124L458,136L459,138L457,144L454,143L449,145L445,147L442,150L440,154L439,168L439,172L439,189L437,196L438,198L439,201L436,209L435,211L432,212L427,223L425,223L425,220L428,217L427,215L424,216L420,222L416,224L407,227L361,244L356,249L357,251L357,252L332,261L309,265L303,268L301,268L292,273L286,272L277,273L268,272L258,268L251,267L228,269L207,267L194,263L187,263L181,262L167,262L158,259L139,244L133,237L130,228L132,214L137,196L135,182L137,180L135,177L134,160L135,151L134,147L134,143L133,129L128,115L127,114L123,114L121,113L105,115L98,113L93,109L89,109L83,106L74,90L72,82L70,77L62,69L56,65L49,64L42,65L36,67L32,70L30,73L31,77L32,80L37,87L40,93L41,99L40,104L39,107L27,118L5,130ZM488,92L487,91L486,88L483,85L483,84L484,84L490,91L491,95L493,97L493,98L492,98ZM387,237L402,232L404,231L407,233L407,234L394,238L387,242L386,241ZM360,250L362,247L378,241L380,241L383,242L381,246L364,252L362,252Z',
+  walk: 'M102,166L104,153L112,134L127,115L133,108L130,103L120,99L109,100L99,100L96,74M96,74L124,66L140,57L159,43',
+  frame: [511.5, 169.5, 187.2, 131.5],
+  pins: { 'charles-square': [96, 74], 'allston': [102, 166] },
+  gsd: [159, 43],
+  dinner: [479, 273]
 };
 /* MAP-DATA-END */
 
@@ -1532,10 +1578,10 @@ var STOPS = {
            en: `See where the Shinagawa studio worked, ahead of tomorrow's review.` }
   },
   'charles-square': {
-    pass: true, themes: [3, 7],
-    name: { ja: `チャールズ・スクエア`, en: `Charles Square` },
-    alt: { ja: `Charles Square / The Charles Hotel`, en: `` },
-    sub: { ja: `宿泊先のチャールズ・ホテルを含む、1985年開業の複合開発`, en: `The 1985 mixed-use complex that includes The Charles Hotel.` },
+    n: 1, themes: [3, 7],
+    name: { ja: `チャールズ・ホテル|（チャールズ・スクエア）`, en: `The Charles Hotel (Charles Square)` },
+    alt: { ja: `The Charles Hotel / Charles Square`, en: `` },
+    sub: { ja: `宿泊先のホテルを含む、1985年開業の複合開発`, en: `The 1985 mixed-use complex that includes the hotel.` },
     plan: { ja: `出発の前に、中庭を約5分見学`, en: `About 5 minutes in the courtyard before leaving.` },
     addr: `One Bennett Street, Cambridge, MA 02138`,
     maps: [{ q: `Charles Square, One Bennett Street, Cambridge, MA 02138` }],
@@ -1932,14 +1978,64 @@ function nameHtml(p) {
 }
 
 /* ---------- Route map ----------
-   Drawn from MAP: land, parks, streets, the ferry line, the walking line, and one pin for each place in ROUTE.
-   A pin opens that place's page. Its position is in MAP.pins, in map units (720 wide, 506 high, north up).
-   The dotted walking line follows streets and the Harborwalk. It shows the order of the stops, not an exact path. */
+   Two maps in one figure, both north up and 720 map units wide.
+   The overview is drawn from MAP_OVER: the whole of December 9. Land is the background and water is one path.
+   It shows a frame around the area of the route map, the afternoon walk, GSD and the dinner venue.
+   The route map is drawn from MAP: land, parks, streets, the ferry line and the morning walking line.
+   A place in ROUTE gets a pin on the map whose pins list holds its position. A pin opens that place's page.
+   The dotted walking lines show the order of the stops, not an exact path. */
 var escPlain = function (s) { return String(s).split('|').join('').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+
+/* One pin for each place in ROUTE that has a position in pins */
+function pinsSvg(pins) {
+  var s = '';
+  ROUTE.forEach(function (id) {
+    var p = P[id], c = pins[id];
+    if (!c) return;
+    s += '<g class="m-pin" role="button" tabindex="0" data-open="' + id + '" aria-label="' + p.n + ' ' + escPlain((p.short || p.name)[lang]) + '">' +
+      '<circle class="hit" cx="' + c[0] + '" cy="' + c[1] + '" r="27"/><circle class="dot" cx="' + c[0] + '" cy="' + c[1] + '" r="19"/>' +
+      '<text x="' + c[0] + '" y="' + (c[1] + 7.5) + '" text-anchor="middle">' + p.n + '</text></g>';
+  });
+  return s;
+}
+
+/* Scale bar and north arrow in the top right corner. M.scale is the length of the bar in map units */
+function mapFurniture(M, label) {
+  var sx = M.w - 28 - M.scale, sy = 64;
+  return '<path class="m-scale" d="M' + sx + ',' + (sy - 5) + 'V' + sy + 'H' + (sx + M.scale) + 'V' + (sy - 5) + '"/>' +
+    '<text class="m-lbl small" x="' + (sx + M.scale / 2) + '" y="' + (sy - 9) + '" text-anchor="middle">' + label + '</text>' +
+    '<path class="m-north" d="M' + (M.w - 20) + ',11l6,16l-6,-4l-6,4z"/><text class="m-lbl small" x="' + (M.w - 20) + '" y="43" text-anchor="middle">N</text>';
+}
+
+function overSvg() {
+  var u = ui(), M = MAP_OVER, f = M.frame, hotel = M.pins['charles-square'], s = '';
+  /* the numbers of the stops inside the frame: the first and the last pin of the route map */
+  var inside = ROUTE.filter(function (id) { return MAP.pins[id]; }).map(function (id) { return P[id].n; });
+  var fx = f[0] + f[2] / 2, fy = f[1] + f[3] / 2;
+  s += '<svg class="rmap-svg m-over" viewBox="0 0 ' + M.w + ' ' + M.h + '" role="group" aria-label="' + escPlain(u.mapOverAria) + '">';
+  s += '<g aria-hidden="true">';
+  s += '<rect class="m-oland" width="' + M.w + '" height="' + M.h + '"/><path class="m-owater" d="' + M.water + '"/>';
+  s += '<text class="m-lbl ja water" transform="rotate(-17 318 236)" x="318" y="242" text-anchor="middle">' + escPlain(u.mapRiver) + '</text>';
+  s += '<text class="m-lbl ja area" x="300" y="98" text-anchor="middle">' + escPlain(u.mapCambridge) + '</text>';
+  s += '<text class="m-lbl ja area" x="70" y="209" text-anchor="middle">' + escPlain(u.mapAllston) + '</text>';
+  s += '<text class="m-lbl ja area" x="330" y="305" text-anchor="middle">' + escPlain(u.mapBoston) + '</text>';
+  s += '<rect class="m-frame" x="' + f[0] + '" y="' + f[1] + '" width="' + f[2] + '" height="' + f[3] + '" rx="4"/>';
+  s += '<text class="m-lbl ja frame" x="' + fx + '" y="' + (fy - 2) + '" text-anchor="middle">' + inside[0] + escPlain(u.mapTo) + inside[inside.length - 1] + '</text>';
+  s += '<text class="m-lbl ja sub" x="' + fx + '" y="' + (fy + 27) + '" text-anchor="middle">' + escPlain(u.mapFrame) + '</text>';
+  s += '<path class="m-walk" d="' + M.walk + '"/>';
+  s += '<circle class="m-stop" cx="' + M.gsd[0] + '" cy="' + M.gsd[1] + '" r="5.5"/>';
+  s += '<text class="m-lbl" x="' + (M.gsd[0] + 11) + '" y="' + (M.gsd[1] + 8) + '">GSD</text>';
+  s += '<circle class="m-stop" cx="' + M.dinner[0] + '" cy="' + M.dinner[1] + '" r="5.5"/>';
+  s += '<text class="m-lbl ja" x="' + (M.dinner[0] - 11) + '" y="' + (M.dinner[1] + 8) + '" text-anchor="end">' + escPlain(u.mapDinner) + '</text>';
+  s += '<text class="m-lbl ja" x="' + hotel[0] + '" y="' + (hotel[1] - 28) + '" text-anchor="middle">' + escPlain(u.mapHotel) + '</text>';
+  s += mapFurniture(M, '1 km');
+  s += '</g>' + pinsSvg(M.pins);
+  return s + '</svg>';
+}
 
 function mapSvg() {
   var u = ui(), M = MAP, s = '';
-  s += '<svg class="rmap-svg" viewBox="0 0 ' + M.w + ' ' + M.h + '" role="group" aria-label="' + escPlain(u.mapAria) + '">';
+  s += '<svg class="rmap-svg m-route" viewBox="0 0 ' + M.w + ' ' + M.h + '" role="group" aria-label="' + escPlain(u.mapAria) + '">';
   s += '<g aria-hidden="true">';
   s += '<rect class="m-water" width="' + M.w + '" height="' + M.h + '"/>';
   s += '<path class="m-land" d="' + M.land + '"/><path class="m-park" d="' + M.parks + '"/><path class="m-bld" d="' + M.blds + '"/>';
@@ -1953,18 +2049,8 @@ function mapSvg() {
   s += '<circle class="m-stop" cx="' + M.arrive[0] + '" cy="' + M.arrive[1] + '" r="5.5"/>';
   s += '<circle class="m-stop" cx="' + M.lunch[0] + '" cy="' + M.lunch[1] + '" r="5.5"/>';
   s += '<text class="m-lbl ja" x="' + (M.lunch[0] - 11) + '" y="' + (M.lunch[1] + 8) + '" text-anchor="end">' + escPlain(u.mapLunch) + '</text>';
-  var sx = M.w - 28 - M.scale, sy = 64;
-  s += '<path class="m-scale" d="M' + sx + ',' + (sy - 5) + 'V' + sy + 'H' + (sx + M.scale) + 'V' + (sy - 5) + '"/>';
-  s += '<text class="m-lbl small" x="' + (sx + M.scale / 2) + '" y="' + (sy - 9) + '" text-anchor="middle">200 m</text>';
-  s += '<path class="m-north" d="M' + (M.w - 20) + ',11l6,16l-6,-4l-6,4z"/><text class="m-lbl small" x="' + (M.w - 20) + '" y="43" text-anchor="middle">N</text>';
-  s += '</g>';
-  ROUTE.forEach(function (id) {
-    var p = P[id], c = M.pins[id];
-    if (!c) return;
-    s += '<g class="m-pin" role="button" tabindex="0" data-open="' + id + '" aria-label="' + p.n + ' ' + escPlain((p.short || p.name)[lang]) + '">' +
-      '<circle class="hit" cx="' + c[0] + '" cy="' + c[1] + '" r="27"/><circle class="dot" cx="' + c[0] + '" cy="' + c[1] + '" r="19"/>' +
-      '<text x="' + c[0] + '" y="' + (c[1] + 7.5) + '" text-anchor="middle">' + p.n + '</text></g>';
-  });
+  s += mapFurniture(M, '200 m');
+  s += '</g>' + pinsSvg(M.pins);
   return s + '</svg>';
 }
 
@@ -1973,10 +2059,15 @@ function mapHtml() {
   var key = function (cls, label) {
     return '<li><svg viewBox="0 0 72 20" aria-hidden="true"><path class="' + cls + '" d="M5,10H67"/></svg><span>' + esc(label) + '</span></li>';
   };
-  return '<figure class="rmap"><div class="rmap-frame">' + mapSvg() + '</div><figcaption>' +
+  /* each credited name stays on one line; a line can break only between names */
+  var sep = u.mapCreditSep, sepIn = esc(sep.replace(/\s+$/, '')), sepOut = /\s$/.test(sep) ? ' ' : '<wbr>';
+  return '<figure class="rmap">' +
+    '<p class="rmap-cap">' + esc(u.mapOverCap) + '</p><div class="rmap-frame">' + overSvg() + '</div>' +
+    '<p class="rmap-cap">' + esc(u.mapCap) + '</p><div class="rmap-frame">' + mapSvg() + '</div><figcaption>' +
     '<ul class="rmap-key">' + key('m-walk', u.mapWalk) + key('m-ferry', u.mapFerry) + '</ul>' +
     '<p class="rmap-note">' + esc(u.mapNote) + '</p><p class="rmap-note">' + esc(u.mapNote2) + '</p>' +
-    '<p class="rmap-credit">' + esc(u.mapCredit) + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" lang="en">© OpenStreetMap contributors</a>' + esc(u.mapCreditSep) + '<span lang="en">Boston Redevelopment Authority</span></p>' +
+    '<p class="rmap-credit"><span class="cr">' + esc(u.mapCredit) + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" lang="en">© OpenStreetMap contributors</a>' + sepIn + '</span>' + sepOut +
+    '<span class="cr"><span lang="en">Boston Redevelopment Authority</span>' + sepIn + '</span>' + sepOut + '<span class="cr" lang="en">City of Cambridge</span></p>' +
     '</figcaption></figure>';
 }
 
