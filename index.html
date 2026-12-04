@@ -248,8 +248,21 @@ button.card:active { transform: scale(.985); }
 .devnote { margin: -6px 0 14px; font-size: 13.5px; color: var(--text-muted); }
 .part-head { margin: 26px 0 0; padding-top: 16px; border-top: 2px solid var(--border-default); font-size: 19px; font-weight: 600; }
 .part-head + .why { margin-top: 12px; }
-.first .facts { margin-bottom: 4px; }
-.part-head + .first > .facts-title:first-child { margin-top: 12px; }
+/* Highlights for a visitor: a short title over a sentence or two, with a warm rule on the left */
+.tour { margin: 4px 0 6px; }
+.part-head + .tour > .facts-title:first-child { margin-top: 12px; }
+.hl { margin: 8px 0 14px; padding: 0; list-style: none; }
+.hl li { margin: 0 0 10px; padding: 2px 0 2px 13px; border-left: 3px solid var(--status-caution); }
+.hl-h { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16.5px; line-height: 1.45; color: var(--text-heading); }
+:root[lang="ja"] .hl-h { font-family: var(--font-ja); }
+.hl-t { display: block; font-size: 16px; line-height: 1.65; color: var(--text-body); margin-top: 2px; }
+.tour .photo.inset { margin: 6px 0 16px; }
+/* The in-depth section, folded */
+details.guide { margin: 28px 0 0; border-top: 2px solid var(--border-default); }
+details.guide > summary.guide-head { margin: 0; padding: 16px 0 10px; border-top: 0; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+details.guide > summary.guide-head::-webkit-details-marker { display: none; }
+details.guide > summary.guide-head::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+details.guide[open] > summary.guide-head::after { transform: rotate(-135deg); }
 .facts { margin: 8px 0 14px; padding: 0; list-style: none; }
 .facts li { padding: 8px 0; border-top: 1px solid var(--border-subtle); font-size: 16px; display: grid; grid-template-columns: 10px 1fr; gap: 10px; }
 .facts li::before { content: ''; width: 6px; height: 6px; background: var(--gwv-wave-blue); margin-top: 9px; }
@@ -435,7 +448,7 @@ button.card:active { transform: scale(.985); }
       Day One uses it for the three questions of the day, Day Two for how the review runs.
       A place can carry links, shown beside its map links. A panel in ESS.panels can carry name, addr, tel and map.
   13. STOPS, after GUIDE, holds what each stop offers Shinagawa: theme tags, the For Shinagawa line, what to look for,
-      one question and the developer facts. The three newest pages (Charles Square, Boston Public Market, Winthrop Center)
+      one question and the developer facts. The newer pages (Charles Square, Winthrop Center)
       are defined there in full. A meal row can carry link, a button to a place page, and may have no time (time: null).
       Any other row can carry addr, an address line under its detail, and map, a map button.
   14. Photos are files in the img folder beside this page, made by scripts/photo_build.py and listed in PHOTO_FILES
@@ -455,13 +468,13 @@ var UI = {
     bannerText: ``,
     tabs: { schedule: `日程`, places: `見学先`, essentials: `基本情報` },
     back: `戻る`,
-    guided: `ガイド付きの見学`,
+    guided: `12月10日の会場`,
     route: `歩いて回る順路`,
-    routeLede: `名称を押すと、概要と見どころ、品川との関係、くわしい解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
+    routeLede: `名称を押すと、見どころ、品川との関係、くわしい解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     or: `または`,
     passby: `道中で通る場所`,
     passbyLede: `順路の番号のない場所。歩いて通る場所、昼食会場など`,
-    placesLede: `各見学先について、はじめて訪れる方向けの見どころ、品川との関係、現地で見る点、開発の基礎情報、歴史、出典を掲載`,
+    placesLede: `各見学先について、まず観光の見どころ、次に品川との関係、現地で見る点、開発の基礎情報を掲載。くわしい解説と出典は、各ページの最後に`,
     themeLede: `「テーマ3」などは、12月にお送りした資料の7つのテーマの番号`,
     themeWord: `テーマ`,
     lookTitle: `現地で見る点`,
@@ -470,7 +483,7 @@ var UI = {
     devNote: `円は1ドル159円で換算。＊はGreat\u00a0Wave\u00a0Venturesの計算値`,
     tagLede: `「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     whatTitle: `概要`,
-    firstTitle: `はじめて訪れる方へ`,
+    tourTitle: `見どころ`,
     whyTitle: `品川との関係`,
     scheduleTitle: `日程`,
     routeDay: `12月9日（水）`,
@@ -485,7 +498,7 @@ var UI = {
     mapWalk: `徒歩（順路の目安）`,
     mapFerry: `フェリー`,
     mapNote: `番号を押すと、その見学先の解説を表示`,
-    mapNote2: `車での移動の線は省略`,
+    mapNote2: `車とシャトルバスでの移動の線は省略`,
     mapCredit: `地図データ：`,
     mapCreditSep: `、`,
     mapHarbor: `ボストン港`,
@@ -499,6 +512,7 @@ var UI = {
     mapDinner: `夕食`,
     mapCambridge: `ケンブリッジ`,
     mapAllston: `オールストン`,
+    mapHarvard: `ハーバード大学`,
     mapBoston: `ボストン`,
     mapRiver: `チャールズ川`,
     mapTo: `から`,
@@ -522,13 +536,13 @@ var UI = {
     bannerText: ``,
     tabs: { schedule: `Schedule`, places: `Places`, essentials: `Essentials` },
     back: `Back`,
-    guided: `Guided visits`,
+    guided: `December 10 venue`,
     route: `Walking route`,
-    routeLede: `Tap a name for what it is and what to see, why it matters for Shinagawa, and the background. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
+    routeLede: `Tap a name for the highlights, why it matters for Shinagawa, and the background. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     or: `or`,
     passby: `Along the way`,
     passbyLede: `Places without a route number: places the group walks past and the lunch venue.`,
-    placesLede: `For each stop: the basics for a first visit, what Shinagawa can take from it, what to look for, developer facts, history and sources.`,
+    placesLede: `For each stop: first the highlights for a visitor, then what Shinagawa can take from it, what to look for and the developer facts. More depth and sources close each page.`,
     themeLede: `Theme numbers refer to the seven themes of the deck sent in December.`,
     themeWord: `Theme `,
     lookTitle: `What to look for`,
@@ -537,7 +551,7 @@ var UI = {
     devNote: `Yen at ¥159 per dollar. Figures marked * are Great Wave Ventures calculations.`,
     tagLede: `Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     whatTitle: `What it is`,
-    firstTitle: `For first-time visitors`,
+    tourTitle: `Highlights`,
     whyTitle: `For Shinagawa`,
     scheduleTitle: `Schedule`,
     routeDay: `Wednesday, December 9`,
@@ -552,7 +566,7 @@ var UI = {
     mapWalk: `On foot (approximate route)`,
     mapFerry: `Ferry`,
     mapNote: `Tap a number to open that stop.`,
-    mapNote2: `Car trips are not drawn.`,
+    mapNote2: `Car and shuttle trips are not drawn.`,
     mapCredit: `Map data: `,
     mapCreditSep: `, `,
     mapHarbor: `Boston Harbor`,
@@ -566,6 +580,7 @@ var UI = {
     mapDinner: `Dinner`,
     mapCambridge: `Cambridge`,
     mapAllston: `Allston`,
+    mapHarvard: `Harvard`,
     mapBoston: `Boston`,
     mapRiver: `Charles River`,
     mapTo: ` to `,
@@ -621,17 +636,17 @@ var DAYS = {
     title: { ja: `ボストン市内の視察`, en: `Boston walking day` },
     notes: [
       { label: { ja: `進め方`, en: `Approach` },
-        text: { ja: `午前は水辺と公共空間を歩いて回り、午後はハーバード大学のキャンパス全体（新研究キャンパス、ビジネス・スクール、ハーバード・ヤード）とGSDを見学。キャンパスは、ハーバード・ビジネス・スクール出身の井口が、ご一緒に歩きながらご案内。歩いて場所をつなぐこと自体が、品川を「滞在する街」にする上での参考`,
-                en: `The morning is a walk through the waterfront and its public spaces. The afternoon covers the whole Harvard campus, from the new research campus and the Business School to Harvard Yard, and then GSD. Nobu Iguchi, a Harvard Business School graduate, walks the campus with the group and shows them around. Linking places on foot is itself the lesson for making Shinagawa a place people stay.` } },
+        text: { ja: `午前は水辺と公共空間を歩いて回り、午後はハーバード大学へ。ケンブリッジ側のキャンパス（サイエンス・センター、ロー・スクール、ハーバード・ヤード、学生寮）を歩き、大学のシャトルバスでビジネス・スクールと新研究キャンパスへ。キャンパスは、ハーバード・ビジネス・スクール出身の井口が、ご一緒に歩きながらご案内。歩いて場所をつなぐこと自体が、品川を「滞在する街」にする上での参考`,
+                en: `The morning is a walk through the waterfront and its public spaces. In the afternoon the group walks the Cambridge side of Harvard (the Science Center, the Law School, Harvard Yard and the student houses), then takes Harvard's shuttle bus to the Business School and the new research campus. Nobu Iguchi, a Harvard Business School graduate, walks the campus with the group and shows them around. Linking places on foot is itself the lesson for making Shinagawa a place people stay.` } },
       { label: { ja: `ボストンについて`, en: `About Boston` },
         text: { ja: `ボストンは1630年にできた、米国で最も古い都市の一つ。ホテルとハーバード大学があるケンブリッジは、チャールズ川を挟んだ隣の市`,
                 en: `Boston, founded in 1630, is one of the oldest cities in the United States. Cambridge, home to the hotel and to Harvard, is the city next door across the Charles River.` } },
       { label: { ja: `車での移動`, en: `Rides` },
-        text: { ja: `車での移動は4回：朝にホテルから水族館前へ、昼食後にオールストンへ、GSDの後に夕食会場へ、夕食後にホテルへ。乗車と降車の場所は、各行に記載`,
-                en: `There are four rides by car: from the hotel to the Aquarium in the morning, to Allston after lunch, from GSD to dinner, and back to the hotel after dinner. Each row says where the car picks the group up and drops it off.` } },
+        text: { ja: `車での移動は4回：朝にホテルから水族館前へ、昼食後にハーバード大学へ、夕方に夕食会場へ、夕食後にホテルへ。ビジネス・スクールとの往復は、大学のシャトルバス。乗車と降車の場所は、各行に記載`,
+                en: `There are four rides by car: from the hotel to the Aquarium in the morning, to Harvard after lunch, to dinner in the evening, and back to the hotel after dinner. Harvard's shuttle bus takes the group to the Business School and back. Each row says where the car picks the group up and drops it off.` } },
       { label: { ja: `時刻`, en: `Timing` },
-        text: { ja: `時刻は目安。屋外の見学は、16時10分からのハーバード・ヤードを除き、日没（16時11分頃）より前に終了。ハーバード・ヤードは日没直後の夕暮れ時`,
-                en: `Times are approximate. Outdoor stops end before sunset, about 4:11 PM, except the walk through Harvard Yard from 4:10 PM, which is at dusk.` } }
+        text: { ja: `時刻は目安。日没は16時11分頃で、16時からのビジネス・スクールは、日没をはさむ夕暮れ時`,
+                en: `Times are approximate. Sunset is about 4:11 PM, so the Business School stop from 4:00 PM is at dusk.` } }
     ],
     questions: {
       title: { ja: `この日の3つの問い`, en: `Three questions for the day` },
@@ -653,67 +668,76 @@ var DAYS = {
                   en: `By car to Central Wharf, the ferry landing beside the Aquarium. Pick-up at the hotel's front entrance; drop-off at Atlantic Avenue and Milk Street, at the entrance to the Aquarium plaza.` } },
       { time: { ja: `9:10`, en: `9:10 AM` },
         links: [{ id: 'ferry' }], list: 4,
-        detail: { ja: `9時10分発の便に乗船。シーポートまで約10分。船からは、都心の高層ビル群と空港が見える`, en: `The 9:10 AM boat, about 10 minutes to the Seaport, with views of the downtown towers and the airport.` } },
+        detail: { ja: `9時10分発の便に乗船。シーポートまで約10分。船からは、都心の高層ビル群と空港が見える。2026年6月に始まった公共のフェリーで、運賃は地下鉄と同じ`,
+                  en: `The 9:10 AM boat, about 10 minutes to the Seaport, with views of the downtown towers and the airport. This public ferry began in June 2026 and costs the same as the subway.` } },
       { time: { ja: `9:25`, en: `9:25 AM` },
         links: [{ id: 'fish-pier', label: { ja: `フィッシュ・ピア`, en: `Fish Pier` } }], list: 8,
-        detail: { ja: `今も操業する漁港施設を、9時50分頃まで見学。1914年開業で、米国で最も古くから操業を続ける漁港`, en: `A fish pier that still works, until about 9:50 AM. Opened in 1914, it is the oldest working fish pier in the US.` } },
+        detail: { ja: `今も操業する漁港施設を、9時50分頃まで見学。1914年開業で、米国で最も古くから操業を続ける漁港。新しい高層ビル街のすぐ隣で、港の仕事のための土地が守られている`,
+                  en: `A fish pier that still works, until about 9:50 AM. Opened in 1914, it is the oldest working fish pier in the US, and its land is kept for port work right beside the new towers.` } },
       { time: { ja: `9:50`, en: `9:50 AM` },
         title: { ja: `シーポートの水辺を歩く`, en: `Harborwalk through the Seaport` },
-        detail: { ja: `遊歩道（ハーバーウォーク）で、ボストン現代美術館（ICA）とファン・ピアの前を通り、フォート・ポイント水路まで約25分。ICAは、最上階が遊歩道の上に大きく張り出した建物`,
-                  en: `About 25 minutes along the water, past the ICA and Fan Pier, to Fort Point Channel. The ICA's top floor juts out over the walkway.` },
+        detail: { ja: `遊歩道（ハーバーウォーク）で、ボストン現代美術館（ICA）とファン・ピアの前を通り、フォート・ポイント水路まで約25分。ICAは、最上階が遊歩道の上に大きく張り出した建物。周りの街の多くは、この20年ほどで駐車場などの跡地に開発された`,
+                  en: `About 25 minutes along the water, past the ICA and Fan Pier, to Fort Point Channel. The ICA's top floor juts out over the walkway, and most of the district around it was built in about 20 years on former parking lots.` },
         link: { id: 'seaport', label: { ja: `シーポート地区の解説`, en: `About the Seaport` } } },
       { time: { ja: `10:15`, en: `10:15 AM` },
         links: [{ id: 'fort-point', label: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` } }], list: 7,
-        detail: { ja: `れんが倉庫の並ぶ水路沿いの遊歩道（ハーバーウォーク）を歩く。コングレス・ストリート橋には、1773年のボストン茶会事件の船を再現した博物館がある`, en: `A walk on the Harborwalk, past the brick warehouses along the channel. On the Congress Street Bridge is a museum with replicas of the ships of the Boston Tea Party of 1773.` } },
+        detail: { ja: `れんが倉庫の並ぶ水路沿いの遊歩道（ハーバーウォーク）を歩く。倉庫の多くは、事務所や芸術家のアトリエに生まれ変わった。コングレス・ストリート橋には、1773年のボストン茶会事件の船を再現した博物館がある`,
+                  en: `A walk on the Harborwalk past brick warehouses, many of them now offices and artist studios. On the Congress Street Bridge is a museum with replicas of the ships of the Boston Tea Party of 1773.` } },
       { time: { ja: `10:40`, en: `10:40 AM` },
         links: [{ id: 'fort-point', label: { ja: `サウス・ステーションと|タワー`, en: `South Station and the Tower` }, photo: 'south-station-tower' }], list: 1,
-        detail: { ja: `駅の構内に入り、線路の上に建つ51階建てのタワーの構造を見学。駅は1899年開業で、ニューヨーク行きの列車も発着`, en: `Inside the station, to see how the 51-floor tower is built over the tracks. The station opened in 1899; trains to New York leave from here.` } },
+        detail: { ja: `駅の構内に入り、線路の上に建つ51階建てのタワーの構造を見学。駅は1899年開業で、ニューヨーク行きの列車も発着。駅舎の上には、ロンドンのビッグ・ベンを手本にした手巻きの大時計`,
+                  en: `Inside the station, to see how the 51-floor tower is built over the tracks. The station opened in 1899; trains to New York leave from here, under a hand-wound clock styled after London's Big Ben.` } },
       { time: { ja: `11:10`, en: `11:10 AM` },
         links: [{ id: 'greenway' }], list: 5,
-        detail: { ja: `デューイ・スクエアからロング・ワーフまで、帯状の公園を北へ歩く。公園の名は、ケネディ大統領の母ローズ・ケネディにちなむ`, en: `North through the park, from Dewey Square to Long Wharf. The park is named for Rose Kennedy, President Kennedy's mother.` } },
-      { time: { ja: `11:45`, en: `11:45 AM` },
+        detail: { ja: `11時30分まで。デューイ・スクエアからロング・ワーフまで、帯状の公園を北へ歩く。高架の高速道路を地下に移した跡地の公園で、名はケネディ大統領の母ローズ・ケネディにちなむ`,
+                  en: `Until 11:30 AM. North through the park from Dewey Square to Long Wharf: a park on the land of an elevated highway moved underground, named for Rose Kennedy, President Kennedy's mother.` } },
+      { time: { ja: `11:30`, en: `11:30 AM` },
         links: [{ id: 'markets' }], list: 6,
-        detail: { ja: `1820年代の建物を再生した市場を見学。中の通路には、クラム・チャウダーなど地元の料理の店が並ぶ。時間が許せば、近くのボストン・パブリック・マーケットにも約10分立ち寄り`,
-                  en: `An 1820s market hall reopened for food and shops, with stands of local food such as clam chowder. If time allows, about 10 minutes at the nearby Boston Public Market as well.` },
-        link: { id: 'boston-public-market', label: { ja: `パブリック・マーケットの解説`, en: `About Boston Public Market` } } },
-      { time: { ja: `12:15`, en: `12:15 PM` },
+        detail: { ja: `約15分。1820年代の市場の建物を、1976年に飲食と物販の施設として再生した。中の通路には、クラム・チャウダーなど地元の料理の店が並ぶ`,
+                  en: `About 15 minutes. An 1820s market hall reopened in 1976 for food and shops; the hall inside is lined with stands of local food such as clam chowder.` } },
+      { time: { ja: `11:45`, en: `11:45 AM` },
         title: { ja: `昼食会場へ徒歩で移動`, en: `Walk to lunch` },
         detail: { ja: `約10分。途中、ポスト・オフィス・スクエアの公園で約5分立ち止まる。この公園は、地下の駐車場の上につくられた`, en: `About 10 minutes on foot, with a pause of about 5 minutes in the park at Post Office Square, which sits on top of an underground garage.` },
         link: { id: 'post-office-square', label: { ja: `ポスト・オフィス・スクエアの解説`, en: `About Post Office Square` } } },
       { meal: {
-          time: { ja: `12:30`, en: `12:30 PM` },
+          time: { ja: `12:00`, en: `12:00 PM` },
           title: { ja: `昼食|（Vermilion）`, en: `Lunch, Vermilion` },
-          detail: { ja: `金融街の高層ビル「ウィンスロップ・センター」内。建物を通り抜ける公共空間「The Connector」の中2階にある、ステーキを中心とするレストラン`,
-                    en: `In Winthrop Center, a tower in the Financial District. The restaurant sits on the mezzanine of The Connector, the public space that runs through the building. It is known for steak.` },
+          detail: { ja: `金融街の高層ビル「ウィンスロップ・センター」内。ボストン都心で最も高いビルで、建物を通り抜ける公共空間「The Connector」の中2階にある、ステーキを中心とするレストラン`,
+                    en: `In Winthrop Center, the tallest tower in downtown Boston. The restaurant sits on the mezzanine of The Connector, the public space that runs through the building, and is known for steak.` },
           addr: `115 Federal Street, Boston, MA 02110`,
           map: `Vermilion, 115 Federal Street, Boston, MA 02110`,
           link: { id: 'winthrop-center', label: { ja: `この建物の解説`, en: `About the building` } } } },
+      { time: { ja: `13:30`, en: `1:30 PM` },
+        title: { ja: `ハーバード大学へ移動`, en: `To Harvard by car` },
+        detail: { ja: `車で20分から30分。乗車はウィンスロップ・センターのフェデラル・ストリート側（115 Federal Street）、降車はサイエンス・センターの前（1 Oxford Street）`,
+                  en: `20 to 30 minutes by car. Pick-up on the Federal Street side of Winthrop Center (115 Federal Street); drop-off in front of the Science Center (1 Oxford Street).` } },
       { time: { ja: `14:00`, en: `2:00 PM` },
-        title: { ja: `オールストンへ移動`, en: `To Allston by car` },
-        detail: { ja: `車で20分から25分。乗車はウィンスロップ・センターのフェデラル・ストリート側（115\u00a0Federal\u00a0Street）、降車は新研究キャンパスの入口のアトラス・ホテル前（40\u00a0Western\u00a0Avenue）`,
-                  en: `20 to 25 minutes by car. Pick-up on the Federal Street side of Winthrop Center (115 Federal Street); drop-off at the Atlas Hotel, at the entrance to the new research campus (40 Western Avenue).` } },
-      { time: { ja: `14:30`, en: `2:30 PM` },
-        links: [{ id: 'allston', label: { ja: `ハーバード大学の|新研究キャンパス`, en: `Harvard's Enterprise Research Campus` }, photo: 'allston' }], list: 9,
-        detail: { ja: `キャンパス見学の1区間目。2026年6月に開業した、研究施設、住宅、ホテルが集まる新しい地区。向かいはハーバード・ビジネス・スクール`,
-                  en: `The first part of the campus walk: a new district of labs, homes and a hotel that opened in June 2026, across the street from Harvard Business School.` } },
-      { time: { ja: `15:00`, en: `3:00 PM` },
-        links: [{ id: 'allston', label: { ja: `ビジネス・スクールを|通ってホテルへ`, en: `Through the Business School to the hotel` }, photo: 'baker-library' }],
-        detail: { ja: `キャンパス見学の2区間目。ハーバード・ビジネス・スクールの構内を通り、歩行者専用のウィークス橋でチャールズ川を渡って、ホテルまで約30分。橋の上からは、川沿いの学生寮の塔やドームが見える`,
-                  en: `The second part: about 30 minutes through the Harvard Business School campus and over the Weeks Footbridge across the Charles River to the hotel. From the bridge you see the towers and domes of the student houses along the river.` } },
-      { time: { ja: `15:30`, en: `3:30 PM` },
-        title: { ja: `チャールズ・ホテルで休憩`, en: `Rest at The Charles Hotel` },
-        detail: { ja: `16時10分の出発まで。ホテルの周りのハーバード・スクエアには、書店やカフェが多い`, en: `Until the 4:10 PM departure. Harvard Square, around the hotel, is full of bookstores and cafes.` } },
-      { time: { ja: `16:10`, en: `4:10 PM` },
-        links: [{ id: 'allston', label: { ja: `ハーバード・ヤードを|通ってGSDへ`, en: `Through Harvard Yard to GSD` }, photo: 'john-harvard' }],
-        detail: { ja: `チャールズ・ホテルを出発し、キャンパス見学の3区間目。ハーバード・スクエアを抜け、大学で最も古いハーバード・ヤードを通って、ガンド・ホールまで約20分。日没（16時11分頃）の直後で、暗くなり始める時間帯`,
-                  en: `Leave The Charles Hotel for the third part: through Harvard Square and Harvard Yard, the oldest part of the university, to Gund Hall in about 20 minutes. It is just after sunset (about 4:11 PM), so it is getting dark.` } },
-      { time: { ja: `16:30`, en: `4:30 PM` },
-        links: [{ id: 'gsd', label: { ja: `GSDガンド・ホールの|見学`, en: `GSD Gund Hall tour` } }],
-        detail: { ja: `17時30分まで。ガンド・ホールは1972年完成の校舎で、階段状に重なる大きな製図室「トレイ」が見どころ`, en: `Until 5:30 PM. Gund Hall, finished in 1972, is known for the trays, its big stepped studio floors.` } },
-      { time: { ja: `17:30`, en: `5:30 PM` },
+        links: [{ id: 'harvard', label: { ja: `サイエンス・センター、|音楽ホール、|ロー・スクール`, en: `Science Center, music hall and Law School` }, photo: 'science-center' }],
+        detail: { ja: `ハーバード大学の見学の1区間目。ポラロイド・カメラの発明者の寄付で建った理系の校舎と、すぐ隣の音楽ホール、1817年創立のロー・スクールを歩いて回る。新しい大きな建物が、古い建物の間にどう建っているかを見る`,
+                  en: `The first part of the Harvard walk: the science building paid for by the inventor of the Polaroid camera, the music hall next door and the Law School, founded in 1817. A look at how a big new building sits among old ones.` } },
+      { time: { ja: `14:45`, en: `2:45 PM` },
+        links: [{ id: 'harvard', label: { ja: `ハーバード・ヤード`, en: `Harvard Yard` }, photo: 'john-harvard' }],
+        detail: { ja: `2区間目。大学で最も古い区域で、ジョン・ハーバード像、ワイドナー図書館、メモリアル教会が並ぶ。1720年の建物が、今も学長室と1年生の寮として使われている`,
+                  en: `The second part: the oldest part of the university, with the John Harvard statue, Widener Library and the Memorial Church. A building from 1720 still holds the president's office and first-year rooms.` } },
+      { time: { ja: `15:15`, en: `3:15 PM` },
+        links: [{ id: 'harvard', label: { ja: `学生寮（ハウス）`, en: `The student houses` }, photo: 'lowell-house' }],
+        detail: { ja: `3区間目。青い鐘楼のローウェル・ハウスなど、学部生が2年生から暮らす寮（ハウス）に、2、3か所立ち寄る。1930年に、オックスフォード大学などに倣ってつくられた住まいの仕組み`,
+                  en: `The third part: two or three of the houses where undergraduates live from their second year, such as Lowell House with its blue-topped bell tower. The house system began in 1930, modeled on Oxford and Cambridge.` } },
+      { time: { ja: `15:50`, en: `3:50 PM` },
+        title: { ja: `シャトルバスで|ビジネス・スクールへ`, en: `Shuttle to the Business School` },
+        detail: { ja: `大学のシャトルバスで、チャールズ川の対岸のオールストンへ。ケンブリッジ側と川の向こうのキャンパスを結ぶ、大学の交通`,
+                  en: `Harvard's own shuttle bus to Allston, across the Charles River. It links the Cambridge and Allston campuses.` } },
+      { time: { ja: `16:00`, en: `4:00 PM` },
+        links: [{ id: 'allston', label: { ja: `ビジネス・スクールと|新研究キャンパス`, en: `Business School and research campus` }, photo: 'baker-library' }], list: 9,
+        detail: { ja: `白い鐘楼のベーカー図書館を中心とする、れんが造りのキャンパス。通りの向かいには、2026年6月に開業した新研究キャンパス。見学の途中で日没（16時11分頃）を迎え、暗くなり始める`,
+                  en: `The brick campus around Baker Library and its white bell tower. Across the street is the new research campus, opened in June 2026. Sunset (about 4:11 PM) comes during the visit, and it starts to get dark.` } },
+      { time: { ja: `16:40`, en: `4:40 PM` },
+        title: { ja: `シャトルバスで|ハーバード・スクエアへ`, en: `Shuttle back to Harvard Square` },
+        detail: { ja: `大学のシャトルバスで、ケンブリッジ側へ戻る`, en: `Harvard's shuttle bus back to the Cambridge side.` } },
+      { time: { ja: `17:45`, en: `5:45 PM` },
         title: { ja: `夕食の会場へ移動`, en: `To dinner by car` },
-        detail: { ja: `車で30分から40分。乗車はガンド・ホールの前（48\u00a0Quincy\u00a0Street）、降車はOstraの前（1\u00a0Charles\u00a0Street\u00a0South）。夕方の混雑で、所要時間が変わる場合あり`,
-                  en: `30 to 40 minutes by car. Pick-up in front of Gund Hall (48 Quincy Street); drop-off at Ostra (1 Charles Street South). Evening traffic may change the time.` } },
+        detail: { ja: `車で30分から40分。乗車はチャールズ・ホテルの正面玄関、降車はOstraの前（1 Charles Street South）。夕方の混雑で、所要時間が変わる場合あり`,
+                  en: `30 to 40 minutes by car. Pick-up at the front entrance of The Charles Hotel; drop-off at Ostra (1 Charles Street South). Evening traffic may change the time.` } },
       { meal: {
           time: { ja: `18:30`, en: `6:30 PM` },
           title: { ja: `夕食|（Ostra）`, en: `Dinner, Ostra` },
@@ -791,23 +815,19 @@ var DAYS = {
 /* ---------- Places ---------- */
 var P = {
   'gsd': {
-    n: 8,
     name: { ja: `GSD ガンド・ホール`, en: `GSD, Gund Hall` },
     alt: { ja: `Harvard Graduate School of Design, Gund Hall`, en: `` },
-    short: { ja: `GSDガンド・ホールの|見学`, en: `GSD Gund Hall tour` },
-    sub: { ja: `ハーバード大学デザイン大学院（GSD）の校舎。9日に見学し、10日は最終講評の会場`, en: `The building of the Harvard Graduate School of Design (GSD): a tour on the 9th, and the venue of the final review on the 10th.` },
-    plan: { ja: `GSDより見学をご快諾いただき、時間は16時30分から17時30分`,
-            en: `GSD has agreed to the tour, set for 4:30 to 5:30 PM.` },
+    short: { ja: `GSD ガンド・ホール`, en: `GSD, Gund Hall` },
+    sub: { ja: `ハーバード大学デザイン大学院（GSD）の校舎。12月10日の最終講評の会場`, en: `The building of the Harvard Graduate School of Design (GSD), where the final review is held on December 10.` },
+    plan: { ja: `12月10日の最終講評の会場`, en: `The venue of the final review on December 10.` },
     addr: `48 Quincy Street, Cambridge, MA 02138`,
     maps: [{ q: `Gund Hall, 48 Quincy Street, Cambridge, MA 02138` }],
-    visit: { ja: [`12月9日（水）：ガンド・ホールの見学。16時30分から17時30分`, `12月10日（木）：スタジオ最終講評。9時から17時の予定で、会場は124号室`],
-             en: [`Wednesday, December 9: tour of Gund Hall, 4:30 to 5:30 PM.`, `Thursday, December 10: studio final review, planned for 9 AM to 5 PM, in Room 124.`] },
+    visit: { ja: [`12月10日（木）：スタジオ最終講評。9時から17時の予定で、会場は124号室`],
+             en: [`Thursday, December 10: studio final review, planned for 9 AM to 5 PM, in Room 124.`] },
     factsTitle: { ja: `手配の状況`, en: `Arrangements` },
-    facts: { ja: [`Alice Roebuckさんより、校舎ガンド・ホールの見学をご快諾いただき、時間は16時30分から17時30分`,
-                  `10日は、秋学期スタジオの最終講評の会場。GSDの日程表では124号室で、12月4日時点で時刻の記載なし`,
+    facts: { ja: [`10日は、秋学期スタジオの最終講評の会場。GSDの日程表では124号室で、12月4日時点で時刻の記載なし`,
                   `講評後の夕食を兼ねた討議は、同じクインシー通りのハーバード・ファカルティ・クラブで開催。ガンド・ホールから約350m、徒歩約5分`],
-             en: [`Alice Roebuck of GSD has agreed to a tour of Gund Hall, set for 4:30 to 5:30 PM`,
-                  `On the 10th, the fall studio's final review is held here. GSD's schedule lists Room 124 and, as of December 4, no times`,
+             en: [`On the 10th, the fall studio's final review is held here. GSD's schedule lists Room 124 and, as of December 4, no times`,
                   `The dinner discussion follows at the Harvard Faculty Club on the same street, about 350 m or 5 minutes on foot from Gund Hall`] }
   },
   'ferry': {
@@ -880,7 +900,7 @@ var P = {
   },
   'greenway': {
     n: 5, lists: [5],
-    time: { ja: `11:10頃から11:45頃`, en: `about 11:10 to 11:45 AM` },
+    time: { ja: `11:10頃から11:30頃`, en: `about 11:10 to 11:30 AM` },
     name: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
     short: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
     alt: { ja: `Rose Kennedy Greenway`, en: `` },
@@ -897,7 +917,7 @@ var P = {
   },
   'markets': {
     n: 6, lists: [6],
-    time: { ja: `11:45頃から12:15頃`, en: `about 11:45 AM to 12:15 PM` },
+    time: { ja: `11:30頃から11:45頃`, en: `about 11:30 to 11:45 AM` },
     name: { ja: `クインシー・マーケット`, en: `Quincy Market` },
     alt: { ja: `Quincy Market`, en: `` },
     sub: { ja: `1820年代の市場の建物を、飲食と物販の施設として再生した事例`, en: `An 1820s market hall reopened in 1976 for food and shops.` },
@@ -910,8 +930,8 @@ var P = {
   },
   'post-office-square': {
     pass: true,
-    visit: { ja: [`12月9日（水） 12:15頃。クインシー・マーケットから昼食会場へ向かう途中に、公園で約5分立ち止まる`],
-             en: [`Wednesday, December 9, about 12:15 PM. The group pauses here for about 5 minutes on the walk from Quincy Market to lunch.`] },
+    visit: { ja: [`12月9日（水） 11:45頃。クインシー・マーケットから昼食会場へ向かう途中に、公園で約5分立ち止まる`],
+             en: [`Wednesday, December 9, about 11:45 AM. The group pauses here for about 5 minutes on the walk from Quincy Market to lunch.`] },
     name: { ja: `ポスト・オフィス・|スクエア`, en: `Post Office Square` },
     alt: { ja: `Norman B. Leventhal Park at Post Office Square`, en: `` },
     sub: { ja: `地上の駐車場を地下に移し、その上につくられた民間運営の公園`, en: `A privately run park built where a parking garage stood, with the garage moved underground.` },
@@ -926,35 +946,49 @@ var P = {
                   `A group of neighboring businesses raised the $80 million cost privately. The garage opened in 1990 and the park in 1992`,
                   `Parking fees repay the building cost and pay for the park's upkeep`] }
   },
-  'allston': {
-    n: 7, lists: [9],
-    time: { ja: `14:30頃から15:30頃、16:10頃から16:30頃`, en: `about 2:30 to 3:30 PM and 4:10 to 4:30 PM` },
-    name: { ja: `ハーバード大学の|キャンパス`, en: `Harvard campus` },
-    short: { ja: `ハーバード大学の|キャンパス`, en: `Harvard campus` },
+  'harvard': {
+    n: 7,
+    time: { ja: `14:00頃から15:50頃`, en: `about 2:00 to 3:50 PM` },
+    name: { ja: `ハーバード大学|（ケンブリッジ側の|キャンパス）`, en: `Harvard University, the Cambridge campus` },
+    short: { ja: `ハーバード大学`, en: `Harvard University` },
     alt: { ja: `Harvard University`, en: `` },
-    sub: { ja: `新研究キャンパスから、ビジネス・スクール、ハーバード・ヤードまで、大学全体を歩いて見学`, en: `A walk across the whole university: the new research campus, the Business School and Harvard Yard.` },
-    plan: { ja: `大学全体を、3つの区間に分けて歩いて見学`, en: `The whole campus, on foot in three parts.` },
-    visit: { ja: [`12月9日（水） 14:30頃から15:30頃。新研究キャンパスから、ビジネス・スクールとウィークス橋を通って、ホテルまで歩く`,
-                  `12月9日（水） 16:10頃から16:30頃。ハーバード・スクエアとハーバード・ヤードを通って、GSDのガンド・ホールまで歩く`],
-             en: [`Wednesday, December 9, about 2:30 to 3:30 PM: from the new research campus through the Business School and over the Weeks Footbridge to the hotel.`,
-                  `Wednesday, December 9, about 4:10 to 4:30 PM: through Harvard Square and Harvard Yard to Gund Hall at GSD.`] },
-    maps: [{ q: `The Atlas Hotel, 40 Western Avenue, Boston, MA 02134`, label: { ja: `地図：新研究キャンパスの入口`, en: `Map: research campus entrance` } },
-           { q: `Baker Library, 25 Harvard Way, Boston, MA 02163`, label: { ja: `地図：ビジネス・スクール`, en: `Map: Business School` } },
-           { q: `Weeks Footbridge, Cambridge, MA`, label: { ja: `地図：ウィークス橋`, en: `Map: Weeks Footbridge` } },
-           { q: `Harvard Yard, Cambridge, MA 02138`, label: { ja: `地図：ハーバード・ヤード`, en: `Map: Harvard Yard` } }],
-    facts: { ja: [`1636年創立の、米国で最も古い大学。学部のハーバード・カレッジと、12の大学院（専門職大学院を含む）からなる`,
-                  `キャンパスはチャールズ川の両岸に広がる。ケンブリッジ側にハーバード・ヤードと学部生の寮、ボストン側のオールストン地区に、ビジネス・スクール、理工系の校舎、新研究キャンパス`,
+    sub: { ja: `1636年創立の、米国で最も古い大学。約300年前の建物と現代の校舎、学生寮が並ぶキャンパスを歩く`, en: `The oldest university in the United States, founded in 1636: a walk among 300-year-old halls, modern buildings and student houses.` },
+    plan: { ja: `ケンブリッジ側のキャンパスを、3つの区間に分けて歩いて見学`, en: `The Cambridge campus on foot, in three parts.` },
+    visit: { ja: [`12月9日（水） 14:00頃から15:50頃。サイエンス・センター、音楽ホール、ロー・スクール、ハーバード・ヤード、学生寮（ハウス）の順に歩く`],
+             en: [`Wednesday, December 9, about 2:00 to 3:50 PM: the Science Center, a music hall, the Law School, Harvard Yard and the student houses, in that order.`] },
+    maps: [{ q: `Harvard Science Center, 1 Oxford Street, Cambridge, MA 02138`, label: { ja: `地図：サイエンス・センター`, en: `Map: Science Center` } },
+           { q: `Langdell Hall, Harvard Law School, Cambridge, MA 02138`, label: { ja: `地図：ロー・スクール`, en: `Map: Law School` } },
+           { q: `Harvard Yard, Cambridge, MA 02138`, label: { ja: `地図：ハーバード・ヤード`, en: `Map: Harvard Yard` } },
+           { q: `Lowell House, 10 Holyoke Place, Cambridge, MA 02138`, label: { ja: `地図：ローウェル・ハウス`, en: `Map: Lowell House` } }],
+    facts: { ja: [`学部のハーバード・カレッジと、12の大学院（専門職大学院を含む）からなる。ケンブリッジ側に、ハーバード・ヤードと学部生の寮が集まる`,
                   `キャンパスは、ハーバード・ビジネス・スクール出身の井口が、ご一緒に歩きながらご案内`,
-                  `見学は3区間：14時30分から新研究キャンパス、15時からビジネス・スクールとチャールズ川（ホテルまで）、16時10分からハーバード・スクエアとハーバード・ヤード（GSDまで）`],
-             en: [`Founded in 1636, the oldest university in the United States. It is made up of Harvard College, for undergraduates, and 12 graduate and professional schools`,
-                  `The campus spans both banks of the Charles River: Harvard Yard and the undergraduate houses on the Cambridge side, and the Business School, the engineering school and the new research campus on the Boston side, in Allston`,
+                  `サイエンス・センターの前で車を降りて歩き始め、16時前に、大学のシャトルバスでビジネス・スクールへ（順路8）`],
+             en: [`Harvard College, for undergraduates, and 12 graduate and professional schools. Harvard Yard and the undergraduate houses are on the Cambridge side`,
                   `Nobu Iguchi, a Harvard Business School graduate, walks the campus with the group and shows them around`,
-                  `The walk comes in three parts: the new research campus from 2:30 PM, the Business School and the Charles River on the way to the hotel from 3:00 PM, and Harvard Square and Harvard Yard on the way to GSD from 4:10 PM`] }
+                  `The walk starts where the car stops, in front of the Science Center. Before 4:00 PM, Harvard's shuttle bus takes the group to the Business School (stop 8)`] }
+  },
+  'allston': {
+    n: 8, lists: [9],
+    time: { ja: `16:00頃から16:40頃`, en: `about 4:00 to 4:40 PM` },
+    name: { ja: `ハーバード・ビジネス・|スクールと|新研究キャンパス`, en: `Harvard Business School and the new research campus` },
+    short: { ja: `ビジネス・スクールと|新研究キャンパス`, en: `Business School and research campus` },
+    alt: { ja: `Harvard Business School / Enterprise Research Campus`, en: `` },
+    sub: { ja: `川の対岸のオールストン地区。1927年のれんが造りのキャンパスと、2026年に開業した研究地区が、通りを挟んで向き合う`, en: `Across the river in Allston, the 1927 brick campus of the Business School faces a research district opened in 2026.` },
+    plan: { ja: `大学のシャトルバスで往復し、ビジネス・スクールと、通りの向かいの新研究キャンパスを見学`, en: `By Harvard's shuttle bus and back: the Business School and the new research campus across the street.` },
+    visit: { ja: [`12月9日（水） 16:00頃から16:40頃。大学のシャトルバスで往復`], en: [`Wednesday, December 9, about 4:00 to 4:40 PM, by Harvard's shuttle bus and back.`] },
+    maps: [{ q: `Baker Library, 25 Harvard Way, Boston, MA 02163`, label: { ja: `地図：ベーカー図書館`, en: `Map: Baker Library` } },
+           { q: `The Atlas Hotel, 40 Western Avenue, Boston, MA 02134`, label: { ja: `地図：新研究キャンパスの入口`, en: `Map: research campus entrance` } }],
+    facts: { ja: [`ボストン市のオールストン地区。チャールズ川を挟んで、ハーバード・ヤードのあるケンブリッジ側の対岸`,
+                  `ビジネス・スクールは1927年からここにある。通りの向かいでは、大学の新研究キャンパスの第1期が2026年6月に開業`,
+                  `見学の途中で日没（16時11分頃）を迎え、暗くなり始める`],
+             en: [`The Allston neighborhood of Boston, across the Charles River from Harvard Yard and the Cambridge side`,
+                  `The Business School has been here since 1927. Across the street, Phase 1 of Harvard's new research campus opened in June 2026`,
+                  `Sunset (about 4:11 PM) comes during the visit, and it starts to get dark`] }
   }
 };
-var GUIDED = [];   /* no cards since December 5: GSD is stop 8 on the route, and the section shows only when it has a card */
-var ROUTE = ['charles-square', 'ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston', 'gsd'];
-var PASSBY = ['seaport', 'boston-public-market', 'post-office-square', 'winthrop-center'];
+var GUIDED = ['gsd'];   /* since December 5: the December 10 venue, shown after the December 9 sections; no GSD stop on December 9 */
+var ROUTE = ['charles-square', 'ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'harvard', 'allston'];
+var PASSBY = ['seaport', 'post-office-square', 'winthrop-center'];
 
 /* ---------- Route map data ----------
    Made by scripts/map_make.py. Land: City of Boston neighborhood boundaries (Boston Redevelopment Authority).
@@ -985,9 +1019,9 @@ var MAP_OVER = {
   h: 320,
   scale: 83.4,
   water: 'M521,107L520,102L521,100L527,94L528,92L531,91L529,87L529,86L534,84L545,91L555,85L555,83L544,77L545,76L550,72L564,81L568,81L568,79L563,74L563,72L557,64L557,63L559,63L565,71L567,71L568,69L570,70L572,70L575,73L576,73L576,72L566,60L565,58L566,57L568,58L581,73L582,73L587,69L597,81L599,80L599,79L589,67L593,63L592,61L593,57L594,57L604,68L605,68L606,66L593,49L595,47L597,48L600,46L604,50L606,49L598,41L600,35L604,28L602,24L602,23L604,23L612,32L613,33L614,31L610,12L605,10L597,9L592,9L590,10L583,7L583,6L587,-1L590,0L592,1L613,5L613,5L615,-6L651,-6L652,-3L653,0L654,5L655,7L655,11L657,13L653,15L646,16L646,19L647,21L646,23L647,24L650,24L652,28L655,29L655,30L652,30L652,32L657,33L657,36L658,38L657,43L651,42L650,43L653,45L653,51L655,53L656,56L658,59L655,63L652,65L651,69L647,74L641,71L638,71L635,69L633,69L633,70L639,74L637,78L639,80L636,81L634,80L633,81L633,82L635,84L635,85L633,85L632,86L633,88L632,92L634,93L636,92L638,94L636,99L636,100L639,100L644,103L644,106L646,107L647,110L650,109L651,110L646,123L647,124L651,121L653,122L650,130L655,132L661,136L653,148L654,150L661,154L670,142L673,142L679,147L682,146L684,143L690,148L685,158L683,162L684,164L685,163L692,150L696,152L698,152L701,154L705,153L706,157L709,159L710,164L720,165L721,160L723,159L726,162L726,283L719,280L708,299L707,299L702,295L712,276L711,275L709,276L707,275L707,273L706,272L695,291L689,290L685,297L684,298L682,297L681,294L674,290L687,266L687,265L682,262L680,262L667,287L666,287L660,284L674,258L674,257L666,253L665,253L651,279L650,279L647,277L648,274L645,272L658,248L655,247L650,255L645,253L642,255L635,251L640,240L640,239L631,235L622,235L614,238L607,245L565,321L563,322L552,322L543,325L543,323L555,318L558,311L558,309L561,307L583,261L582,258L584,255L586,255L591,245L589,241L591,240L593,240L595,236L599,228L597,226L598,222L603,221L602,219L599,218L604,215L603,213L600,214L599,214L599,212L601,211L601,206L600,205L596,206L595,201L600,200L602,202L606,202L608,199L608,195L607,194L593,197L592,196L592,194L613,190L613,185L612,184L604,187L601,184L599,183L594,184L592,183L592,173L594,172L600,174L602,177L606,176L607,173L612,171L611,170L603,171L592,166L592,163L594,162L603,166L604,164L604,159L608,160L609,159L608,157L606,157L604,158L599,157L599,155L601,154L602,148L599,146L591,144L592,142L605,144L606,143L605,141L599,140L599,137L597,136L597,134L602,134L603,133L603,131L600,130L603,129L603,127L595,128L595,127L595,126L601,124L599,118L597,118L591,123L588,120L597,110L596,108L595,108L589,115L588,115L586,113L587,110L583,107L585,102L584,101L578,109L575,108L573,109L563,107L553,107L547,109L541,116L537,117L537,119L535,120L533,118L524,124L523,122L522,116L525,108L524,107ZM-6,144L-6,132L-3,128L8,118L14,117L21,112L26,108L31,102L32,97L31,92L23,79L24,71L28,66L32,62L40,58L45,57L55,58L61,60L70,67L80,77L85,85L90,97L97,104L99,105L106,103L121,102L129,105L136,111L142,123L143,130L143,141L142,150L143,152L143,178L144,180L146,198L143,216L146,223L147,233L152,239L163,246L181,254L189,255L193,253L198,252L201,253L205,252L222,252L230,250L245,243L253,241L264,237L336,204L338,204L341,202L391,179L399,178L400,176L403,175L404,173L403,172L401,171L400,168L385,167L378,164L378,163L379,162L394,165L404,165L438,118L438,117L434,114L423,107L420,109L418,108L416,105L418,103L423,103L446,119L447,121L449,122L451,122L455,125L456,127L455,129L459,132L466,122L447,109L447,107L450,105L452,105L462,111L464,109L465,113L467,114L469,114L470,110L479,105L480,103L483,104L484,102L486,103L488,104L490,105L491,103L494,103L495,101L499,103L516,103L518,110L516,112L517,115L516,116L513,116L504,113L495,108L494,108L493,109L496,112L495,113L492,113L484,115L473,121L471,125L467,124L458,136L459,138L457,144L454,143L449,145L445,147L442,150L440,154L439,168L439,172L439,189L437,196L438,198L439,201L436,209L435,211L432,212L427,223L425,223L425,220L428,217L427,215L424,216L420,222L416,224L407,227L361,244L356,249L357,251L357,252L332,261L309,265L303,268L301,268L292,273L286,272L277,273L268,272L258,268L251,267L228,269L207,267L194,263L187,263L181,262L167,262L158,259L139,244L133,237L130,228L132,214L137,196L135,182L137,180L135,177L134,160L135,151L134,147L134,143L133,129L128,115L127,114L123,114L121,113L105,115L98,113L93,109L89,109L83,106L74,90L72,82L70,77L62,69L56,65L49,64L42,65L36,67L32,70L30,73L31,77L32,80L37,87L40,93L41,99L40,104L39,107L27,118L5,130ZM488,92L487,91L486,88L483,85L483,84L484,84L490,91L491,95L493,97L493,98L492,98ZM387,237L402,232L404,231L407,233L407,234L394,238L387,242L386,241ZM360,250L362,247L378,241L380,241L383,242L381,246L364,252L362,252Z',
-  walk: 'M102,166L104,153L112,134L127,115L133,108L130,103L120,99L109,100L99,100L96,74M96,74L124,66L140,57L159,43',
+  walk: '',
   frame: [511.5, 169.5, 187.2, 131.5],
-  pins: { 'charles-square': [96, 74], 'allston': [102, 166], 'gsd': [159, 43] },
+  pins: { 'charles-square': [96, 74], 'harvard': [150, 48], 'allston': [102, 166] },
   dinner: [479, 273]
 };
 /* MAP-DATA-END */
@@ -1472,7 +1506,7 @@ var GUIDE = {
     ]
   },
 
-  'allston': {
+  'harvard': {
     key: [{ h: { ja: `ハーバード大学`, en: `Harvard University` }, rows: [
       { k: { ja: `創立`, en: `Founded` },
         v: { ja: `1636年10月28日。マサチューセッツ湾植民地の議会の議決による`, en: `October 28, 1636, by a vote of the Great and General Court of the Massachusetts Bay Colony` } },
@@ -1482,6 +1516,66 @@ var GUIDE = {
         v: { ja: `学部のハーバード・カレッジと、12の大学院（専門職大学院を含む）`, en: `Harvard College and 12 graduate and professional schools` } },
       { k: { ja: `最古の建物`, en: `Oldest building` },
         v: { ja: `マサチューセッツ・ホール（1720年）。今も学長室と1年生の寮が入る`, en: `Massachusetts Hall (1720), which still holds the president's office and first-year rooms` } }
+    ] }, { h: { ja: `学部生の住まい`, en: `Where undergraduates live` }, rows: [
+      { k: { ja: `1年生`, en: `First year` }, v: { ja: `ハーバード・ヤードとその周りの寮`, en: `Dormitories in and around Harvard Yard` } },
+      { k: { ja: `2年生から`, en: `From the second year` }, v: { ja: `12ある寮（ハウス）のどれか。うち9つは、ハーバード・スクエアとチャールズ川の間`, en: `One of 12 houses, nine of them between Harvard Square and the Charles River` } },
+      { k: { ja: `ハウス制度`, en: `House system` }, v: { ja: `1930年に始まる。ローウェル学長が、オックスフォード大学とケンブリッジ大学に倣ってつくった`, en: `Begun in 1930 by President A. Lawrence Lowell, modeled on Oxford and Cambridge` } }
+    ] }],
+    history: [
+      { y: { ja: `1636年`, en: `1636` }, t: { ja: `ハーバード大学創立`, en: `Harvard is founded` } },
+      { y: { ja: `1720年`, en: `1720` }, t: { ja: `マサチューセッツ・ホール完成。今も残る最古の建物`, en: `Massachusetts Hall is finished, the oldest building still standing` } },
+      { y: { ja: `1817年`, en: `1817` }, t: { ja: `ロー・スクール創立`, en: `The Law School is founded` } },
+      { y: { ja: `1878年`, en: `1878` }, t: { ja: `メモリアル・ホールが大学に引き渡される`, en: `Memorial Hall is handed over to Harvard` } },
+      { y: { ja: `1889年`, en: `1889` }, t: { ja: `ハーバード・ヤードの正門、ジョンストン門が完成`, en: `Johnston Gate, the main gate of Harvard Yard, is finished` } },
+      { y: { ja: `1914年`, en: `1914` }, t: { ja: `音楽棟とペイン・ホールが完成`, en: `The Music Building and Paine Hall are finished` } },
+      { y: { ja: `1915年`, en: `1915` }, t: { ja: `ワイドナー図書館が開館`, en: `Widener Library opens` } },
+      { y: { ja: `1930年`, en: `1930` }, t: { ja: `最初の寮（ハウス）として、ダンスター・ハウスとローウェル・ハウスが開く`, en: `Dunster and Lowell, the first houses, open` } },
+      { y: { ja: `1932年`, en: `1932` }, t: { ja: `メモリアル教会が完成`, en: `The Memorial Church is dedicated` } },
+      { y: { ja: `1973年`, en: `1973` }, t: { ja: `サイエンス・センターが開館`, en: `The Science Center opens` } },
+      { y: { ja: `1984年`, en: `1984` }, t: { ja: `サイエンス・センター前にタナー噴水`, en: `The Tanner Fountain is installed by the Science Center` } },
+      { y: { ja: `2008年`, en: `2008` }, t: { ja: `ローウェル・ハウスのロシアの鐘が、モスクワの修道院へ戻る`, en: `Lowell House's Russian bells go back to their Moscow monastery` } },
+      { y: { ja: `2019年`, en: `2019` }, t: { ja: `ローウェル・ハウスが改修を終えて再開`, en: `Lowell House reopens after its renewal` } }
+    ],
+    sources: [
+      { t: `Harvard University: About Harvard`, u: `https://www.harvard.edu/about/` },
+      { t: `Harvard College: What is the difference between Harvard College and Harvard University?`, u: `https://college.harvard.edu/resources/faq/what-difference-between-harvard-college-and-harvard-university` },
+      { t: `Britannica: Harvard University summary`, u: `https://www.britannica.com/summary/Harvard-University` },
+      { t: `Harvard Planning: Massachusetts Hall`, u: `https://harvardplanning.emuseum.com/sites/951/massachusetts-hall` },
+      { t: `Harvard Gazette: Enter to grow in wisdom, a tour of Harvard's gates (2005)`, u: `https://news.harvard.edu/gazette/story/2005/12/enter-to-grow-in-wisdom/` },
+      { t: `Wikipedia: Harvard Yard`, u: `https://en.wikipedia.org/wiki/Harvard_Yard` },
+      { t: `Harvard Gazette: Biography of a bronze (2013)`, u: `https://news.harvard.edu/gazette/story/2013/10/biography-of-a-bronze` },
+      { t: `Harvard Gazette: Iconic John Harvard statue is the star of the Yard (2019)`, u: `https://news.harvard.edu/gazette/story/2019/09/iconic-john-harvard-statue-is-the-star-of-the-yard/` },
+      { t: `Wikipedia: Statue of John Harvard`, u: `https://en.wikipedia.org/wiki/Statue_of_John_Harvard` },
+      { t: `Harvard Library: Widener Library`, u: `https://library.harvard.edu/libraries/widener/about` },
+      { t: `Harvard Gazette: Widener Library rises from Titanic tragedy (2012)`, u: `https://news.harvard.edu/gazette/story/2012/04/as-result-of-titanics-sinking-widener-library-rose/` },
+      { t: `The Memorial Church of Harvard University: History`, u: `https://memorialchurch.harvard.edu/history-0` },
+      { t: `Harvard Commencement: History of Harvard's oldest tradition`, u: `https://commencement.harvard.edu/history-harvards-oldest-tradition` },
+      { t: `SAH Archipedia: River Houses, Harvard University`, u: `https://sah-archipedia.org/node/13802` },
+      { t: `Harvard College: Commonly asked questions on the housing system`, u: `https://college.harvard.edu/student-life/student-stories/commonly-asked-qs-housing-system` },
+      { t: `Wikipedia: Harvard Law School`, u: `https://en.wikipedia.org/wiki/Harvard_Law_School` },
+      { t: `Wikipedia: Harvard Science Center`, u: `https://en.wikipedia.org/wiki/Harvard_Science_Center` },
+      { t: `The Harvard Crimson: The debut of Harvard's undergraduate Science Center (2023)`, u: `https://www.thecrimson.com/article/2023/6/2/science-center-class-of-1973` },
+      { t: `Harvard Magazine: Which Harvard architecture stands the test of time?`, u: `https://www.harvardmagazine.com/architecture-design/harvard-architecture-sert-bunting-floyd` },
+      { t: `Harvard Planning: Science Center`, u: `https://harvardplanning.emuseum.com/sites/357/science-center` },
+      { t: `Harvard Planning: Fanny Peabody Mason Music Building`, u: `https://harvardplanning.emuseum.com/sites/330/fanny-peabody-mason-music-building` },
+      { t: `Harvard Department of Music: Directions and map`, u: `https://music.fas.harvard.edu/about/directions/` },
+      { t: `Harvard Department of Music: Practice rooms and music department spaces`, u: `https://music.fas.harvard.edu/resources/practice-rooms-and-instrument-storage` },
+      { t: `ArtsBoston: John Knowles Paine Concert Hall`, u: `https://calendar.artsboston.org/print/venue/480` },
+      { t: `Wikipedia: Sanders Theatre`, u: `https://en.wikipedia.org/wiki/Sanders_Theatre` },
+      { t: `Wikipedia: Lowell House`, u: `https://en.wikipedia.org/wiki/Lowell_House` },
+      { t: `Harvard Gazette: An introduction to the Houses first-years will call home (2021)`, u: `https://news.harvard.edu/gazette/story/2021/03/an-introduction-to-the-houses-first-years-will-call-home` },
+      { t: `Dunster House: History`, u: `https://dunster.harvard.edu/history` },
+      { t: `Harvard Magazine: Harkness and history at Harvard (2013)`, u: `https://www.harvardmagazine.com/2013/10/harkness-and-history` },
+      { t: `The Harvard Crimson: The history of Harvard housing (2014)`, u: `https://www.thecrimson.com/article/2014/2/27/harvard-housing-timeline/` },
+      { t: `The Harvard Crimson: The rise and fall of the House system (2000)`, u: `https://thecrimson.com/article/2000/6/8/the-rise-and-fall-of-the` },
+      { t: `Harvard Gazette: Unveiling Lowell House renewal (2017)`, u: `https://news.harvard.edu/gazette/story/2017/03/unveiling-lowell-house-renewal/` }
+    ]
+  },
+  'allston': {
+    key: [{ h: { ja: `ハーバード・ビジネス・スクール`, en: `Harvard Business School` }, rows: [
+      { k: { ja: `設立`, en: `Founded` }, v: { ja: `1908年`, en: `1908` } },
+      { k: { ja: `この地へ`, en: `Here since` }, v: { ja: `1927年。銀行家ジョージ・F・ベーカーの寄付で、川のボストン側にキャンパスを建設`, en: `1927, when a gift from the banker George F. Baker paid for a campus on the Boston side of the river` } },
+      { k: { ja: `中心の建物`, en: `Centerpiece` }, v: { ja: `ベーカー図書館（1927年）。設計はMcKim, Mead & White`, en: `Baker Library (1927), designed by McKim, Mead & White` } }
     ] }, { h: { ja: `新研究キャンパス`, en: `The new research campus` }, rows: [
       { k: { ja: `計画の規模`, en: `Scale` },
         v: { ja: `全体は約15ヘクタールの計画。第1期は約3.6ヘクタール、延べ約8.4万㎡`,
@@ -1515,17 +1609,13 @@ var GUIDE = {
                      `For Phase 1 the developer secured $750 million of construction loans in 2023`] } }
     ],
     history: [
-      { y: { ja: `1636年`, en: `1636` }, t: { ja: `ハーバード大学創立`, en: `Harvard is founded` } },
-      { y: { ja: `1720年`, en: `1720` }, t: { ja: `マサチューセッツ・ホール完成。今も残る最古の建物`, en: `Massachusetts Hall is finished, the oldest building still standing` } },
-      { y: { ja: `1889年`, en: `1889` }, t: { ja: `ハーバード・ヤードの正門、ジョンストン門が完成`, en: `Johnston Gate, the main gate of Harvard Yard, is finished` } },
       { y: { ja: `1903年`, en: `1903` }, t: { ja: `ハーバード・スタジアム完成`, en: `Harvard Stadium opens` } },
       { y: { ja: `1908年`, en: `1908` }, t: { ja: `ハーバード・ビジネス・スクール設立`, en: `Harvard Business School is established` } },
-      { y: { ja: `1915年`, en: `1915` }, t: { ja: `ワイドナー図書館が開館`, en: `Widener Library opens` } },
       { y: { ja: `1927年`, en: `1927` }, t: { ja: `ビジネス・スクールが川のボストン側に移転。ウィークス橋も完成`, en: `The Business School moves to the Boston side of the river. The Weeks Footbridge opens` } },
-      { y: { ja: `1932年`, en: `1932` }, t: { ja: `メモリアル教会が完成`, en: `The Memorial Church is dedicated` } },
-      { y: { ja: `2019年`, en: `2019` }, t: { ja: `大学が、新研究キャンパスの開発事業者にTishman Speyerを選定`, en: `Harvard selects Tishman Speyer to develop the Enterprise Research Campus` } },
+      { y: { ja: `2019年`, en: `2019` }, t: { ja: `大学が、新研究キャンパスの開発事業者にTishman Speyerを選定`, en: `Harvard selects Tishman Speyer to develop the new research campus` } },
       { y: { ja: `2021年`, en: `2021` }, t: { ja: `理工系の新校舎が開校`, en: `The Science and Engineering Complex opens` } },
       { y: { ja: `2023年`, en: `2023` }, t: { ja: `新研究キャンパス第1期が着工`, en: `Phase 1 of the campus breaks ground` } },
+      { y: { ja: `2026年1月`, en: `January 2026` }, t: { ja: `入口のアトラス・ホテルが開業`, en: `The Atlas Hotel opens at the entrance` } },
       { y: { ja: `2026年6月`, en: `June 2026` }, t: { ja: `第1期が開業`, en: `Phase 1 opens` } }
     ],
     sources: [
@@ -1536,29 +1626,15 @@ var GUIDE = {
       { t: `Boston Real Estate Times: Harvard Enterprise Research Campus`, u: `https://bostonrealestatetimes.com/largest-construction-projects-series-harvard-enterprise-research-campus-transforming-allston-into-a-global-innovation-hub/` },
       { t: `Harvard Business School: Building HBS`, u: `https://www.library.hbs.edu/hc/buildinghbs/introduction.html` },
       { t: `Harvard: Science and Engineering Complex`, u: `https://hcp.campusservices.harvard.edu/active-projects/science-engineering-complex-sec` },
-      { t: `Harvard University: About Harvard`, u: `https://www.harvard.edu/about/` },
-      { t: `Harvard College: What is the difference between Harvard College and Harvard University?`, u: `https://college.harvard.edu/resources/faq/what-difference-between-harvard-college-and-harvard-university` },
-      { t: `Britannica: Harvard University summary`, u: `https://www.britannica.com/summary/Harvard-University` },
-      { t: `Harvard Planning: Massachusetts Hall`, u: `https://harvardplanning.emuseum.com/sites/951/massachusetts-hall` },
-      { t: `Harvard Gazette: Enter to grow in wisdom, a tour of Harvard's gates (2005)`, u: `https://news.harvard.edu/gazette/story/2005/12/enter-to-grow-in-wisdom/` },
-      { t: `Wikipedia: Harvard Yard`, u: `https://en.wikipedia.org/wiki/Harvard_Yard` },
-      { t: `Harvard Gazette: Biography of a bronze (2013)`, u: `https://news.harvard.edu/gazette/story/2013/10/biography-of-a-bronze` },
-      { t: `Harvard Gazette: Iconic John Harvard statue is the star of the Yard (2019)`, u: `https://news.harvard.edu/gazette/story/2019/09/iconic-john-harvard-statue-is-the-star-of-the-yard/` },
-      { t: `Wikipedia: Statue of John Harvard`, u: `https://en.wikipedia.org/wiki/Statue_of_John_Harvard` },
-      { t: `Harvard Library: Widener Library`, u: `https://library.harvard.edu/libraries/widener/about` },
-      { t: `Harvard Gazette: Widener Library rises from Titanic tragedy (2012)`, u: `https://news.harvard.edu/gazette/story/2012/04/as-result-of-titanics-sinking-widener-library-rose/` },
-      { t: `The Memorial Church of Harvard University: History`, u: `https://memorialchurch.harvard.edu/history-0` },
-      { t: `Harvard Commencement: History of Harvard's oldest tradition`, u: `https://commencement.harvard.edu/history-harvards-oldest-tradition` },
       { t: `Harvard Business School: Baker Library and Bloomberg Center`, u: `https://www.hbs.edu/about/campus-and-culture/campus-built-on-philanthropy/baker-library-bloomberg-center` },
       { t: `Wikipedia: John W. Weeks Bridge`, u: `https://en.wikipedia.org/wiki/John_W._Weeks_Bridge` },
-      { t: `SAH Archipedia: River Houses, Harvard University`, u: `https://sah-archipedia.org/node/13802` },
-      { t: `Harvard College: Commonly asked questions on the housing system`, u: `https://college.harvard.edu/student-life/student-stories/commonly-asked-qs-housing-system` },
       { t: `Northeastern Global News: The course of the Head of the Charles Regatta`, u: `https://news.northeastern.edu/?p=95414` },
       { t: `Wikipedia: Harvard Stadium`, u: `https://en.wikipedia.org/wiki/Harvard_Stadium` },
       { t: `Harvard Gazette: Tishman Speyer to develop first phase of Enterprise Research Campus (2019)`, u: `https://news.harvard.edu/gazette/story/2019/12/tishman-speyer-to-develop-first-phase-of-enterprise-research-campus/` },
       { t: `Harvard Gazette: Atlas Hotel opens at the Enterprise Research Campus (2026)`, u: `https://news.harvard.edu/gazette/story/2026/03/atlas-hotel-opens-at-the-enterprise-research-campus/` },
       { t: `CoStar: Harvard opens first on-campus convention center, the David Rubenstein Treehouse`, u: `https://www.costar.com/article/24068507/harvard-opens-first-on-campus-convention-center-with-design-that-mimics-being-in-a-treehouse` },
-      { t: `SAH Archipedia: Harvard University Science and Engineering Complex`, u: `https://sah-archipedia.org/node/85214` }
+      { t: `SAH Archipedia: Harvard University Science and Engineering Complex`, u: `https://sah-archipedia.org/node/85214` },
+      { t: `Harvard Transportation: Getting to Allston`, u: `https://transportation.harvard.edu/resource/allston` }
     ]
   },
 
@@ -1729,8 +1805,8 @@ var THEMES = {
 };
 var STOPS = {
   'gsd': {
-    why: { ja: `翌日の最終講評に先立ち、品川のスタジオの学生が制作してきた場所を見学`,
-           en: `See where the Shinagawa studio worked, ahead of tomorrow's review.` }
+    why: { ja: `品川浦をテーマにした秋学期スタジオの、最終講評の会場。学生の提案と教員の講評から、品川の計画に生かせる考え方を直接聞ける`,
+           en: `The venue of the final review of the fall studio on Shinagawa-ura. The students' proposals and the faculty's comments can be heard first-hand for Shinagawa's planning.` }
   },
   'charles-square': {
     n: 1, themes: [3, 7],
@@ -1866,36 +1942,6 @@ var STOPS = {
       { t: `Obayashi Corporation: Shinagawa Grand Commons and Central Garden (in Japanese)`, u: `https://www.obayashi.co.jp/chronicle/works/37110.html` }
     ]
   },
-  'boston-public-market': {
-    pass: true, themes: [2],
-    name: { ja: `ボストン・|パブリック・マーケット`, en: `Boston Public Market` },
-    short: { ja: `パブリック・マーケット`, en: `Boston Public Market` },
-    alt: { ja: `Boston Public Market`, en: `` },
-    sub: { ja: `ニューイングランド産だけを扱う、非営利団体運営の屋内市場`, en: `An indoor market run by a nonprofit, selling only what comes from New England.` },
-    plan: { ja: `時間が許せば、約10分立ち寄り`, en: `An optional stop of about 10 minutes, if time allows.` },
-    addr: `100 Hanover Street, Boston, MA 02108`,
-    maps: [{ q: `Boston Public Market, 100 Hanover Street, Boston, MA 02108` }],
-    visit: { ja: [`12月9日（水） 11:45頃。時間が許せば、クインシー・マーケットの見学の前に約10分立ち寄り`],
-             en: [`Wednesday, December 9, about 11:45 AM. If time allows, the group stops here for about 10 minutes before Quincy Market.`] },
-    why: { ja: `この市場を形づくるのは一つの規則：売るものはすべてニューイングランド産。非営利団体が出店者を選び、支える。独立した店が並ぶ通りの個性を保つ方法の参考`,
-           en: `One rule shapes the market: everything sold must come from New England. A nonprofit selects and supports the vendors, which is how a street of independent shops stays curated.` },
-    look: { ja: [`小さな店の区画のつくりと照明`, `昼どきの買い物客の顔ぶれ`], en: [`How small stalls are fitted and lit`, `Who shops at noon`] },
-    facts: { ja: [`地下鉄ヘイマーケット駅の真上にある建物の1階に入る、通年営業の屋内市場`,
-                  `非営利団体Boston Public Market Associationが運営し、2015年7月30日に開業`,
-                  `ニューイングランドの生産者や職人など、30を超える店が出店`],
-             en: [`A year-round indoor market on the ground floor of a building directly above Haymarket station`,
-                  `Run by the nonprofit Boston Public Market Association, it opened on July 30, 2015`,
-                  `Over 30 New England food producers and artisans sell here`] },
-    dev: [
-      { k: { ja: `運営者`, en: `Operator` }, v: { ja: `Boston Public Market Association。2001年に設立された非営利団体`, en: `The Boston Public Market Association, a nonprofit formed in 2001` } },
-      { k: { ja: `資金`, en: `Funding` }, v: { ja: `設計、許認可、建設のために1,300万ドルを調達。州が最初の資金を出し、市と寄付者も参加`, en: `It raised $13M for design, permitting and construction. The state was the seed funder, joined by the City and donors` } },
-      { k: { ja: `出店の規則`, en: `Vendor rule` }, v: { ja: `売るものはすべて、ニューイングランドで生産されたものか、同地域に由来するもの（季節の範囲で）`, en: `Everything sold is produced or originates in New England, as the seasons allow` } },
-      { k: { ja: `営業時間`, en: `Hours` }, v: { ja: `水曜から土曜は8時から20時、日曜から火曜は8時から18時`, en: `Wednesday to Saturday 8 AM to 8 PM, Sunday to Tuesday 8 AM to 6 PM` } }
-    ],
-    sources: [
-      { t: `Boston Public Market: About`, u: `https://bostonpublicmarket.org/about/` }
-    ]
-  },
   'markets': {
     themes: [2], devNote: true,
     why: { ja: `古い建物に新しい店を入れる手法は、1976年に成功した。50年後の今、土地は市の所有だが、2074年までの99年の賃貸借契約のため、店の構成や修繕について市の発言力は小さい。市の計画責任者は、この市場がボストン市民にとっての魅力を失ったと述べている。老舗の通りが地元のものであり続けるかは、出店者を選ぶ権限を誰が持つかで決まる`,
@@ -1938,8 +1984,8 @@ var STOPS = {
     plan: { ja: `昼食会場のある建物。昼食の前後に通り抜ける`, en: `The building where the group has lunch, walked through before or after.` },
     addr: `115 Federal Street, Boston, MA 02110`,
     maps: [{ q: `Winthrop Center, 115 Federal Street, Boston, MA 02110` }],
-    visit: { ja: [`12月9日（水） 12:30から14:00。この建物の中のVermilionで昼食`],
-             en: [`Wednesday, December 9, 12:30 to 2:00 PM. Lunch is at Vermilion, inside this building.`] },
+    visit: { ja: [`12月9日（水） 12:00から13:30。この建物の中のVermilionで昼食`],
+             en: [`Wednesday, December 9, 12:00 to 1:30 PM. Lunch is at Vermilion, inside this building.`] },
     why: { ja: `1階が公共の空間になっている例。The Connectorは、市との協定により、週7日、1日16時間以上、一般に開放する義務がある。2024年4月、週末に閉めていたことについて、市の計画開発局が所有者に是正を求めた。民間の建物の中の公共の通路は、義務を文書で定め、守らせて初めて機能する`,
            en: `The ground floor is a public room. Under an agreement with the City, The Connector must stay open to the public seven days a week, at least 16 hours a day. In April 2024 the City's planning agency told the owner to end its weekend closures. A public route through private space works when the duty is written and enforced.` },
     look: { ja: [`昼どきにThe Connectorを使っている人`, `私的な空間と公共の空間の境目`], en: [`Who uses The Connector at lunch`, `Where private and public space meet`] },
@@ -1963,9 +2009,36 @@ var STOPS = {
       { t: `City of Boston: City Council meeting transcript, April 24, 2017`, u: `https://content.boston.gov/sites/default/files/file/document_files/2017/05/gop_2017-4-24_0566.pdf` }
     ]
   },
+  'harvard': {
+    parts: [
+      { name: { ja: `サイエンス・センター、|音楽ホール、ロー・スクール`, en: `The Science Center, the music halls and the Law School` }, themes: [2],
+        why: { ja: `大きな新しい建物を、歴史ある建物の間にどう建てるかの例。1973年のサイエンス・センターは、段々に高さを下げて隣のメモリアル・ホールなどを立て、前の広場と噴水で通る人を迎える。品川で、新しい大型の建物を、今ある街になじませる時の参考`,
+               en: `How to fit a big new building among historic ones. The 1973 Science Center steps down to defer to neighbors such as Memorial Hall, and greets passersby with a plaza and a fountain. A model for fitting large new buildings into Shinagawa's existing streets.` },
+        look: { ja: [`サイエンス・センターの高さが、メモリアル・ホールの側で低くなる様子`, `広場で人が座る場所と、その数`],
+                en: [`How the Science Center's height drops toward Memorial Hall`, `Where people sit on the plaza, and how many there are`] },
+        dev: [
+          { k: { ja: `資金`, en: `Funding` }, v: { ja: `ポラロイドの共同創業者エドウィン・ランドが、1968年に1,250万ドルを寄付して計画が実現`, en: `Edwin Land, Polaroid's co-founder, gave $12.5 million in 1968, which made the project happen` } },
+          { k: { ja: `建物`, en: `Building` }, v: { ja: `1973年完成。設計はSert, Jackson and Associates。完成当時、プレキャスト・コンクリート造として世界最大`, en: `Finished in 1973 to a design by Sert, Jackson and Associates; at the time the largest precast concrete structure in the world` } },
+          { k: { ja: `増築`, en: `Addition` }, v: { ja: `2004年、オックスフォード・ストリート側と西の端を増築。設計はボストンのLeers Weinzapfel`, en: `In 2004, additions on Oxford Street and at the west end, designed by Leers Weinzapfel of Boston` } }
+        ] },
+      { name: { ja: `ハーバード・ヤード`, en: `Harvard Yard` }, themes: [2],
+        why: { ja: `約300年前の建物が、今も日々の仕事と暮らしに使われている例。1720年のマサチューセッツ・ホールには、学長室と1年生の寮が入る。古い建物を、記念物として残すだけでなく、使い続けて守っている`,
+               en: `Buildings about 300 years old still in daily use: Massachusetts Hall, from 1720, holds the president's office and first-year rooms. Old buildings are kept by using them, not only by preserving them.` },
+        look: { ja: [`塀と門に囲まれた中庭と、外の通りとの違い`], en: [`How the walls and gates set the Yard apart from the street outside`] } },
+      { name: { ja: `学生寮（ハウス）`, en: `The student houses` }, themes: [4],
+        why: { ja: `住まいを、人が交わる場として設計した例。1930年のハウス制度は、家の豊かさや出身の違う学生が、同じ寮で暮らし、食事をともにすることをねらった。品川の住宅でも、共用の食堂や中庭が、住む人同士のつながりを生む参考になる`,
+               en: `Housing designed for people to mix. The 1930 house plan aimed for a community where differences of wealth and origin matter less, with students living and eating together. For Shinagawa's housing, shared dining rooms and courtyards can build ties among residents.` },
+        look: { ja: [`寮の中庭が、外の通りとどうつながっているか`], en: [`How the courtyards meet the street`] },
+        dev: [
+          { k: { ja: `資金`, en: `Funding` }, v: { ja: `イェール大学の卒業生エドワード・ハークネスが、約1,300万ドルを寄付（1929年）。新築3棟と、既存の寮を改めた4棟で制度が始まった`, en: `Edward Harkness, a Yale graduate, gave about $13 million (1929). The system began with three new houses and four made from existing halls` } },
+          { k: { ja: `ローウェル・ハウス`, en: `Lowell House` }, v: { ja: `1930年完成。2017年夏から約2年の改修を経て、2019年に再開。改修後は、学生414人が暮らす`, en: `Finished in 1930. Renewed over about two years from summer 2017 and reopened in 2019; it now houses 414 students` } }
+        ] }
+    ]
+  },
   'allston': {
     parts: [
-      { name: { ja: `新研究キャンパス|（オールストン）`, en: `The new research campus in Allston` }, themes: [4, 5, 7], devNote: true,
+      { name: { ja: `ハーバード・|ビジネス・スクール`, en: `Harvard Business School` } },
+      { name: { ja: `新研究キャンパス`, en: `The new research campus` }, themes: [4, 5, 7], devNote: true,
     why: { ja: `一つの土地所有者が、かつての鉄道とトラックの貨物ヤードで、数十年かけて地区を段階的に整備する例。第1期で、研究施設の隣に住宅、ホテル、会議場、店舗、公園をそろえたため、研究施設の入居が進む間も、街として機能している`,
            en: `A landowner phasing a district over decades on a former rail and truck yard. The first phase put homes, a hotel, a conference center, shops and a park beside the labs, so the place works while the lab space fills.` },
     look: { ja: [`平日の午後に、通りに面した1階で営業している店`], en: [`What is open at street level on a weekday afternoon`] },
@@ -1975,8 +2048,6 @@ var STOPS = {
       { k: { ja: `住宅`, en: `Housing` }, v: { ja: `343戸のうち86戸（25%）が所得制限付き。ハーバード大学は別に2,500万ドル（約40億円）を、地元の手頃な住宅のための基金に拠出`, en: `86 of the 343 homes (25%) are income-restricted. Harvard also pledged $25M (about ¥4 billion) to an affordable housing fund for Allston and Brighton` } },
       { k: { ja: `研究施設の入居`, en: `Lab leasing` }, v: { ja: `Roche傘下のGenentechが、研究施設約3万7,000m²の約4分の1を賃借`, en: `Genentech, part of Roche, has leased about a quarter of the roughly 37,000 m² (400,000 sq ft) of lab space` } }
     ] },
-      { name: { ja: `ビジネス・スクールと|チャールズ川`, en: `The Business School and the Charles River` } },
-      { name: { ja: `ハーバード・スクエアと|ハーバード・ヤード`, en: `Harvard Square and Harvard Yard` } }
     ],
     sources: [
       { t: `Harvard Magazine: Harvard and City Leaders Celebrate ERC Opening (June 2026)`, u: `https://www.harvardmagazine.com/university-news/erc-official-opening-celebration` },
@@ -2009,20 +2080,26 @@ Object.keys(STOPS).forEach(function (id) {
   });
 });
 var BACKGROUND = ['big-dig', 'made-land', 'chapter-91'];
-/* ---------- For first-time visitors ----------
-   FIRST adds to a place page a short list for someone who has never been there: what it is, what to see, simple history
-   and practical notes. first: { ja, en, photos (photo keys shown under the list) }. A page with parts takes parts: one
-   entry per part (null for none). Sources are added to the page's list. Add a fact only after reading its source. */
-var FIRST = {
+/* ---------- Highlights for a visitor ----------
+   TOUR opens each place page with what a visitor enjoys there: a short title and a sentence or two per highlight.
+   items: [{ h: title, t: text, photo: a photo key shown after that highlight (optional) }]. A page in parts takes
+   parts: one list per part (null for none). Sources are added to the page's list. Add a fact only after reading its source. */
+var TOUR = {
   'charles-square': {
-    first: { ja: [`ハーバード・スクエアは、ボストンの隣の市、ケンブリッジの中心。地下鉄レッドラインのハーバード駅があり、ボストン都心と結ばれる`,
-                  `街の始まりは1630年にできた村ニュータウンで、1638年にケンブリッジと改名`,
-                  `書店やカフェが多い学生街で、年間800万人を超える人が訪れる`,
-                  `ホテル内のイタリア料理店Bar Enzaは、前日12月8日の夕食会場。2021年9月に開業した`],
-             en: [`Harvard Square is the center of Cambridge, the city next to Boston. Harvard station on the Red Line links it with downtown Boston`,
-                  `The town began in 1630 as the village of Newtowne and was renamed Cambridge in 1638`,
-                  `It is a student town of bookstores and cafes, visited by more than 8 million people a year`,
-                  `Bar Enza, the Italian restaurant in the hotel and the dinner venue on December 8, opened in September 2021`] },
+    items: [
+      { h: { ja: `ケンブリッジの中心`, en: `The heart of Cambridge` },
+        t: { ja: `ハーバード・スクエアは、ボストンの隣の市、ケンブリッジの中心。地下鉄レッドラインのハーバード駅があり、ボストン都心と結ばれる`,
+             en: `Harvard Square is the center of Cambridge, the city next to Boston. Harvard station on the Red Line links it with downtown Boston` } },
+      { h: { ja: `1630年に始まった街`, en: `A town begun in 1630` },
+        t: { ja: `街の始まりは、1630年にできた村ニュータウン。8年後の1638年に、ケンブリッジと改名された`,
+             en: `The town began in 1630 as the village of Newtowne and was renamed Cambridge eight years later, in 1638` } },
+      { h: { ja: `書店とカフェの学生街`, en: `Bookstores and cafes` },
+        t: { ja: `年間800万人を超える人が訪れる学生街で、書店やカフェが多い`,
+             en: `A student town of bookstores and cafes, visited by more than 8 million people a year` } },
+      { h: { ja: `前夜の夕食の店`, en: `Last night's dinner` },
+        t: { ja: `ホテル内のイタリア料理店Bar Enzaは、12月8日の夕食会場。2021年9月に開業した`,
+             en: `Bar Enza, the Italian restaurant in the hotel and the dinner venue on December 8, opened in September 2021` } }
+    ],
     sources: [
       { t: `Wikipedia: Harvard Square`, u: `https://en.wikipedia.org/wiki/Harvard_Square` },
       { t: `Boston University: Getting to Know Your Neighborhood, Harvard Square`, u: `https://www.bu.edu/articles/2009/getting-to-know-your-neighborhood-harvard-square` },
@@ -2032,14 +2109,26 @@ var FIRST = {
     ]
   },
   'ferry': {
-    first: { ja: [`乗り場のセントラル・ワーフは、1969年開館のニューイングランド水族館の隣`,
-                  `水族館の入口の外にあるアザラシの水槽は、入館しなくても無料で見られる`,
-                  `船からは、都心の高層ビル群と空港が見える`,
-                  `12月の海の上は風が冷たいため、手袋や帽子があると安心`],
-             en: [`Central Wharf, where the group boards, is next to the New England Aquarium, opened in 1969`,
-                  `The harbor seal tank outside the Aquarium entrance can be seen for free, without a ticket`,
-                  `From the boat you see the downtown towers and the airport`,
-                  `The wind on the water is cold in December, so gloves and a hat help`] },
+    items: [
+      { h: { ja: `水族館の隣から乗船`, en: `Boarding beside the Aquarium` },
+        t: { ja: `乗り場のセントラル・ワーフは、1969年開館のニューイングランド水族館の隣`,
+             en: `Central Wharf, where the group boards, is next to the New England Aquarium, opened in 1969` } },
+      { h: { ja: `入口の外のアザラシ`, en: `Seals at the door` },
+        t: { ja: `水族館の入口の外にあるアザラシの水槽は、入館しなくても無料で見られる`,
+             en: `The harbor seal tank outside the Aquarium entrance can be seen for free, without a ticket` } },
+      { h: { ja: `船から見る景色`, en: `The view from the boat` },
+        t: { ja: `約10分の短い船旅で、都心の高層ビル群と空港が見える`,
+             en: `A ride of about 10 minutes, with the downtown towers and the airport in view` } },
+      { h: { ja: `空港にも寄る船`, en: `A boat that calls at the airport` },
+        t: { ja: `この航路は、ノース・ステーション付近、水族館付近、シーポート、ローガン空港の4か所を巡る`,
+             en: `The loop calls at four stops: near North Station, near the Aquarium, the Seaport and Logan Airport` } },
+      { h: { ja: `よみがえった港`, en: `A harbor brought back` },
+        t: { ja: `かつて汚れていたボストン港は、1985年に始まった約38億ドルの浄化事業で、2000年頃から水質が大きく改善した`,
+             en: `Boston Harbor was badly polluted. A cleanup that began in 1985 and cost about $3.8 billion has made the water much cleaner since around 2000` } },
+      { h: { ja: `冬の海風`, en: `A cold wind on the water` },
+        t: { ja: `12月の海の上は風が冷たいため、手袋や帽子があると安心`,
+             en: `The wind on the water is cold in December, so gloves and a hat help` } }
+    ],
     sources: [
       { t: `New England Aquarium: Central Wharf`, u: `https://neaq.org/central-wharf` },
       { t: `New England Aquarium: Our History`, u: `https://www.neaq.org/?p=3435` },
@@ -2048,18 +2137,42 @@ var FIRST = {
     ]
   },
   'fish-pier': {
-    first: { ja: [`観光施設ではなく、今も漁船が魚を水揚げし、埠頭の建物で事業者が加工と出荷をしている作業の場`,
-                  `見学の間は、トラックやフォークリフトの動きに注意`],
-             en: [`It is not a tourist site: boats still land their catch here, and businesses in the pier buildings process and ship it`,
-                  `Watch for trucks and forklifts during the visit`] }
+    items: [
+      { h: { ja: `110年続く漁港`, en: `A fish pier for 110 years` },
+        t: { ja: `1914年に開業し、今も漁船が魚を水揚げする。米国で最も古くから操業を続ける漁港施設`,
+             en: `Opened in 1914, it still lands fish today: the oldest working fish pier in the United States` } },
+      { h: { ja: `開業時は世界最新の埠頭`, en: `Once the most modern in the world` },
+        t: { ja: `1914年の開業時は、世界で最も近代的な水産埠頭とされた。水揚げの最盛期は1936年で、年間約15万トン`,
+             en: `When it opened in 1914 it was called the most modern fish pier in the world. Landings peaked in 1936, at about 339 million pounds a year` } },
+      { h: { ja: `魚の取引所だった建物`, en: `The old fish exchange` },
+        t: { ja: `埠頭の旧取引所の建物は、今は会議施設と事務所に使われている`,
+             en: `The pier's old fish exchange building now holds a conference center and offices` } },
+      { h: { ja: `観光地ではない作業場`, en: `A workplace, not a sight` },
+        t: { ja: `埠頭の建物では、事業者が魚の加工と出荷をしている。見学の間は、トラックやフォークリフトの動きに注意`,
+             en: `Businesses in the pier buildings process and ship the catch. Watch for trucks and forklifts during the visit` } },
+      { h: { ja: `魚料理の店から、ロボットの拠点へ`, en: `From a fish house to robots` },
+        t: { ja: `2019年に閉店した魚料理店No Name Restaurantの建物は、海で使うロボットの開発拠点に変わる予定。2026年11月に、港湾局が運営者を選んだ`,
+             en: `The building of the No Name Restaurant, a seafood house that closed in 2019, is to become a hub for marine robots. The port authority chose the operator in November 2026` } }
+    ]
   },
   'seaport': {
-    first: { ja: [`港に面したボストン現代美術館（ICA）は2006年完成。最上階が、水辺の遊歩道の上に大きく張り出す`,
-                  `ICAは、ボストンで約100年ぶりに建てられた美術館`,
-                  `張り出しの下は、港を眺める階段状の座席がある、誰でも入れる広場`],
-             en: [`The Institute of Contemporary Art (ICA) on the harbor opened in 2006. Its top floor juts out over the waterfront walk`,
-                  `The ICA was the first museum built in Boston in about a century`,
-                  `Under the overhang is a public plaza with stepped seats facing the harbor`] },
+    items: [
+      { h: { ja: `海に張り出す美術館`, en: `A museum over the water` },
+        t: { ja: `港に面したボストン現代美術館（ICA）は2006年完成。最上階が、水辺の遊歩道の上に大きく張り出す`,
+             en: `The Institute of Contemporary Art (ICA) on the harbor opened in 2006. Its top floor juts out over the waterfront walk` } },
+      { h: { ja: `約100年ぶりの美術館`, en: `The first museum in a century` },
+        t: { ja: `ICAは、ボストンで約100年ぶりに建てられた美術館`,
+             en: `The ICA was the first museum built in Boston in about a century` } },
+      { h: { ja: `港を眺める階段席`, en: `Steps facing the harbor` },
+        t: { ja: `張り出しの下は、港を眺める階段状の座席がある、誰でも入れる広場`,
+             en: `Under the overhang is a public plaza with stepped seats facing the harbor` } },
+      { h: { ja: `2000年頃までは駐車場`, en: `Parking lots until about 2000` },
+        t: { ja: `今のビル街は、2000年頃まで、港と鉄道の跡地に駐車場が広がる場所だった`,
+             en: `Until about 2000, today's towers were parking lots on old port and rail land` } },
+      { h: { ja: `空港へ直行するバス`, en: `A bus straight to the airport` },
+        t: { ja: `2004年に開業したバス高速輸送「シルバーライン」が、サウス・ステーションと空港を結ぶ`,
+             en: `The Silver Line, a bus rapid transit line opened in 2004, links South Station with the airport` } }
+    ],
     sources: [
       { t: `SAH Archipedia: Institute of Contemporary Art`, u: `https://sah-archipedia.org/node/14144` },
       { t: `Diller Scofidio + Renfro: Institute of Contemporary Art`, u: `https://dsrny.com/project/institute-of-contemporary-art` }
@@ -2067,21 +2180,37 @@ var FIRST = {
   },
   'fort-point': {
     parts: [
-      { ja: [`1773年12月16日、英国の課税に抗議した人々が、この近くで船に乗り込み、342箱の茶を海に投げ捨てた。独立戦争につながった出来事の一つ「ボストン茶会事件」`,
-             `コングレス・ストリート橋には、当時の船2隻（エレノア号とビーバー号）を再現した「ボストン茶会事件 船と博物館」がある`,
-             `近くの子ども博物館の前の水辺には、高さ約12m（40フィート）の牛乳瓶の形をした売店が立つ。1934年に別の町で建てられ、1977年に船でここへ運ばれた`],
-        en: [`On December 16, 1773, people protesting British taxes boarded ships near here and threw 342 chests of tea into the sea. The Boston Tea Party was one of the events that led to the War of Independence`,
-             `On the Congress Street Bridge is the Boston Tea Party Ships & Museum, with replicas of two ships of the time, the Eleanor and the Beaver`,
-             `Nearby, on the waterfront outside the Boston Children's Museum, stands a 40-foot (12 m) milk bottle, a snack stand built in 1934 in another town and brought here by barge in 1977`],
-        photos: ['tea-party'] },
-      { ja: [`サウス・ステーションは1899年開業。ニューヨークやワシントンへ向かうアムトラックの列車と、近郊の通勤列車が発着`,
-             `駅舎の上の大時計は手巻き式。動いている手巻きの時計の機構として、ニューイングランドで最大`,
-             `駅前の広場はデューイ・スクエア。次に歩くグリーンウェイは、ここから北へ続く`],
-        en: [`South Station opened in 1899. Amtrak trains to New York and Washington and local commuter trains leave from here`,
-             `The big clock on top of the station building is wound by hand, the largest working hand-wound clock mechanism in New England`,
-             `The square in front of the station is Dewey Square, where the Greenway walk heads north`] }
+      [ { h: { ja: `紅茶が海に消えた夜`, en: `The night the tea went into the sea` },
+          t: { ja: `1773年12月16日、英国の課税に抗議した人々が、この近くで船に乗り込み、約340箱の茶を海に投げ捨てた。独立戦争につながった「ボストン茶会事件」`,
+               en: `On December 16, 1773, people protesting British taxes boarded ships near here and threw about 340 chests of tea into the sea: the Boston Tea Party, one of the events that led to the War of Independence` } },
+        { h: { ja: `再現された2隻の船`, en: `Two replica ships` },
+          t: { ja: `コングレス・ストリート橋には、当時の船2隻（エレノア号とビーバー号）を再現した「ボストン茶会事件 船と博物館」がある`,
+               en: `On the Congress Street Bridge is the Boston Tea Party Ships & Museum, with replicas of two ships of the time, the Eleanor and the Beaver` },
+          photo: 'tea-party' },
+        { h: { ja: `芸術家の集まる倉庫街`, en: `An artists' quarter` },
+          t: { ja: `1970年代、羊毛取引の衰退で空いた倉庫に、芸術家が移り住んだ。今も、ニューイングランドで最大とされる芸術家の集積がある`,
+               en: `In the 1970s artists moved into warehouses left empty as the wool trade faded. It is still called the largest community of artists in New England` } },
+        { h: { ja: `一人の建築家の倉庫群`, en: `Warehouses by one architect` },
+          t: { ja: `1880年代から1920年代のれんが造りの倉庫は、ほぼすべてを、土地を造成したボストン埠頭会社の専属建築家が設計した`,
+               en: `The brick warehouses of the 1880s to 1920s were nearly all designed by the staff architect of the Boston Wharf Company, which made the land` } },
+        { h: { ja: `高さ12mの牛乳瓶`, en: `A 40-foot milk bottle` },
+          t: { ja: `子ども博物館の前の水辺には、牛乳瓶の形をした売店が立つ。1934年に別の町で建てられ、1977年に船でここへ運ばれた`,
+               en: `On the waterfront outside the Boston Children's Museum stands a 40-foot (12 m) milk bottle, a snack stand built in 1934 in another town and brought here by barge in 1977` } } ],
+      [ { h: { ja: `1899年開業の駅`, en: `A station from 1899` },
+          t: { ja: `サウス・ステーションは1899年開業。ニューヨークやワシントンへ向かうアムトラックの列車と、近郊の通勤列車が発着`,
+               en: `South Station opened in 1899. Amtrak trains to New York and Washington and local commuter trains leave from here` } },
+        { h: { ja: `全米一の駅だった`, en: `Once America's busiest station` },
+          t: { ja: `開業してほどなく、全米で最も利用の多い駅になった。今も、ニューイングランドで最も利用の多い交通拠点`,
+               en: `Soon after it opened it became the busiest station in the country, and it is still New England's busiest transit hub` } },
+        { h: { ja: `ビッグ・ベンに倣った大時計`, en: `A clock modeled on Big Ben` },
+          t: { ja: `駅舎の上の大時計は、ロンドンのビッグ・ベンを手本にした手巻き式。動いている手巻きの時計の機構として、ニューイングランドで最大`,
+               en: `The clock on top of the station is styled after London's Big Ben and wound by hand: the largest working hand-wound clock mechanism in New England` } },
+        { h: { ja: `緑の道の始まり`, en: `Where the Greenway begins` },
+          t: { ja: `駅前の広場はデューイ・スクエア。次に歩くグリーンウェイは、ここから北へ続く`,
+               en: `The square in front of the station is Dewey Square, where the Greenway walk heads north` } } ]
     ],
     sources: [
+      { t: `Wikipedia: Boston Tea Party`, u: `https://en.wikipedia.org/wiki/Boston_Tea_Party` },
       { t: `History Hit: Boston Tea Party Ships & Museum`, u: `https://www.historyhit.com/locations/boston-tea-party-ships-museum/` },
       { t: `WBUR: What it's like to work inside the Hood Milk Bottle (2024)`, u: `https://www.wbur.org/news/2024/08/16/hood-milk-bottle-boston-history-ice-cream-newsletter` },
       { t: `Atlas Obscura: Hood Milk Bottle`, u: `https://atlasobscura.com/places/hood-milk-bottle` },
@@ -2090,29 +2219,56 @@ var FIRST = {
     ]
   },
   'greenway': {
-    first: { ja: [`公園の名は、ケネディ大統領の母ローズ・ケネディにちなむ`,
-                  `園内には、馬の代わりにロブスターやアザラシなど、ボストン港とニューイングランドの生き物に乗る回転木馬がある`,
-                  `公園の下には、今も高速道路のトンネルが通る`,
-                  `北の端の先は、ボストンで最も古い住宅地ノース・エンド。「リトル・イタリー」と呼ばれ、イタリア料理店や菓子店が並ぶ`],
-             en: [`The park is named for Rose Kennedy, President Kennedy's mother`,
-                  `The park has a carousel of Boston Harbor and New England animals, such as lobsters and seals, in place of horses`,
-                  `The highway still runs in a tunnel under the park`,
-                  `Past the north end of the park is the North End, Boston's oldest residential neighborhood. Known as Little Italy, it is lined with Italian restaurants and bakeries`] },
+    items: [
+      { h: { ja: `大統領の母の名を持つ公園`, en: `Named for a president's mother` },
+        t: { ja: `公園の名は、ケネディ大統領の母ローズ・ケネディにちなむ`,
+             en: `The park is named for Rose Kennedy, President Kennedy's mother` } },
+      { h: { ja: `高速道路は父の名、公園は娘の名`, en: `Father's highway, daughter's park` },
+        t: { ja: `ローズ・ケネディはノース・エンド生まれ。撤去された高架道路には、その父である元ボストン市長の名が付いていた`,
+             en: `Rose Kennedy was born in the North End, and the elevated highway that came down was named for her father, a former mayor of Boston` } },
+      { h: { ja: `ロブスターに乗る回転木馬`, en: `Ride a lobster` },
+        t: { ja: `園内の回転木馬は、馬の代わりに、ロブスターやアザラシなど、ボストン港とニューイングランドの生き物に乗る`,
+             en: `The park's carousel has lobsters, seals and other Boston Harbor and New England animals in place of horses` } },
+      { h: { ja: `7つの水景と900本の木`, en: `Fountains and 900 trees` },
+        t: { ja: `園内には、噴水などの水景が7か所、樹木が約900本。植栽は有機的な方法で手入れされている`,
+             en: `The park has seven fountains and water features and about 900 trees, all tended organically` } },
+      { h: { ja: `動かせるいすと無料の無線LAN`, en: `Movable chairs and free Wi-Fi` },
+        t: { ja: `動かせるいすとテーブル、無料の無線LANがあり、毎日7時から23時まで開いている`,
+             en: `Movable chairs and tables and free Wi-Fi; the park is open daily from 7 AM to 11 PM` } },
+      { h: { ja: `足元を走る高速道路`, en: `A highway underfoot` },
+        t: { ja: `公園の下には、今も高速道路のトンネルが通る`,
+             en: `The highway still runs in a tunnel under the park` } },
+      { h: { ja: `北の先はリトル・イタリー`, en: `Little Italy to the north` },
+        t: { ja: `北の端の先は、ボストンで最も古い住宅地ノース・エンド。「リトル・イタリー」と呼ばれ、イタリア料理店や菓子店が並ぶ`,
+             en: `Past the north end of the park is the North End, Boston's oldest residential neighborhood. Known as Little Italy, it is lined with Italian restaurants and bakeries` } }
+    ],
     sources: [
       { t: `Afar: Rose Fitzgerald Kennedy Greenway`, u: `https://www.afar.com/places/rose-fitzgerald-kennedy-greenway-boston` },
       { t: `Boston Planning: North End`, u: `https://www.bostonplans.org/Neighborhoods/North-End` }
     ]
   },
   'markets': {
-    first: { ja: [`隣のファニエル・ホール（1742年完成）は、独立の前に市民が集会を開いた建物で、「自由のゆりかご」と呼ばれる`,
-                  `屋根の上の金色のバッタの風見は、ボストンで最も有名な風見とされる`,
-                  `歩道の赤いれんがの線は「フリーダム・トレイル」。独立に関わる史跡16か所を結ぶ約4kmの散策路で、ファニエル・ホールもその一つ`,
-                  `クインシー・マーケットの中の長い通路には軽食の店が並び、クラム・チャウダー（貝のクリームスープ）やロブスター・ロールなど、地元の魚介料理を手軽に味わえる`],
-             en: [`Faneuil Hall next door, finished in 1742, is where townspeople met before independence. It is called the Cradle of Liberty`,
-                  `The gilded grasshopper weathervane on its roof is called the most famous weathervane in Boston`,
-                  `The red brick line in the sidewalk is the Freedom Trail, a 2.5-mile (4 km) walk linking 16 historic sites; Faneuil Hall is one of them`,
-                  `The long hall inside Quincy Market is lined with food stands serving local seafood such as clam chowder and lobster rolls`],
-             photos: ['faneuil-hall'] },
+    items: [
+      { h: { ja: `自由のゆりかご`, en: `The Cradle of Liberty` },
+        t: { ja: `隣のファニエル・ホール（1742年完成）は、独立の前に市民が集会を開いた建物で、「自由のゆりかご」と呼ばれる`,
+             en: `Faneuil Hall next door, finished in 1742, is where townspeople met before independence. It is called the Cradle of Liberty` },
+        photo: 'faneuil-hall' },
+      { h: { ja: `屋根の上の金色のバッタ`, en: `The golden grasshopper` },
+        t: { ja: `ファニエル・ホールの屋根の上の、金色のバッタの風見は、ボストンで最も有名な風見とされる`,
+             en: `The gilded grasshopper weathervane on Faneuil Hall is called the most famous weathervane in Boston` } },
+      { h: { ja: `歩道の赤い線`, en: `The red line in the sidewalk` },
+        t: { ja: `歩道の赤いれんがの線は「フリーダム・トレイル」。独立に関わる史跡16か所を結ぶ約4kmの散策路で、ファニエル・ホールもその一つ`,
+             en: `The red brick line in the sidewalk is the Freedom Trail, a 2.5-mile (4 km) walk linking 16 historic sites; Faneuil Hall is one of them` } },
+      { h: { ja: `ちょうど150年目の再出発`, en: `Reborn on its 150th birthday` },
+        t: { ja: `クインシー・マーケットは1826年開業。再生後の再開業は1976年8月26日で、開業からちょうど150年の日だった`,
+             en: `Quincy Market opened in 1826 and reopened after its renewal on August 26, 1976, exactly 150 years later` } },
+      { h: { ja: `増税なしで建てた市場`, en: `Built without new taxes` },
+        t: { ja: `名前は、建設を進めた市長ジョサイア・クインシーから。増税も借り入れもせずに建てたと伝わる`,
+             en: `It is named for Mayor Josiah Quincy, who is said to have built it without raising taxes or borrowing` } },
+      { h: { ja: `名物を一口`, en: `A taste of Boston` },
+        t: { ja: `クインシー・マーケットの長い通路には軽食の店が並び、クラム・チャウダー（貝のクリームスープ）やロブスター・ロールなど、地元の魚介料理を手軽に味わえる`,
+             en: `The long hall inside Quincy Market is lined with food stands serving local seafood such as clam chowder and lobster rolls` } }
+    ],
     sources: [
       { t: `National Park Service: Faneuil Hall, the Cradle of Liberty`, u: `https://home.nps.gov/articles/000/fh-overview.htm` },
       { t: `Wikipedia: Faneuil Hall`, u: `https://en.wikipedia.org/wiki/Faneuil_Hall` },
@@ -2121,86 +2277,157 @@ var FIRST = {
       { t: `Time Out Boston: Quincy Market`, u: `https://www.timeout.com/boston/shopping/quincy-market` }
     ]
   },
-  'boston-public-market': {
-    first: { ja: [`野菜、肉、魚、チーズ、パン、花など、30を超える地元の店が1か所に集まる`,
-                  `同じ建物には、地下鉄の駅の入口、州の自動車局の窓口、駐車場のほか、地下を通る高速道路の換気設備も入る`,
-                  `外の通りでは、金曜と土曜に、1830年頃から続く青空市場「ヘイマーケット」が開かれる。訪問日の水曜は開かれない`],
-             en: [`More than 30 local stalls in one hall sell vegetables, meat, fish, cheese, bread, flowers and more`,
-                  `The same building holds a subway entrance, a state motor vehicle office, a garage and vents for the highway tunnel below`,
-                  `On Fridays and Saturdays the open-air Haymarket, dating from about 1830, fills the street outside. It is not open on Wednesday, the day of the visit`] },
-    sources: [
-      { t: `New England Today: Inside the New Boston Public Market`, u: `https://newengland.com/food/inside-the-new-boston-public-market/` },
-      { t: `Wikipedia: Boston Public Market`, u: `https://en.wikipedia.org/wiki/Boston_Public_Market` }
-    ]
-  },
   'post-office-square': {
-    first: { ja: [`公園の向かいには、1933年に郵便局と裁判所として建てられた、アール・デコ様式の建物が立つ`,
-                  `公園の芝生とベンチは、誰でも自由に使える`],
-             en: [`Across from the park stands an Art Deco building of 1933, built as a post office and courthouse`,
-                  `The lawn and benches of the park are open to everyone`] },
+    items: [
+      { h: { ja: `アール・デコの郵便局`, en: `An Art Deco post office` },
+        t: { ja: `公園の向かいには、1933年に郵便局と裁判所として建てられた、アール・デコ様式の建物が立つ`,
+             en: `Across from the park stands an Art Deco building of 1933, built as a post office and courthouse` } },
+      { h: { ja: `芝生の下に1,400台`, en: `1,400 cars under the lawn` },
+        t: { ja: `芝生とベンチは、誰でも自由に使える。その足元には、地下7層、約1,400台の駐車場が隠れている`,
+             en: `The lawn and benches are open to everyone, and a seven-level garage for about 1,400 cars is hidden below` } },
+      { h: { ja: `民間のお金でできた公園`, en: `A park paid for privately` },
+        t: { ja: `ボストンで初めて、民間の資金で整備された公園とされる。2014年には、米国造園家協会のランドマーク賞を受けた`,
+             en: `It is said to be the first park in Boston built with private money, and it won the American Society of Landscape Architects' Landmark Award in 2014` } },
+      { h: { ja: `庭の手入れは駐車場の係員`, en: `Garage staff as gardeners` },
+        t: { ja: `公園の日常の手入れは、地下の駐車場の係員が担当している`,
+             en: `The park's daily care is done by the staff of the garage below` } }
+    ],
     sources: [
       { t: `GSA: John W. McCormack U.S. Post Office and Courthouse`, u: `https://gsa.gov/node/161267` }
     ]
   },
   'winthrop-center': {
-    first: { ja: [`高さ約210m（691フィート）、53階建て。2023年6月に完成した、ボストン都心（ダウンタウン）で最も高いビル`,
-                  `下の20フロアがオフィス、その上は分譲住宅317戸。オフィス部分は、省エネ性能の厳しい国際基準「パッシブハウス」に沿って建てられ、この基準のオフィスビルとして世界最大とされる`,
-                  `昼食のVermilionは、2024年6月に開業した、ステーキを中心とするレストラン。店名は、長さ約17mのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）に由来`],
-             en: [`At 691 feet (about 210 m) and 53 floors, finished in June 2023, it is the tallest building in Boston's downtown core`,
-                  `The lower 20 floors are offices, with 317 condominiums above. The office part was built to Passive House, a strict international energy standard, and is described as the largest Passive House office building in the world`,
-                  `Vermilion, the lunch venue, is a restaurant known for steak that opened in June 2024. It is named for the red-orange (vermilion) color of the Dale Chihuly glass sculpture above its 55-foot bar`] },
+    items: [
+      { h: { ja: `都心でいちばん高いビル`, en: `Downtown's tallest tower` },
+        t: { ja: `高さ約210m（691フィート）、53階建て。2023年6月に完成した、ボストン都心（ダウンタウン）で最も高いビル`,
+             en: `At 691 feet (about 210 m) and 53 floors, finished in June 2023, it is the tallest building in Boston's downtown core` } },
+      { h: { ja: `世界最大のパッシブハウスのオフィス`, en: `The largest Passive House office` },
+        t: { ja: `下の20フロアがオフィス、その上は分譲住宅317戸。オフィス部分は、省エネ性能の厳しい国際基準「パッシブハウス」に沿って建てられ、この基準のオフィスビルとして世界最大とされる`,
+             en: `The lower 20 floors are offices, with 317 condominiums above. The office part was built to Passive House, a strict international energy standard, and is described as the largest Passive House office building in the world` } },
+      { h: { ja: `店名は朱色のガラス彫刻から`, en: `Named for a red-orange sculpture` },
+        t: { ja: `昼食のVermilionは、ミシュランの星を持つ料理人ジョン・フレイザーが、2024年6月に開いた、ステーキを中心とするレストラン。店名は、長さ約17mのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）に由来`,
+             en: `Vermilion, the lunch venue, is a restaurant known for steak, opened in June 2024 by the Michelin-starred chef John Fraser. It is named for the red-orange (vermilion) color of the Dale Chihuly glass sculpture above its 55-foot bar` } },
+      { h: { ja: `通り抜けの中の食堂街`, en: `Eateries in the passage` },
+        t: { ja: `建物を通り抜ける「The Connector」には、同じ料理人が手がける軽食店の集まり「The Lineup」もある。メキシコ料理、地中海料理、ハンバーガーなど`,
+             en: `The Connector through the building also holds The Lineup, a set of casual eateries by the same chef: Mexican, Mediterranean, burgers and more` } }
+    ],
     sources: [
       { t: `Handel Architects: Winthrop Center`, u: `https://handelarchitects.com/project/winthrop-center` },
       { t: `Architectural Record: The tallest tower in Boston's Financial District`, u: `https://architecturalrecord.com/articles/16801-the-tallest-tower-in-bostons-financial-district-moves-the-energy-performance-needle` },
       { t: `Building Design + Construction: Boston high-rise will be largest Passive House office building in the world`, u: `https://bdcnetwork.com/boston-high-rise-will-be-largest-passive-house-office-building-world` },
       { t: `OpenTable: Vermilion`, u: `https://www.opentable.co.uk/restaurant/profile/1380364` },
+      { t: `Time Out Boston: The Lineup food hall opens (January 2024)`, u: `https://www.timeout.com/boston/news/your-favorite-lunch-order-just-got-a-new-line-up-literally-012424` },
+      { t: `Connect CRE: John Fraser's new restaurant opens at Winthrop Center (2024)`, u: `https://www.connectcre.com/?p=408224` },
       { t: `Boston Business Journal: Downtown Boston's newest restaurant has a 55-foot bar and Chihuly sculpture (2024)`, u: `https://nbcboston.com/boston-business-journal/downtown-bostons-newest-restaurant-has-a-55-foot-bar-and-chihuly-sculpture/3391168/` }
+    ]
+  },
+  'harvard': {
+    parts: [
+      [ { h: { ja: `ポラロイドの寄付で建った校舎`, en: `Built with a Polaroid fortune` },
+          t: { ja: `サイエンス・センター（1973年）は、ポラロイド・カメラの発明者エドウィン・ランドの1,250万ドルの寄付で建った。設計は、当時GSDの学部長だったジョゼップ・ルイ・セルト`,
+               en: `The Science Center (1973) was paid for by a $12.5 million gift from Edwin Land, inventor of the Polaroid camera, and designed by Josep Lluís Sert, then dean of GSD` },
+          photo: 'science-center' },
+        { h: { ja: `カメラの蛇腹のような形`, en: `Shaped like a camera's bellows` },
+          t: { ja: `段々に後退する建物の形は、ポラロイド・カメラの蛇腹にたとえられる。完成当時は、プレキャスト・コンクリート造の建物として世界最大だった`,
+               en: `The building steps back in tiers, likened to the bellows of a Polaroid camera. When it was finished, it was the largest precast concrete structure in the world` } },
+        { h: { ja: `石を並べた噴水と広場`, en: `A fountain of boulders` },
+          t: { ja: `正面の広場には、大きな石を並べたタナー噴水（1984年）。水が出るのは暖かい季節だけ。広場では、キッチンカーやマーケット、コンサートが開かれる`,
+               en: `The plaza in front holds the Tanner Fountain (1984), an installation of large boulders that runs only in warm weather. Food trucks, markets and concerts use the plaza` } },
+        { h: { ja: `チャーチルも立った舞台`, en: `Where Churchill spoke` },
+          t: { ja: `隣のメモリアル・ホールの中には、約1,000席のサンダース・シアター。チャーチル、キング牧師、ゴルバチョフも、ここで講演した`,
+               en: `Next door, Memorial Hall holds Sanders Theatre, with about 1,000 seats. Winston Churchill, Martin Luther King Jr. and Mikhail Gorbachev all spoke here` } },
+        { h: { ja: `約400席の音楽ホール`, en: `A 400-seat concert hall` },
+          t: { ja: `サイエンス・センターのすぐ裏の音楽棟には、約400席のペイン・ホール（1914年）。名は大学で最初の音楽教授にちなみ、音響には、シンフォニー・ホール（1900年）を手がけたウォーレス・セービンが関わった`,
+               en: `Directly behind the Science Center, the Music Building holds Paine Hall (1914), with about 400 seats. It is named for Harvard's first professor of music, and Wallace Sabine, who worked on Symphony Hall (1900), shaped its sound` } },
+        { h: { ja: `世界最大の法律図書館`, en: `The largest law library` },
+          t: { ja: `ロー・スクールは1817年創立で、今も続く法科大学院として米国で最も古い。大学の法律図書館として、世界最大の図書館を持つ`,
+               en: `The Law School, founded in 1817, is the oldest law school in continuous operation in the United States, and has the world's largest academic law library` },
+          photo: 'law-school' },
+        { h: { ja: `最高裁判事16人`, en: `Sixteen Supreme Court justices` },
+          t: { ja: `卒業生から、米国の最高裁判事が16人。今の9人のうち4人も卒業生で、オバマ元大統領もここで学んだ`,
+               en: `Sixteen graduates have sat on the US Supreme Court, four of today's nine among them, and President Obama studied here` } } ],
+      [ { h: { ja: `大学で最も古い場所`, en: `The oldest part of Harvard` },
+          t: { ja: `ハーバード・ヤードは、大学で最も古い区域。れんがの塀と門に囲まれ、1年生の寮の多くがここにある`,
+               en: `Harvard Yard is the oldest part of the university. It is ringed by brick walls and gates, and most first-year dorms are here` } },
+        { h: { ja: `300年使われ続ける建物`, en: `A building in use for 300 years` },
+          t: { ja: `正門のジョンストン門（1889年）の脇には、大学に残る最古の建物、マサチューセッツ・ホール（1720年）。今も学長室と1年生の寮が入る`,
+               en: `Beside Johnston Gate, the main gate (1889), stands Massachusetts Hall (1720), the oldest building still standing at Harvard. It still holds the president's office and first-year rooms` } },
+        { h: { ja: `3つのうその像`, en: `The statue of three lies` },
+          t: { ja: `ジョン・ハーバード像（1884年）の台座には「創立者、1638年」とあるが、彼は寄贈者で、創立は1636年、顔も本人ではない`,
+               en: `The base of the John Harvard statue (1884) reads "Founder, 1638", but he was a donor, the college was founded in 1636, and the face is not his` } },
+        { h: { ja: `金色に光るつま先`, en: `The golden toe` },
+          t: { ja: `訪れる人が幸運を願って左足のつま先に触れるため、そこだけが金色に光る`,
+               en: `Visitors touch the toe of the left shoe for luck, which is why it shines gold` } },
+        { h: { ja: `タイタニック号と図書館`, en: `A library born of the Titanic` },
+          t: { ja: `ワイドナー図書館（1915年）は、大学の中心となる図書館。タイタニック号で亡くなった卒業生ハリー・ワイドナーを記念して、母が寄贈した`,
+               en: `Widener Library (1915) is Harvard's main library. Eleanor Widener gave it in memory of her son Harry, a graduate who died on the Titanic` },
+          photo: 'widener' },
+        { h: { ja: `卒業式の広場`, en: `Where Commencement is held` },
+          t: { ja: `図書館の向かいの白い尖塔は、第一次世界大戦で亡くなった大学関係者を記念するメモリアル教会（1932年）。二つの建物の間の広場で、毎年卒業式が開かれる`,
+               en: `Facing the library, the white steeple belongs to the Memorial Church (1932), which honors the Harvard dead of the First World War. Commencement is held every year in the space between the two` } } ],
+      [ { h: { ja: `オックスフォードに倣った寮`, en: `Modeled on Oxford and Cambridge` },
+          t: { ja: `学部生の寮（ハウス）は、1930年にローウェル学長が、オックスフォード大学とケンブリッジ大学に倣って始めた制度。最初のハウスは、ダンスター・ハウスとローウェル・ハウス`,
+               en: `The house system was begun in 1930 by President A. Lawrence Lowell, modeled on the colleges of Oxford and Cambridge. The first two houses were Dunster and Lowell` } },
+        { h: { ja: `資金はライバル校の卒業生から`, en: `Paid for by a Yale man` },
+          t: { ja: `資金を出したのは、ライバル校イェール大学の卒業生エドワード・ハークネス。母校で計画が進まず、ハーバードに寄付した`,
+               en: `The money came from Edward Harkness, a graduate of rival Yale, after his plan stalled at his own college` } },
+        { h: { ja: `青い鐘楼とロシアの鐘`, en: `The blue tower and the Russian bells` },
+          t: { ja: `ローウェル・ハウス（1930年）の青い屋根の鐘楼は、この辺りの目印。かつては、モスクワの修道院から渡った鐘18個が下がっていた。鐘は2008年に修道院へ返され、今はその複製が鳴る`,
+               en: `Lowell House (1930) and its blue-topped bell tower are a local landmark. The tower once held 18 bells from a Moscow monastery; they went home in 2008, and near-copies ring today` },
+          photo: 'lowell-house' },
+        { h: { ja: `住むハウスが決まる日`, en: `Housing Day` },
+          t: { ja: `1年生はハーバード・ヤード周辺の寮で暮らし、「ハウジング・デー」に、2年生から卒業まで住むハウスを知らされる`,
+               en: `First-year students live in and around the Yard; on Housing Day they learn which house will be home for the rest of their time at Harvard` } },
+        { h: { ja: `川沿いに並ぶハウス`, en: `Houses along the river` },
+          t: { ja: `ハウスは12あり、うち9つはハーバード・スクエアとチャールズ川の間に並ぶ。塔やドームが並ぶ姿は、川の対岸からよく見える`,
+               en: `There are 12 houses, nine of them between Harvard Square and the Charles River. Their towers and domes are best seen from across the river` },
+          photo: 'weeks-bridge' } ]
     ]
   },
   'allston': {
     parts: [
-      { ja: [`2026年6月に開業した、ハーバード大学の新しい地区。研究施設、賃貸住宅、ホテル、会議施設が並ぶ`,
-             `入口のアトラス・ホテル（246室）は2026年1月の開業。隣は大学の会議施設「ツリーハウス」`,
-             `通りの向かいはハーバード・ビジネス・スクール。隣の理工系の校舎（2021年完成）は、ステンレスの網で覆われた外観が目印`,
-             `近くのハーバード・スタジアム（1903年）は、今も使われている大学フットボール場として米国で最も古い。初期の鉄筋コンクリート造`],
-        photos: ['allston'],
-        en: [`A new Harvard district that opened in June 2026, with labs, rental homes, a hotel and a conference center`,
-             `The Atlas Hotel at its entrance (246 rooms) opened in January 2026. Next to it is Harvard's conference center, the Treehouse`,
-             `Harvard Business School is across the street. The engineering building next door, finished in 2021, is wrapped in a stainless steel mesh`,
-             `Nearby Harvard Stadium (1903) is the oldest college football stadium in the US still in use, and an early reinforced concrete structure`] },
-      { ja: [`ハーバード・ビジネス・スクールは1908年設立。1927年に川のボストン側へ移り、銀行家George F. Bakerの寄付で、れんが造りのキャンパスができた`,
-             `中心のベーカー図書館（1927年）は、白い鐘楼が目印。設計はMcKim, Mead & White`,
-             `歩行者専用のウィークス橋（1927年）からは、川沿いに並ぶ学部生の寮（ハウス）の塔やドームが見える`,
-             `学部生は2年生から、12ある寮（ハウス）のどれかに住む。うち9つは、ハーバード・スクエアと川の間`,
-             `10月には、世界最大級のボート競技会「ヘッド・オブ・ザ・チャールズ」が開かれ、橋の上は観客でいっぱいになる`],
-        en: [`Harvard Business School was founded in 1908. In 1927 it moved to the Boston side of the river, to a brick campus paid for by the banker George F. Baker`,
-             `Baker Library (1927) at its center is known by its white bell tower. It was designed by McKim, Mead & White`,
-             `From the Weeks Footbridge (1927), for pedestrians only, you see the towers and domes of the undergraduate houses along the river`,
-             `From their second year, undergraduates live in one of 12 houses; nine of them lie between Harvard Square and the river`,
-             `In October the Head of the Charles, one of the world's largest rowing races, fills the bridge with spectators`] },
-      { ja: [`ハーバード・ヤードは、大学で最も古い区域。れんがの塀と門に囲まれ、1年生の寮の多くがここにある`,
-             `正門のジョンストン門（1889年）の脇には、大学に今も残る最古の建物、マサチューセッツ・ホール（1720年）。今は学長室と1年生の寮が入る`,
-             `ジョン・ハーバード像（1884年）は「3つのうその像」とも呼ばれる。台座には「創立者、1638年」とあるが、彼は寄贈者で、創立は1636年、顔も本人ではない`,
-             `訪れる人が幸運を願って左足のつま先に触れるため、つま先だけが金色に光る`,
-             `ワイドナー図書館（1915年）は、大学の中心となる図書館。タイタニック号で亡くなった卒業生ハリー・ワイドナーを記念して、母が寄贈した`,
-             `その向かいの白い尖塔は、第一次世界大戦で亡くなった大学関係者を記念するメモリアル教会（1932年）。二つの建物の間の広場で、毎年卒業式が開かれる`],
-        en: [`Harvard Yard is the oldest part of the university. It is ringed by brick fences and gates, and most first-year dorms are here`,
-             `Beside Johnston Gate, the main gate (1889), stands Massachusetts Hall (1720), the oldest building still standing at Harvard. It now holds the president's office and first-year rooms`,
-             `The John Harvard statue (1884) is nicknamed the statue of three lies: the base says "Founder, 1638", but he was a donor, the college was founded in 1636, and the face is not his`,
-             `Visitors touch the toe of the left shoe for luck, which is why it shines gold`,
-             `Widener Library (1915) is Harvard's main library. Eleanor Widener gave it in memory of her son Harry, a graduate who died on the Titanic`,
-             `Facing it, the white steeple belongs to the Memorial Church (1932), which honors the Harvard dead of the First World War. Commencement is held every year in the space between the two`],
-        photos: ['widener'] }
+      [ { h: { ja: `銀行家の寄付でできたキャンパス`, en: `A campus from a banker's gift` },
+          t: { ja: `ビジネス・スクールは1908年設立。1927年に川のボストン側へ移り、銀行家ジョージ・F・ベーカーの寄付で、れんが造りのキャンパスができた`,
+               en: `Harvard Business School was founded in 1908. In 1927 it moved to the Boston side of the river, to a brick campus paid for by the banker George F. Baker` } },
+        { h: { ja: `白い鐘楼のベーカー図書館`, en: `Baker Library and its white tower` },
+          t: { ja: `キャンパスの中心のベーカー図書館（1927年）は、白い鐘楼が目印。設計は、マッキム・ミード・アンド・ホワイト`,
+               en: `Baker Library (1927) at the center is known by its white bell tower. It was designed by McKim, Mead & White` } },
+        { h: { ja: `歩いて渡れる橋`, en: `A footbridge to Cambridge` },
+          t: { ja: `歩行者専用のウィークス橋（1927年）が、ケンブリッジ側とつなぐ。10月には、世界最大級のボート競技会「ヘッド・オブ・ザ・チャールズ」で、橋の上が観客でいっぱいになる`,
+               en: `The Weeks Footbridge (1927), for pedestrians only, links it to Cambridge. In October the Head of the Charles, one of the world's largest rowing races, packs the bridge with spectators` } } ],
+      [ { h: { ja: `2026年に開業した新しい街`, en: `A district opened in 2026` },
+          t: { ja: `2026年6月に開業した、大学の新しい地区。研究施設、賃貸住宅、ホテル、会議施設が並ぶ`,
+               en: `A new Harvard district opened in June 2026, with labs, rental homes, a hotel and a conference center` } },
+        { h: { ja: `木造の会議施設「ツリーハウス」`, en: `The Treehouse` },
+          t: { ja: `大学の会議施設「デイヴィッド・ルーベンスタイン・ツリーハウス」は、木材を主な構造とした3階建て。最上階に、600人が入るホールがある。設計はStudio Gang`,
+               en: `Harvard's conference center, the David Rubenstein Treehouse, is a three-story building made mainly of mass timber, with a hall for 600 on the top floor. It was designed by Studio Gang` } },
+        { h: { ja: `入口のホテル`, en: `The hotel at the gate` },
+          t: { ja: `入口のアトラス・ホテル（246室）は、2026年1月の開業`,
+               en: `The Atlas Hotel at the entrance, with 246 rooms, opened in January 2026` } },
+        { h: { ja: `ステンレスの網の校舎`, en: `A building wrapped in steel mesh` },
+          t: { ja: `隣の理工系の校舎（2021年完成）は、ステンレスの網で覆われた外観が目印`,
+               en: `The engineering building next door, finished in 2021, is wrapped in a stainless steel mesh` } },
+        { h: { ja: `コンクリート競技場の草分け`, en: `A pioneer in concrete` },
+          t: { ja: `近くのハーバード・スタジアム（1903年）は、大学スポーツ専用のコンクリート造の競技場として米国で最も古い。大きな建物に鉄筋コンクリートを使った先駆け`,
+               en: `Nearby Harvard Stadium (1903) is the oldest permanent concrete structure in the US built for college sports, and a pioneer of reinforced concrete in large buildings` } } ]
     ]
   },
   'gsd': {
-    first: { ja: [`クインシー通りを挟んだ向かいは、メモリアル・ホール（1878年完成）。南北戦争で北軍として戦死した、ハーバード大学の関係者136人を追悼する建物`,
-                  `教会のように見えるが、教会だったことは一度もない。中には約1,000席のサンダース・シアターと、1年生の食堂がある`,
-                  `同じクインシー通りには、ル・コルビュジエが北米で唯一設計した建物、カーペンター・センター（1963年）と、レンゾ・ピアノの設計で2014年に改修されたハーバード美術館が並ぶ`],
-             en: [`Across Quincy Street is Memorial Hall (1878), built in memory of the 136 Harvard men who died for the Union in the Civil War`,
-                  `It looks like a church but never was one. Inside are Sanders Theatre, with about 1,000 seats, and the first-year dining hall`,
-                  `Also on Quincy Street are the Carpenter Center (1963), Le Corbusier's only building in North America, and the Harvard Art Museums, renovated to a design by Renzo Piano in 2014`],
-             photos: ['memorial-hall'] },
+    items: [
+      { h: { ja: `階段状の製図室「トレイ」`, en: `The trays` },
+        t: { ja: `ガンド・ホール（1972年）の中には、「トレイ」と呼ばれる、階段状に重なる大きな製図室がある。全学科の学生が、一つの屋根の下で制作する`,
+             en: `Inside Gund Hall (1972), big stepped studio floors called the trays let students of every department work under one roof` } },
+      { h: { ja: `教会に見えるホール`, en: `A hall that looks like a church` },
+        t: { ja: `クインシー通りを挟んだ向かいのメモリアル・ホール（1878年）は、南北戦争で北軍として戦死した、ハーバード大学ゆかりの136人を追悼する建物。教会のように見えるが、教会だったことは一度もない`,
+             en: `Across Quincy Street, Memorial Hall (1878) honors the 136 Harvard men who died for the Union in the Civil War. It looks like a church but never was one` },
+        photo: 'memorial-hall' },
+      { h: { ja: `ホールの中`, en: `Inside the hall` },
+        t: { ja: `中には、約1,000席のサンダース・シアターと、1年生の食堂がある`,
+             en: `Inside are Sanders Theatre, with about 1,000 seats, and the first-year dining hall` } },
+      { h: { ja: `北米で唯一のル・コルビュジエ`, en: `Le Corbusier's only building in North America` },
+        t: { ja: `同じクインシー通りには、ル・コルビュジエが北米で唯一設計した建物、カーペンター・センター（1963年）と、レンゾ・ピアノの設計で2014年に改修されたハーバード美術館が並ぶ`,
+             en: `Also on Quincy Street are the Carpenter Center (1963), Le Corbusier's only building in North America, and the Harvard Art Museums, renovated to a design by Renzo Piano in 2014` } }
+    ],
     sources: [
       { t: `Memorial Hall, Harvard University: Frequently asked questions`, u: `https://websites.harvard.edu/memhall/faq` },
       { t: `Harvard Gazette: The making of Memorial Hall (2012)`, u: `https://news.harvard.edu/gazette/story/2012/03/the-making-of-memorial-hall/` },
@@ -2210,27 +2437,38 @@ var FIRST = {
     ]
   },
   'big-dig': {
-    first: { ja: [`ビッグ・ディッグで架けられた、チャールズ川のザキム橋（2003年開通）は10車線。開通時は、世界で最も幅の広い斜張橋だった`,
-                  `撤去された高架道路は、約50年にわたって、都心と水辺やノース・エンドを隔てていた`,
-                  `当日歩くグリーンウェイの下を、今もトンネルの高速道路が走る`],
-             en: [`The Zakim Bridge over the Charles River, built in the Big Dig and opened in 2003, carries ten lanes. When it opened it was the widest cable-stayed bridge in the world`,
-                  `For about 50 years the elevated highway cut downtown off from the waterfront and the North End`,
-                  `The highway still runs in a tunnel under the Greenway, which the group walks`],
-             photos: ['zakim'] },
+    items: [
+      { h: { ja: `幅が世界一だった斜張橋`, en: `Once the widest cable-stayed bridge` },
+        t: { ja: `ビッグ・ディッグで架けられた、チャールズ川のザキム橋（2003年開通）は10車線。開通時は、世界で最も幅の広い斜張橋だった`,
+             en: `The Zakim Bridge over the Charles River, built in the Big Dig and opened in 2003, carries ten lanes. When it opened it was the widest cable-stayed bridge in the world` },
+        photo: 'zakim' },
+      { h: { ja: `50年続いた分断`, en: `Fifty years apart` },
+        t: { ja: `撤去された高架道路は、約50年にわたって、都心と水辺やノース・エンドを隔てていた`,
+             en: `For about 50 years the elevated highway cut downtown off from the waterfront and the North End` } },
+      { h: { ja: `公園の下の高速道路`, en: `The highway below the park` },
+        t: { ja: `当日歩くグリーンウェイの下を、今もトンネルの高速道路が走る`,
+             en: `The highway still runs in a tunnel under the Greenway, which the group walks` } }
+    ],
     sources: [
       { t: `Mass.gov: The Big Dig, tunnels and bridges`, u: `https://www.mass.gov/service-details/the-big-dig-tunnels-and-bridges` },
       { t: `Boston Planning: North End`, u: `https://www.bostonplans.org/Neighborhoods/North-End` }
     ]
   },
   'made-land': {
-    first: { ja: [`ボストンは1630年にできた、米国で最も古い都市の一つ。市の人口は約68万人（2020年）、周辺を含む都市圏は約500万人（2025年）`,
-                  `都心のボストン・コモンは1634年にできた、米国で最も古い公園`,
-                  `バック・ベイは、19世紀に入り江を埋めてつくった街。南北の通りの名は、東から順にArlington、Berkeley、Clarendon、Dartmouthと、頭文字がアルファベット順に並ぶ`,
-                  `夕食のOstraは、バック・ベイと劇場街の境目にある魚介料理の店`],
-             en: [`Boston, founded in 1630, is one of the oldest cities in the United States. About 675,000 people live in the city (2020) and about 5 million in the metro area (2025)`,
-                  `Boston Common downtown, laid out in 1634, is the oldest public park in the United States`,
-                  `Back Bay was built on a filled-in bay in the 19th century. Its cross streets run in alphabetical order from east to west: Arlington, Berkeley, Clarendon, Dartmouth and on to Hereford`,
-                  `Ostra, the dinner venue, is a seafood restaurant where Back Bay meets the Theatre District`] },
+    items: [
+      { h: { ja: `1630年に始まった街`, en: `A city begun in 1630` },
+        t: { ja: `ボストンは1630年にできた、米国で最も古い都市の一つ。市の人口は約68万人（2020年）、周辺を含む都市圏は約500万人（2025年）`,
+             en: `Boston, founded in 1630, is one of the oldest cities in the United States. About 675,000 people live in the city (2020) and about 5 million in the metro area (2025)` } },
+      { h: { ja: `米国で最も古い公園`, en: `America's oldest park` },
+        t: { ja: `都心のボストン・コモンは、1634年にできた米国で最も古い公園`,
+             en: `Boston Common downtown, laid out in 1634, is the oldest public park in the United States` } },
+      { h: { ja: `ABC順に並ぶ通り`, en: `Streets in ABC order` },
+        t: { ja: `バック・ベイは、19世紀に入り江を埋めてつくった街。南北の通りの名は、東から順にArlington、Berkeley、Clarendon、Dartmouthと、頭文字がアルファベット順に並ぶ`,
+             en: `Back Bay was built on a filled-in bay in the 19th century. Its cross streets run in alphabetical order from east to west: Arlington, Berkeley, Clarendon, Dartmouth and on to Hereford` } },
+      { h: { ja: `夕食の店のある街`, en: `Where dinner is` },
+        t: { ja: `夕食のOstraは、バック・ベイと劇場街の境目にある魚介料理の店`,
+             en: `Ostra, the dinner venue, is a seafood restaurant where Back Bay meets the Theatre District` } }
+    ],
     sources: [
       { t: `Wikipedia: Boston`, u: `https://en.wikipedia.org/wiki/Boston` },
       { t: `USAFacts: How many people live in the Boston area`, u: `https://usafacts.org/answers/how-many-people-live-in-the-us/metro-area/boston-ma/` },
@@ -2241,16 +2479,20 @@ var FIRST = {
     ]
   },
   'chapter-91': {
-    first: { ja: [`ハーバーウォークは、東ボストンからドーチェスターまで、港の水際を約69km（43マイル）にわたってつなぐ、一般に開かれた遊歩道`,
-                  `当日歩くシーポートとフォート・ポイント水路の水辺も、その一部`],
-             en: [`The Harborwalk is a public path along the harbor's edge, about 43 miles (69 km) long, from East Boston to Dorchester`,
-                  `The waterfront the group walks in the Seaport and along Fort Point Channel is part of it`] }
+    items: [
+      { h: { ja: `約69kmの水辺の道`, en: `A 43-mile waterfront path` },
+        t: { ja: `ハーバーウォークは、東ボストンからドーチェスターまで、港の水際を約69km（43マイル）にわたってつなぐ、一般に開かれた遊歩道`,
+             en: `The Harborwalk is a public path along the harbor's edge, about 43 miles (69 km) long, from East Boston to Dorchester` } },
+      { h: { ja: `当日歩く区間`, en: `The part the group walks` },
+        t: { ja: `当日歩くシーポートとフォート・ポイント水路の水辺も、その一部`,
+             en: `The waterfront the group walks in the Seaport and along Fort Point Channel is part of it` } }
+    ]
   }
 };
-Object.keys(FIRST).forEach(function (id) {
-  var f = FIRST[id], p = P[id];
-  if (f.first) p.first = f.first;
-  if (f.parts) f.parts.forEach(function (x, i) { if (x && p.parts && p.parts[i]) p.parts[i].first = x; });
+Object.keys(TOUR).forEach(function (id) {
+  var f = TOUR[id], p = P[id];
+  if (f.items) p.tour = f.items;
+  if (f.parts) f.parts.forEach(function (x, i) { if (x && p.parts && p.parts[i]) p.parts[i].tour = x; });
   if (f.sources) {
     var have = p.sources || [];
     p.sources = have.concat(f.sources.filter(function (x) { return !have.some(function (o) { return o.u === x.u; }); }));
@@ -2274,10 +2516,8 @@ var PHOTO_FILES = {
   'south-station-tower': { l: 'img/south-station-tower-e3393057.jpg', s: 'img/south-station-tower-e3393057-s.jpg', t: 'img/south-station-tower-e3393057-t.jpg', w: 1200, h: 551 },
   'greenway': { l: 'img/greenway-c1eb2f35.jpg', s: 'img/greenway-c1eb2f35-s.jpg', t: 'img/greenway-c1eb2f35-t.jpg', w: 1096, h: 855 },
   'markets': { l: 'img/markets-f3cc2bd3.jpg', s: 'img/markets-f3cc2bd3-s.jpg', t: 'img/markets-f3cc2bd3-t.jpg', w: 1200, h: 798 },
-  'boston-public-market': { l: 'img/boston-public-market-ec0c09b1.jpg', s: 'img/boston-public-market-ec0c09b1-s.jpg', t: 'img/boston-public-market-ec0c09b1-t.jpg', w: 1200, h: 749 },
   'post-office-square': { l: 'img/post-office-square-50ef4886.jpg', s: 'img/post-office-square-50ef4886-s.jpg', t: 'img/post-office-square-50ef4886-t.jpg', w: 1200, h: 675 },
   'winthrop-center': { l: 'img/winthrop-center-a4a670cd.jpg', s: 'img/winthrop-center-a4a670cd-s.jpg', t: 'img/winthrop-center-a4a670cd-t.jpg', w: 1045, h: 867 },
-  'allston': { l: 'img/allston-586547c9.jpg', s: 'img/allston-586547c9-s.jpg', t: 'img/allston-586547c9-t.jpg', w: 1200, h: 470 },
   'big-dig': { l: 'img/big-dig-90d110d2.jpg', s: 'img/big-dig-90d110d2-s.jpg', t: 'img/big-dig-90d110d2-t.jpg', w: 1200, h: 749 },
   'made-land': { l: 'img/made-land-c9851d34.jpg', s: 'img/made-land-c9851d34-s.jpg', t: 'img/made-land-c9851d34-t.jpg', w: 937, h: 855 },
   'chapter-91': { l: 'img/chapter-91-8f7287f1.jpg', s: 'img/chapter-91-8f7287f1-s.jpg', t: 'img/chapter-91-8f7287f1-t.jpg', w: 1142, h: 684 },
@@ -2288,7 +2528,10 @@ var PHOTO_FILES = {
   'memorial-hall': { l: 'img/memorial-hall-3b2525f8.jpg', s: 'img/memorial-hall-3b2525f8-s.jpg', t: 'img/memorial-hall-3b2525f8-t.jpg', w: 1155, h: 867 },
   'tea-party': { l: 'img/tea-party-4bd355c7.jpg', s: 'img/tea-party-4bd355c7-s.jpg', t: 'img/tea-party-4bd355c7-t.jpg', w: 1200, h: 801 },
   'zakim': { l: 'img/zakim-f8cd618f.jpg', s: 'img/zakim-f8cd618f-s.jpg', t: 'img/zakim-f8cd618f-t.jpg', w: 1200, h: 801 },
-  'faneuil-hall': { l: 'img/faneuil-hall-2b8d69ff.jpg', s: 'img/faneuil-hall-2b8d69ff-s.jpg', t: 'img/faneuil-hall-2b8d69ff-t.jpg', w: 1200, h: 801 }
+  'faneuil-hall': { l: 'img/faneuil-hall-2b8d69ff.jpg', s: 'img/faneuil-hall-2b8d69ff-s.jpg', t: 'img/faneuil-hall-2b8d69ff-t.jpg', w: 1200, h: 801 },
+  'science-center': { l: 'img/science-center-274f1511.jpg', s: 'img/science-center-274f1511-s.jpg', t: 'img/science-center-274f1511-t.jpg', w: 1200, h: 732 },
+  'law-school': { l: 'img/law-school-91256c3b.jpg', s: 'img/law-school-91256c3b-s.jpg', t: 'img/law-school-91256c3b-t.jpg', w: 1200, h: 802 },
+  'lowell-house': { l: 'img/lowell-house-532eb7b0.jpg', s: 'img/lowell-house-532eb7b0-s.jpg', t: 'img/lowell-house-532eb7b0-t.jpg', w: 1200, h: 802 }
 };
 /* PHOTO-FILES-END */
 var CC = { by4: `https://creativecommons.org/licenses/by/4.0/`, bysa4: `https://creativecommons.org/licenses/by-sa/4.0/`,
@@ -2326,18 +2569,12 @@ var PHOTOS = {
   'markets': { cap: { ja: `クインシー・マーケット（2019年9月）`, en: `Quincy Market, September 2019` },
     by: `Domenico Convertini`, lic: `CC BY-SA 2.0`, licUrl: CC.bysa2,
     src: `https://commons.wikimedia.org/wiki/File:Boston,_Quincy_Market.jpg` },
-  'boston-public-market': { cap: { ja: `ボストン・パブリック・マーケットの外観（2019年8月）`, en: `Boston Public Market, August 2019` },
-    by: `Ajay Suresh`, lic: `CC BY 2.0`, licUrl: CC.by2,
-    src: `https://commons.wikimedia.org/wiki/File:Boston_-_Boston_Public_Market_(48718568138).jpg` },
   'post-office-square': { cap: { ja: `ポスト・オフィス・スクエアの公園（2016年5月）`, en: `The park at Post Office Square, May 2016` },
     by: `NewtonCourt`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
     src: `https://commons.wikimedia.org/wiki/File:Post_Office_Square_in_Boston_143042168.jpg` },
   'winthrop-center': { cap: { ja: `ウィンスロップ・センター（2022年12月）`, en: `Winthrop Center, December 2022` },
     by: `Jazzman989`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4, cut: true,
     src: `https://commons.wikimedia.org/wiki/File:Winthrop_Center_completed.jpg` },
-  'allston': { cap: { ja: `建設中のエンタープライズ・リサーチ・キャンパス（2024年10月）`, en: `The Enterprise Research Campus under construction, October 2024` },
-    by: `ArnoldReinhold`, lic: `CC BY 4.0`, licUrl: CC.by4, cut: true,
-    src: `https://commons.wikimedia.org/wiki/File:Harvard_Enterprise_Research_Campus_UC_2024.agr.jpg` },
   'big-dig': { cap: { ja: `1950年代の絵はがき。街の中を通る高架の高速道路「セントラル・アーテリー」`, en: `A 1950s postcard of the Central Artery, the elevated highway through the city` },
     by: `Wikimedia Commons`, lic: ``, img: true,
     src: `https://commons.wikimedia.org/wiki/File:Central_Artery_1950s_aerial_postcard_(2).jpg` },
@@ -2370,13 +2607,23 @@ var PHOTOS = {
     src: `https://commons.wikimedia.org/wiki/File:Leonard_P._Zakim_Bunker_Hill_Memorial_Bridge_from_Charlestown_September_2025.jpg` },
   'faneuil-hall': { cap: { ja: `ファニエル・ホールと、独立運動の指導者サミュエル・アダムズの像（2014年7月）`, en: `Faneuil Hall and the statue of Samuel Adams, a leader of the independence movement, July 2014` },
     by: `Billy Hathorn`, lic: `CC BY 3.0`, licUrl: CC.by3,
-    src: `https://commons.wikimedia.org/wiki/File:Samuel_Adams_at_Faneuil_Hall,_Boston_IMG_2845.JPG` }
+    src: `https://commons.wikimedia.org/wiki/File:Samuel_Adams_at_Faneuil_Hall,_Boston_IMG_2845.JPG` },
+  'science-center': { cap: { ja: `サイエンス・センターと前の広場（2014年4月）`, en: `The Science Center and its plaza, April 2014` },
+    by: `Gunnar Klack`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Harvard-Science-Center-Josep-Lluis-Sert-Apr-2014.jpg` },
+  'law-school': { cap: { ja: `ロー・スクールのラングデル・ホール（2014年12月）`, en: `Langdell Hall at Harvard Law School, December 2014` },
+    by: `Tony Webster`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Langdell_Hall_-_Harvard_15942079876.jpg` },
+  'lowell-house': { cap: { ja: `上空から見た学生寮。青い屋根の塔がローウェル・ハウス（2015年11月）`, en: `The student houses from the air; the blue-topped tower is Lowell House, November 2015` },
+    by: `Nick Allen`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Winthrop_House_Lowell_House_Harvard_aerial.JPG` }
 };
 var PLACE_PHOTOS = {   /* in the order the photos appear on the page */
   'gsd': ['gsd', 'memorial-hall'], 'charles-square': ['charles-square', 'charles-yard-1925'], 'ferry': ['ferry'], 'fish-pier': ['fish-pier'],
   'seaport': ['seaport'], 'fort-point': ['fort-point', 'tea-party', 'south-station-tower'], 'greenway': ['greenway'], 'markets': ['markets', 'faneuil-hall'],
-  'boston-public-market': ['boston-public-market'], 'post-office-square': ['post-office-square'], 'winthrop-center': ['winthrop-center'],
-  'allston': ['weeks-bridge', 'allston', 'baker-library', 'john-harvard', 'widener'], 'big-dig': ['big-dig', 'zakim'], 'made-land': ['made-land'], 'chapter-91': ['chapter-91']
+  'post-office-square': ['post-office-square'], 'winthrop-center': ['winthrop-center'],
+  'harvard': ['john-harvard', 'science-center', 'law-school', 'widener', 'lowell-house', 'weeks-bridge'], 'allston': ['baker-library'],
+  'big-dig': ['big-dig', 'zakim'], 'made-land': ['made-land'], 'chapter-91': ['chapter-91']
 };
 
 /* ---------- Essentials ---------- */
@@ -2406,15 +2653,15 @@ var ESS = {
            en: [`Around December 9, Boston averages a high of about 7°C and a low of about 0°C.`, `The 9th is mostly outdoors and on foot, so a warm coat and walking shoes are recommended.`] } },
     { h: { ja: `雨天の場合`, en: `If it rains` },
       p: { ja: [`強い雨の場合は、車でフィッシュ・ピアまで移動し、フォート・ポイント水路の見学はサマー・ストリートの橋までに短縮`,
-                `その分の時間は屋内で使う：サウス・ステーションのコンコース、ボストン・パブリック・マーケット、クインシー・マーケット、The Connector`,
-                `ハーバード大学の新研究キャンパスでは中央の広場を見学し、ホテルへは車で移動`,
+                `その分の時間は屋内で使う：サウス・ステーションのコンコース、クインシー・マーケット、The Connector`,
+                `午後のハーバード大学は、当日の天気に合わせて、屋外を歩く区間を調整`,
                 `どちらの行程にするかは、12月8日の天気予報で判断`],
            en: [`In heavy rain the group goes to the Fish Pier by car, and the Fort Point Channel walk is cut to the Summer Street bridge.`,
-                `The time saved is spent indoors: the South Station concourse, Boston Public Market, Quincy Market and The Connector.`,
-                `At Harvard's campus in Allston the group keeps to the central open space, then goes to the hotel by car.`,
+                `The time saved is spent indoors: the South Station concourse, Quincy Market and The Connector.`,
+                `The afternoon at Harvard is adjusted on the day, with less walking outdoors if the weather calls for it.`,
                 `The choice between the two plans is made from the forecast on December 8.`] } },
     { h: { ja: `日没`, en: `Sunset` },
-      p: { ja: [`12月9日の日没は16時11分頃`, `屋外の見学は、16時10分からのハーバード・ヤードを除き、それまでに終了`], en: [`Sunset on December 9 is about 4:11 PM.`, `The outdoor stops end before then, except the walk through Harvard Yard from 4:10 PM.`] } },
+      p: { ja: [`12月9日の日没は16時11分頃`, `屋外の見学は、16時からのハーバード・ビジネス・スクールを除き、それまでに終了`], en: [`Sunset on December 9 is about 4:11 PM.`, `The outdoor stops end before then, except Harvard Business School from 4:00 PM.`] } },
     { h: { ja: `時差`, en: `Time difference` },
       p: { ja: [`ボストンは日本より14時間遅れ`, `ボストンの正午は、日本の翌日午前2時`], en: [`Boston is 14 hours behind Japan.`, `Noon in Boston is 2 AM the next day in Japan.`] } }
   ]
@@ -2510,8 +2757,8 @@ function nameHtml(p) {
 /* ---------- Route map ----------
    Two maps in one figure, both north up and 720 map units wide.
    The overview is drawn from MAP_OVER: the whole of December 9. Land is the background and water is one path.
-   It shows the stops outside the route map (the hotel, Allston, GSD), a frame around the area of the route map,
-   the afternoon walk and the dinner venue.
+   It shows the stops outside the route map (the hotel, Harvard and Allston), a frame around the area of the route map
+   and the dinner venue.
    The route map is drawn from MAP: land, parks, streets, the ferry line and the morning walking line.
    A place in ROUTE gets a pin on the map whose pins list holds its position. A pin opens that place's page.
    The dotted walking lines show the order of the stops, not an exact path. */
@@ -2539,7 +2786,7 @@ function mapFurniture(M, label) {
 }
 
 function overSvg() {
-  var u = ui(), M = MAP_OVER, f = M.frame, hotel = M.pins['charles-square'], gsd = M.pins['gsd'], s = '';
+  var u = ui(), M = MAP_OVER, f = M.frame, hotel = M.pins['charles-square'], hv = M.pins['harvard'], s = '';
   /* the numbers of the stops inside the frame: the first and the last pin of the route map */
   var inside = ROUTE.filter(function (id) { return MAP.pins[id]; }).map(function (id) { return P[id].n; });
   var fx = f[0] + f[2] / 2, fy = f[1] + f[3] / 2;
@@ -2553,11 +2800,11 @@ function overSvg() {
   s += '<rect class="m-frame" x="' + f[0] + '" y="' + f[1] + '" width="' + f[2] + '" height="' + f[3] + '" rx="4"/>';
   s += '<text class="m-lbl ja frame" x="' + fx + '" y="' + (fy - 2) + '" text-anchor="middle">' + inside[0] + escPlain(u.mapTo) + inside[inside.length - 1] + '</text>';
   s += '<text class="m-lbl ja sub" x="' + fx + '" y="' + (fy + 27) + '" text-anchor="middle">' + escPlain(u.mapFrame) + '</text>';
-  s += '<path class="m-walk" d="' + M.walk + '"/>';
-  s += '<text class="m-lbl" x="' + (gsd[0] + 27) + '" y="' + (gsd[1] + 7.5) + '">GSD</text>';
+  if (M.walk) s += '<path class="m-walk" d="' + M.walk + '"/>';
+  s += '<text class="m-lbl ja" x="' + (hv[0] + 27) + '" y="' + (hv[1] + 7.5) + '">' + escPlain(u.mapHarvard) + '</text>';
   s += '<circle class="m-stop" cx="' + M.dinner[0] + '" cy="' + M.dinner[1] + '" r="5.5"/>';
   s += '<text class="m-lbl ja" x="' + (M.dinner[0] - 11) + '" y="' + (M.dinner[1] + 8) + '" text-anchor="end">' + escPlain(u.mapDinner) + '</text>';
-  /* above pin 1 and ending just right of its centre, so the label keeps clear of pin 8 to the north-east */
+  /* above pin 1 and ending just right of its centre, so the label keeps clear of pin 7 to the north-east */
   s += '<text class="m-lbl ja" x="' + (hotel[0] + 8) + '" y="' + (hotel[1] - 28) + '" text-anchor="end">' + escPlain(u.mapHotel) + '</text>';
   s += mapFurniture(M, '1 km');
   s += '</g>' + pinsSvg(M.pins);
@@ -2670,7 +2917,7 @@ function thumbHtml(id, k) {
 }
 function placePhotoKeys() {
   var keys = [];
-  [GUIDED, ROUTE, PASSBY, BACKGROUND].forEach(function (list) { list.forEach(function (id) { keys = keys.concat(photoKeys(id)); }); });
+  [ROUTE, PASSBY, GUIDED, BACKGROUND].forEach(function (list) { list.forEach(function (id) { keys = keys.concat(photoKeys(id)); }); });
   return keys;
 }
 function photoCreditsHtml(keys) {
@@ -2750,9 +2997,9 @@ function renderPlaces() {
   var u = ui();
   $('view-places').innerHTML = '<p class="lede">' + esc(u.placesLede) + '</p>' +
     '<p class="lede small tlede">' + esc(u.themeLede) + '</p><div class="tlegend">' + themeTagsHtml([1, 2, 3, 4, 5, 6, 7]) + '</div>' +
-    (GUIDED.length ? '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' : '') +
     '<h2 class="section-title display">' + esc(u.route) + '</h2><p class="lede small">' + esc(u.tagLede) + '</p>' + mapHtml() + '<ul class="cards">' + ROUTE.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.passby) + '</h2><p class="lede small">' + esc(u.passbyLede) + '</p><ul class="cards">' + PASSBY.map(cardHtml).join('') + '</ul>' +
+    (GUIDED.length ? '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' : '') +
     '<h2 class="section-title display">' + esc(u.background) + '</h2><p class="lede small">' + esc(u.bgLede) + '</p><ul class="cards">' + BACKGROUND.map(cardHtml).join('') + '</ul>' +
     photoCreditsHtml(placePhotoKeys());
 }
@@ -2804,12 +3051,21 @@ function takeHtml(x) {
   if (x.ask) h += '<div class="ask"><div class="eyebrow">' + esc(u.askTitle) + '</div><p>' + t(x.ask) + '</p></div>';
   return h;
 }
-/* The list for first-time visitors, with its photos under it, for a page or for one part of a page. */
-function firstKeys(x) { return x && x.first && x.first.photos ? x.first.photos.filter(function (k) { return PHOTO_FILES[k] && PHOTOS[k]; }) : []; }
-function firstHtml(x) {
-  if (!x || !x.first) return '';
-  return '<div class="first"><div class="eyebrow facts-title">' + esc(ui().firstTitle) + '</div>' + factsHtml(x.first[lang]) +
-    firstKeys(x).map(function (k) { return photoHtml(k, 'inset'); }).join('') + '</div>';
+/* The highlights for a visitor, for a page or for one part of a page: a short title and a sentence or two each.
+   A highlight with photo: 'key' is followed by that photo. */
+function tourKeys(x) {
+  return x && x.tour ? x.tour.filter(function (it) { return it.photo && PHOTO_FILES[it.photo] && PHOTOS[it.photo]; }).map(function (it) { return it.photo; }) : [];
+}
+function tourHtml(x) {
+  if (!x || !x.tour) return '';
+  var h = '', open = false;
+  x.tour.forEach(function (it) {
+    if (!open) { h += '<ul class="hl">'; open = true; }
+    h += '<li><span class="hl-h">' + t(it.h) + '</span><span class="hl-t">' + t(it.t) + '</span></li>';
+    if (it.photo && PHOTO_FILES[it.photo] && PHOTOS[it.photo]) { h += '</ul>' + photoHtml(it.photo, 'inset'); open = false; }
+  });
+  if (open) h += '</ul>';
+  return '<div class="tour"><div class="eyebrow facts-title">' + esc(ui().tourTitle) + '</div>' + h + '</div>';
 }
 function devHtml(x) {
   var u = ui();
@@ -2820,9 +3076,9 @@ function devHtml(x) {
 function renderSheet() {
   if (!openId) { $('sheet').hidden = true; return; }
   var p = P[openId], u = ui(), h = '', pks = photoKeys(openId);
-  /* photos shown with a first-visit list are left out of the others: the top photo, one per later part, one before the developer facts */
-  var used = firstKeys(p);
-  (p.parts || []).forEach(function (x) { used = used.concat(firstKeys(x)); });
+  /* photos shown inside the highlights are left out of the others: the top photo, one per later part, one before the developer facts */
+  var used = tourKeys(p);
+  (p.parts || []).forEach(function (x) { used = used.concat(tourKeys(x)); });
   pks = pks.filter(function (k, i) { return i === 0 || used.indexOf(k) < 0; });
   if (pks[0]) h += photoHtml(pks[0], '', true);
   if (p.n) h += '<div class="eyebrow">' + esc(u.route) + ' ' + p.n + '</div>';
@@ -2841,17 +3097,22 @@ function renderSheet() {
   var sep = lang === 'ja' ? '。' : '. ';
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
-  if (p.parts) p.parts.forEach(function (x, i) { h += '<h3 class="display part-head">' + t(x.name) + '</h3>' + (i > 0 && pks[i] ? photoHtml(pks[i], 'inset') : '') + takeHtml(x) + firstHtml(x) + devHtml(x); });
-  else h += takeHtml(p);
-  if (p.facts) h += '<div class="eyebrow facts-title">' + (p.factsTitle ? t(p.factsTitle) : esc(u.whatTitle)) + '</div>' + factsHtml(p.facts[lang]);
+  /* the visitor's half first (highlights), then the developer's half (For Shinagawa, what to look for, facts);
+     a page in parts opens with its overview and then gives each part both halves */
+  var facts = p.facts ? '<div class="eyebrow facts-title">' + (p.factsTitle ? t(p.factsTitle) : esc(u.whatTitle)) + '</div>' + factsHtml(p.facts[lang]) : '';
+  if (p.parts) {
+    h += facts;
+    p.parts.forEach(function (x, i) { h += '<h3 class="display part-head">' + t(x.name) + '</h3>' + (i > 0 && pks[i] ? photoHtml(pks[i], 'inset') : '') + tourHtml(x) + takeHtml(x) + devHtml(x); });
+  } else h += tourHtml(p) + takeHtml(p) + facts;
   if (p.options) p.options.forEach(function (o) { h += '<h3 class="display optname">' + t(o.name) + '</h3>' + factsHtml(o.facts[lang]); });
-  h += firstHtml(p);
   if (!p.parts) h += (pks[1] ? photoHtml(pks[1], 'inset') : '') + devHtml(p);
+  /* the in-depth section is folded on the place pages; on the background pages it is the page itself */
   if (p.key || p.topics || p.history) {
-    if (!p.bg) h += '<h3 class="display guide-head">' + esc(u.guideTitle) + '</h3>';
-    if (p.key) h += '<div class="eyebrow facts-title">' + esc(u.keyTitle) + '</div>' + kvHtml(p.key);
-    if (p.topics) p.topics.forEach(function (tp) { h += '<div class="eyebrow facts-title">' + t(tp.h) + '</div>' + factsHtml(tp.list[lang]); });
-    if (p.history) h += '<div class="eyebrow facts-title">' + esc(u.historyTitle) + '</div>' + histHtml(p.history);
+    var g = '';
+    if (p.key) g += '<div class="eyebrow facts-title">' + esc(u.keyTitle) + '</div>' + kvHtml(p.key);
+    if (p.topics) p.topics.forEach(function (tp) { g += '<div class="eyebrow facts-title">' + t(tp.h) + '</div>' + factsHtml(tp.list[lang]); });
+    if (p.history) g += '<div class="eyebrow facts-title">' + esc(u.historyTitle) + '</div>' + histHtml(p.history);
+    h += p.bg ? g : '<details class="guide"><summary class="display guide-head">' + esc(u.guideTitle) + '</summary>' + g + '</details>';
   }
   if (p.related) h += '<div class="eyebrow facts-title">' + esc(u.relatedTitle) + '</div><div class="related">' + p.related.map(function (id) {
     return '<button type="button" class="tagbtn" data-open="' + id + '">' + t(P[id].short || P[id].name) + ' →</button>';
