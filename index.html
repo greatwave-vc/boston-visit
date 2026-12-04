@@ -406,7 +406,7 @@ button.card:active { transform: scale(.985); }
    8. DAYS.d0 is the day before the visit, d1 is December 9 and d2 is December 10.
    9. Two maps share one figure. The overview is drawn from MAP_OVER (the whole day) and the route map from MAP
       (the morning walk). A place in ROUTE gets a pin on the map whose pins list holds its position.
-      Stop 1 is the hotel. The numbers under a time in the schedule are the same numbers as the pins.
+      Stop 1 is the hotel and stop 8 is GSD. The numbers under a time in the schedule are the same numbers as the pins.
   10. A schedule row can carry alt, a second possible time shown under the first with "or", and list, the stop's number in our deck
       ボストン視察先候補 (October 2026). A place takes lists, one or more of those numbers. LIST holds the stop name
       for each number, worded as in the deck. The tag shows the two-digit number, then the name.
@@ -700,6 +700,7 @@ var DAYS = {
 /* ---------- Places ---------- */
 var P = {
   'gsd': {
+    n: 8,
     name: { ja: `GSD ガンド・ホール`, en: `GSD, Gund Hall` },
     alt: { ja: `Harvard Graduate School of Design, Gund Hall`, en: `` },
     short: { ja: `GSDガンド・ホールの|見学`, en: `GSD Gund Hall tour` },
@@ -849,8 +850,8 @@ var P = {
                   `Afterward the group walks to the hotel in about 30 minutes, through the Harvard Business School campus and over the Weeks Footbridge`] }
   }
 };
-var GUIDED = ['gsd'];
-var ROUTE = ['charles-square', 'ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston'];
+var GUIDED = [];   /* no cards since December 5: GSD is stop 8 on the route, and the section shows only when it has a card */
+var ROUTE = ['charles-square', 'ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston', 'gsd'];
 var PASSBY = ['seaport', 'boston-public-market', 'post-office-square', 'winthrop-center'];
 
 /* ---------- Route map data ----------
@@ -884,8 +885,7 @@ var MAP_OVER = {
   water: 'M521,107L520,102L521,100L527,94L528,92L531,91L529,87L529,86L534,84L545,91L555,85L555,83L544,77L545,76L550,72L564,81L568,81L568,79L563,74L563,72L557,64L557,63L559,63L565,71L567,71L568,69L570,70L572,70L575,73L576,73L576,72L566,60L565,58L566,57L568,58L581,73L582,73L587,69L597,81L599,80L599,79L589,67L593,63L592,61L593,57L594,57L604,68L605,68L606,66L593,49L595,47L597,48L600,46L604,50L606,49L598,41L600,35L604,28L602,24L602,23L604,23L612,32L613,33L614,31L610,12L605,10L597,9L592,9L590,10L583,7L583,6L587,-1L590,0L592,1L613,5L613,5L615,-6L651,-6L652,-3L653,0L654,5L655,7L655,11L657,13L653,15L646,16L646,19L647,21L646,23L647,24L650,24L652,28L655,29L655,30L652,30L652,32L657,33L657,36L658,38L657,43L651,42L650,43L653,45L653,51L655,53L656,56L658,59L655,63L652,65L651,69L647,74L641,71L638,71L635,69L633,69L633,70L639,74L637,78L639,80L636,81L634,80L633,81L633,82L635,84L635,85L633,85L632,86L633,88L632,92L634,93L636,92L638,94L636,99L636,100L639,100L644,103L644,106L646,107L647,110L650,109L651,110L646,123L647,124L651,121L653,122L650,130L655,132L661,136L653,148L654,150L661,154L670,142L673,142L679,147L682,146L684,143L690,148L685,158L683,162L684,164L685,163L692,150L696,152L698,152L701,154L705,153L706,157L709,159L710,164L720,165L721,160L723,159L726,162L726,283L719,280L708,299L707,299L702,295L712,276L711,275L709,276L707,275L707,273L706,272L695,291L689,290L685,297L684,298L682,297L681,294L674,290L687,266L687,265L682,262L680,262L667,287L666,287L660,284L674,258L674,257L666,253L665,253L651,279L650,279L647,277L648,274L645,272L658,248L655,247L650,255L645,253L642,255L635,251L640,240L640,239L631,235L622,235L614,238L607,245L565,321L563,322L552,322L543,325L543,323L555,318L558,311L558,309L561,307L583,261L582,258L584,255L586,255L591,245L589,241L591,240L593,240L595,236L599,228L597,226L598,222L603,221L602,219L599,218L604,215L603,213L600,214L599,214L599,212L601,211L601,206L600,205L596,206L595,201L600,200L602,202L606,202L608,199L608,195L607,194L593,197L592,196L592,194L613,190L613,185L612,184L604,187L601,184L599,183L594,184L592,183L592,173L594,172L600,174L602,177L606,176L607,173L612,171L611,170L603,171L592,166L592,163L594,162L603,166L604,164L604,159L608,160L609,159L608,157L606,157L604,158L599,157L599,155L601,154L602,148L599,146L591,144L592,142L605,144L606,143L605,141L599,140L599,137L597,136L597,134L602,134L603,133L603,131L600,130L603,129L603,127L595,128L595,127L595,126L601,124L599,118L597,118L591,123L588,120L597,110L596,108L595,108L589,115L588,115L586,113L587,110L583,107L585,102L584,101L578,109L575,108L573,109L563,107L553,107L547,109L541,116L537,117L537,119L535,120L533,118L524,124L523,122L522,116L525,108L524,107ZM-6,144L-6,132L-3,128L8,118L14,117L21,112L26,108L31,102L32,97L31,92L23,79L24,71L28,66L32,62L40,58L45,57L55,58L61,60L70,67L80,77L85,85L90,97L97,104L99,105L106,103L121,102L129,105L136,111L142,123L143,130L143,141L142,150L143,152L143,178L144,180L146,198L143,216L146,223L147,233L152,239L163,246L181,254L189,255L193,253L198,252L201,253L205,252L222,252L230,250L245,243L253,241L264,237L336,204L338,204L341,202L391,179L399,178L400,176L403,175L404,173L403,172L401,171L400,168L385,167L378,164L378,163L379,162L394,165L404,165L438,118L438,117L434,114L423,107L420,109L418,108L416,105L418,103L423,103L446,119L447,121L449,122L451,122L455,125L456,127L455,129L459,132L466,122L447,109L447,107L450,105L452,105L462,111L464,109L465,113L467,114L469,114L470,110L479,105L480,103L483,104L484,102L486,103L488,104L490,105L491,103L494,103L495,101L499,103L516,103L518,110L516,112L517,115L516,116L513,116L504,113L495,108L494,108L493,109L496,112L495,113L492,113L484,115L473,121L471,125L467,124L458,136L459,138L457,144L454,143L449,145L445,147L442,150L440,154L439,168L439,172L439,189L437,196L438,198L439,201L436,209L435,211L432,212L427,223L425,223L425,220L428,217L427,215L424,216L420,222L416,224L407,227L361,244L356,249L357,251L357,252L332,261L309,265L303,268L301,268L292,273L286,272L277,273L268,272L258,268L251,267L228,269L207,267L194,263L187,263L181,262L167,262L158,259L139,244L133,237L130,228L132,214L137,196L135,182L137,180L135,177L134,160L135,151L134,147L134,143L133,129L128,115L127,114L123,114L121,113L105,115L98,113L93,109L89,109L83,106L74,90L72,82L70,77L62,69L56,65L49,64L42,65L36,67L32,70L30,73L31,77L32,80L37,87L40,93L41,99L40,104L39,107L27,118L5,130ZM488,92L487,91L486,88L483,85L483,84L484,84L490,91L491,95L493,97L493,98L492,98ZM387,237L402,232L404,231L407,233L407,234L394,238L387,242L386,241ZM360,250L362,247L378,241L380,241L383,242L381,246L364,252L362,252Z',
   walk: 'M102,166L104,153L112,134L127,115L133,108L130,103L120,99L109,100L99,100L96,74M96,74L124,66L140,57L159,43',
   frame: [511.5, 169.5, 187.2, 131.5],
-  pins: { 'charles-square': [96, 74], 'allston': [102, 166] },
-  gsd: [159, 43],
+  pins: { 'charles-square': [96, 74], 'allston': [102, 166], 'gsd': [159, 43] },
   dinner: [479, 273]
 };
 /* MAP-DATA-END */
@@ -1980,7 +1980,8 @@ function nameHtml(p) {
 /* ---------- Route map ----------
    Two maps in one figure, both north up and 720 map units wide.
    The overview is drawn from MAP_OVER: the whole of December 9. Land is the background and water is one path.
-   It shows a frame around the area of the route map, the afternoon walk, GSD and the dinner venue.
+   It shows the stops outside the route map (the hotel, Allston, GSD), a frame around the area of the route map,
+   the afternoon walk and the dinner venue.
    The route map is drawn from MAP: land, parks, streets, the ferry line and the morning walking line.
    A place in ROUTE gets a pin on the map whose pins list holds its position. A pin opens that place's page.
    The dotted walking lines show the order of the stops, not an exact path. */
@@ -2008,7 +2009,7 @@ function mapFurniture(M, label) {
 }
 
 function overSvg() {
-  var u = ui(), M = MAP_OVER, f = M.frame, hotel = M.pins['charles-square'], s = '';
+  var u = ui(), M = MAP_OVER, f = M.frame, hotel = M.pins['charles-square'], gsd = M.pins['gsd'], s = '';
   /* the numbers of the stops inside the frame: the first and the last pin of the route map */
   var inside = ROUTE.filter(function (id) { return MAP.pins[id]; }).map(function (id) { return P[id].n; });
   var fx = f[0] + f[2] / 2, fy = f[1] + f[3] / 2;
@@ -2023,11 +2024,11 @@ function overSvg() {
   s += '<text class="m-lbl ja frame" x="' + fx + '" y="' + (fy - 2) + '" text-anchor="middle">' + inside[0] + escPlain(u.mapTo) + inside[inside.length - 1] + '</text>';
   s += '<text class="m-lbl ja sub" x="' + fx + '" y="' + (fy + 27) + '" text-anchor="middle">' + escPlain(u.mapFrame) + '</text>';
   s += '<path class="m-walk" d="' + M.walk + '"/>';
-  s += '<circle class="m-stop" cx="' + M.gsd[0] + '" cy="' + M.gsd[1] + '" r="5.5"/>';
-  s += '<text class="m-lbl" x="' + (M.gsd[0] + 11) + '" y="' + (M.gsd[1] + 8) + '">GSD</text>';
+  s += '<text class="m-lbl" x="' + (gsd[0] + 27) + '" y="' + (gsd[1] + 7.5) + '">GSD</text>';
   s += '<circle class="m-stop" cx="' + M.dinner[0] + '" cy="' + M.dinner[1] + '" r="5.5"/>';
   s += '<text class="m-lbl ja" x="' + (M.dinner[0] - 11) + '" y="' + (M.dinner[1] + 8) + '" text-anchor="end">' + escPlain(u.mapDinner) + '</text>';
-  s += '<text class="m-lbl ja" x="' + hotel[0] + '" y="' + (hotel[1] - 28) + '" text-anchor="middle">' + escPlain(u.mapHotel) + '</text>';
+  /* above pin 1 and ending just right of its centre, so the label keeps clear of pin 8 to the north-east */
+  s += '<text class="m-lbl ja" x="' + (hotel[0] + 8) + '" y="' + (hotel[1] - 28) + '" text-anchor="end">' + escPlain(u.mapHotel) + '</text>';
   s += mapFurniture(M, '1 km');
   s += '</g>' + pinsSvg(M.pins);
   return s + '</svg>';
@@ -2173,7 +2174,7 @@ function renderPlaces() {
   var u = ui();
   $('view-places').innerHTML = '<p class="lede">' + esc(u.placesLede) + '</p>' +
     '<p class="lede small tlede">' + esc(u.themeLede) + '</p><div class="tlegend">' + themeTagsHtml([1, 2, 3, 4, 5, 6, 7]) + '</div>' +
-    '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' +
+    (GUIDED.length ? '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' : '') +
     '<h2 class="section-title display">' + esc(u.route) + '</h2><p class="lede small">' + esc(u.tagLede) + '</p>' + mapHtml() + '<ul class="cards">' + ROUTE.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.passby) + '</h2><p class="lede small">' + esc(u.passbyLede) + '</p><ul class="cards">' + PASSBY.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.background) + '</h2><p class="lede small">' + esc(u.bgLede) + '</p><ul class="cards">' + BACKGROUND.map(cardHtml).join('') + '</ul>';
