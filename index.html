@@ -368,7 +368,7 @@ button.card:active { transform: scale(.985); }
    8. DAYS.d0 is the day before the visit, d1 is December 9 and d2 is December 10.
    9. The route map is drawn from MAP. A place in ROUTE gets a pin when MAP.pins holds its position.
       The numbers under a time in the schedule are the same numbers as the pins.
-  10. A schedule row can carry alt, a second possible time shown as "or 8:45", and list, the stop's number in our deck
+  10. A schedule row can carry alt, a second possible time shown under the first with "or", and list, the stop's number in our deck
       ボストン視察先候補 (October 2026). A place takes lists, one or more of those numbers. LIST holds the stop name
       for each number, worded as in the deck. The tag shows the two-digit number, then the name.
   11. PASSBY holds places the group walks through or past without stopping. They have a page but no number and no pin.
@@ -380,7 +380,7 @@ var UI = {
     eyebrow: `2026年12月9日から10日`,
     title: `ボストン視察`,
     tagline: `公共空間と水辺、|ハーバード大学キャンパス`,
-    bannerText: `9日の時刻は目安です。朝の出発時刻は、確定後に更新します`,
+    bannerText: ``,
     tabs: { schedule: `日程`, places: `見学先`, essentials: `基本情報` },
     back: `戻る`,
     guided: `ガイド付きの見学`,
@@ -423,7 +423,7 @@ var UI = {
     eyebrow: `December 9 to 10, 2026`,
     title: `Boston Visit`,
     tagline: `Public space and the waterfront, and the Harvard campus`,
-    bannerText: `Times on December 9 are approximate. The morning departure time will be updated once it is set.`,
+    bannerText: ``,
     tabs: { schedule: `Schedule`, places: `Places`, essentials: `Essentials` },
     back: `Back`,
     guided: `Guided visits`,
@@ -503,37 +503,37 @@ var DAYS = {
         text: { ja: `午前は水辺と公共空間を歩いて回り、午後はハーバード大学の新しいキャンパスとGSDを見学。歩いて場所をつなぐこと自体が、品川を「滞在する街」にする上での参考`,
                 en: `The morning is a walk through the waterfront and its public spaces, and the afternoon covers Harvard's new campus in Allston and GSD. Everything is walking together, since a walkable city is itself the lesson for making Shinagawa a place people stay.` } },
       { label: { ja: `時刻`, en: `Timing` },
-        text: { ja: `時刻は目安。朝の出発は8時30分または8時45分で、確定後に更新。屋外の見学は、日没（16時11分頃）より前に終了`,
-                en: `Times are approximate. The morning departure is 8:30 or 8:45 AM, and will be updated once it is set. Outdoor stops end before sunset, about 4:11 PM.` } }
+        text: { ja: `時刻は目安。屋外の見学は、日没（16時11分頃）より前に終了`,
+                en: `Times are approximate. Outdoor stops end before sunset, about 4:11 PM.` } }
     ],
     itemsTitle: { ja: `当日の行程`, en: `Itinerary` },
     background: true,
     map: true,
     items: [
-      { time: { ja: `8:30`, en: `8:30 AM` }, alt: { ja: `8:45`, en: `8:45 AM` },
+      { time: { ja: `8:30`, en: `8:30 AM` },
         title: { ja: `ホテルを出発`, en: `Leave the hotel` },
         detail: { ja: `車2台で、水族館近くの船着き場（セントラル・ワーフ）へ`, en: `Two cars to Central Wharf, the ferry landing by the Aquarium.` } },
-      { time: { ja: `9:10`, en: `9:10 AM` }, alt: { ja: `9:30`, en: `9:30 AM` },
+      { time: { ja: `9:10`, en: `9:10 AM` },
         links: [{ id: 'ferry' }], list: 4,
-        detail: { ja: `8時30分に出発する場合は9時10分発、8時45分の場合は9時30分発に乗船。シーポートまで約10分`,
-                  en: `The 9:10 AM boat if the group leaves at 8:30, the 9:30 AM boat if it leaves at 8:45. About 10 minutes to the Seaport.` } },
-      { time: { ja: `9:25`, en: `9:25 AM` }, alt: { ja: `9:45`, en: `9:45 AM` },
+        detail: { ja: `9時10分発の便に乗船。シーポートまで約10分`, en: `The 9:10 AM boat. About 10 minutes to the Seaport.` } },
+      { time: { ja: `9:25`, en: `9:25 AM` },
         links: [{ id: 'fish-pier', label: { ja: `フィッシュ・ピア`, en: `Fish Pier` } }], list: 8,
-        detail: { ja: `今も操業する漁港施設を、10時10分頃まで見学`, en: `A fish pier that still works, until about 10:10 AM.` } },
-      { time: { ja: `10:10`, en: `10:10 AM` },
-        title: { ja: `シーポート地区を歩いて通過`, en: `Walk through the Seaport` },
-        detail: { ja: `立ち寄らずに、フォート・ポイント水路まで徒歩約20分`, en: `About 20 minutes on foot to Fort Point Channel, without stopping.` },
+        detail: { ja: `今も操業する漁港施設を、9時50分頃まで見学`, en: `A fish pier that still works, until about 9:50 AM.` } },
+      { time: { ja: `9:50`, en: `9:50 AM` },
+        title: { ja: `シーポートの水辺を歩く`, en: `Harborwalk through the Seaport` },
+        detail: { ja: `遊歩道（ハーバーウォーク）で、ボストン現代美術館（ICA）とファン・ピアの前を通り、フォート・ポイント水路まで約25分`,
+                  en: `About 25 minutes along the water, past the ICA and Fan Pier, to Fort Point Channel.` },
         link: { id: 'seaport', label: { ja: `シーポート地区の解説`, en: `About the Seaport` } } },
-      { time: { ja: `10:30`, en: `10:30 AM` },
+      { time: { ja: `10:15`, en: `10:15 AM` },
         links: [{ id: 'fort-point', label: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` } }], list: 7,
         detail: { ja: `れんが倉庫の並ぶ水路沿いの遊歩道（ハーバーウォーク）を歩く`, en: `A walk on the Harborwalk, past the brick warehouses along the channel.` } },
-      { time: { ja: `11:05`, en: `11:05 AM` },
-        links: [{ id: 'fort-point', label: { ja: `サウス・ステーション・タワー`, en: `South Station Tower` } }], list: 1,
-        detail: { ja: `駅の線路の上に建つ、51階建ての高層ビルを外から見学`, en: `A 51-floor tower built over the station tracks, seen from outside.` } },
-      { time: { ja: `11:20`, en: `11:20 AM` },
+      { time: { ja: `10:40`, en: `10:40 AM` },
+        links: [{ id: 'fort-point', label: { ja: `サウス・ステーションと|タワー`, en: `South Station and the Tower` } }], list: 1,
+        detail: { ja: `駅の構内に入り、線路の上に建つ51階建てのタワーの構造を見学`, en: `Inside the station, to see how the 51-floor tower is built over the tracks.` } },
+      { time: { ja: `11:10`, en: `11:10 AM` },
         links: [{ id: 'greenway' }], list: 5,
         detail: { ja: `デューイ・スクエアからロング・ワーフまで、帯状の公園を北へ歩く`, en: `North through the park, from Dewey Square to Long Wharf.` } },
-      { time: { ja: `11:55`, en: `11:55 AM` },
+      { time: { ja: `11:45`, en: `11:45 AM` },
         links: [{ id: 'markets' }], list: 6,
         detail: { ja: `1820年代の建物を再生した市場を見学`, en: `An 1820s market hall reopened for food and shops.` } },
       { time: { ja: `12:15`, en: `12:15 PM` },
@@ -553,9 +553,9 @@ var DAYS = {
       { time: { ja: `14:30`, en: `2:30 PM` },
         links: [{ id: 'allston' }], list: 9,
         detail: { ja: `オールストン地区にある、研究施設と住宅などの複合開発を見学`, en: `A mixed-use district of labs and homes in Allston.` } },
-      { time: { ja: `14:50`, en: `2:50 PM` },
-        title: { ja: `ホテルへ戻り、休憩`, en: `Back to the hotel to rest` }, list: 9,
-        detail: { ja: `HBSを通り、チャールズ川を渡って徒歩約30分（車なら約10分）`, en: `About 30 minutes on foot past HBS and across the Charles River, or about 10 minutes by car.` } },
+      { time: { ja: `15:00`, en: `3:00 PM` },
+        title: { ja: `ホテルへ戻り、休憩`, en: `Back to the hotel to rest` },
+        detail: { ja: `車2台で、約10分。16時10分の出発まで休憩`, en: `Two cars, about 10 minutes. Rest until the 4:10 PM departure.` } },
       { time: { ja: `16:10`, en: `4:10 PM` },
         title: { ja: `ホテルを出発`, en: `Leave the hotel` },
         detail: { ja: `GSDのガンド・ホールまで徒歩`, en: `On foot to Gund Hall at GSD.` } },
@@ -623,7 +623,7 @@ var P = {
   },
   'ferry': {
     n: 1, lists: [4],
-    time: { ja: `9:10発または9:30発`, en: `9:10 or 9:30 AM` },
+    time: { ja: `9:10発`, en: `9:10 AM` },
     name: { ja: `港内フェリー|（ハーバー・ループ）`, en: `Harbor Loop ferry` },
     short: { ja: `港内フェリー`, en: `Harbor Loop ferry` },
     alt: { ja: `MBTA Harbor Loop ferry (F10)`, en: `` },
@@ -634,18 +634,18 @@ var P = {
     facts: { ja: [`公共交通機関MBTAが2026年6月29日に運航を始めた、港内を巡回する定期フェリー`,
                   `寄港地は、ノース・ステーション付近、水族館付近、シーポート、ローガン空港の4か所`,
                   `運賃は地下鉄と同額の2ドル40セント。平日のみ運航`,
-                  `当日は、水族館近くのセントラル・ワーフから乗船。9時10分発（9時20分着）または9時30分発（9時40分着）`,
+                  `当日は、水族館近くのセントラル・ワーフから乗船。9時10分発、9時20分着`,
                   `このほか、呼び出し式の水上タクシー（1人約20ドル）も通年で運航`],
              en: [`A scheduled ferry around the inner harbor, started by the MBTA on June 29, 2026`,
                   `Four stops: near North Station, near the Aquarium, the Seaport and Logan Airport`,
                   `The fare is $2.40, the same as the subway. It runs on weekdays only`,
-                  `The group boards at Central Wharf, by the Aquarium: the 9:10 AM boat, arriving 9:20, or the 9:30 AM boat, arriving 9:40`,
+                  `The group boards at Central Wharf, by the Aquarium: the 9:10 AM boat, arriving 9:20`,
                   `On-call water taxis, at about $20 per person, also run all year`] },
     why: { ja: `空港に寄港する公共のフェリーは、羽田と品川を水上交通で結ぶ構想の参考`, en: `A public ferry that calls at the airport is a reference for linking Haneda and Shinagawa by water.` }
   },
   'fish-pier': {
     n: 2, lists: [8],
-    time: { ja: `9:25頃または9:45頃から、10:10頃まで`, en: `from about 9:25 or 9:45 AM, to about 10:10 AM` },
+    time: { ja: `9:25頃から9:50頃`, en: `about 9:25 to 9:50 AM` },
     short: { ja: `フィッシュ・ピア`, en: `Fish Pier` },
     name: { ja: `フリン海事産業パークと|フィッシュ・ピア`, en: `Flynn Marine Park and Fish Pier` },
     alt: { ja: `Flynn Marine Park / Boston Fish Pier`, en: `` },
@@ -661,12 +661,12 @@ var P = {
   },
   'seaport': {
     pass: true,
-    visit: { ja: [`12月9日（水） 10:10頃から10:30頃。フィッシュ・ピアからフォート・ポイント水路へ向かう途中に、立ち寄らずに歩いて通過`],
-             en: [`Wednesday, December 9, about 10:10 to 10:30 AM. The group walks through without stopping, on the way from the Fish Pier to Fort Point Channel.`] },
+    visit: { ja: [`12月9日（水） 9:50頃から10:15頃。フィッシュ・ピアからフォート・ポイント水路まで、水辺の遊歩道（ハーバーウォーク）を歩いて通過`],
+             en: [`Wednesday, December 9, about 9:50 to 10:15 AM. The group walks the Harborwalk along the water, from the Fish Pier to Fort Point Channel.`] },
     name: { ja: `シーポート地区`, en: `Seaport` },
     alt: { ja: `Seaport District`, en: `` },
     sub: { ja: `駐車場や鉄道用地の跡地に、約20年で開発された水辺の地区`, en: `A waterfront district built in about 20 years on former parking and rail land.` },
-    plan: { ja: `約20年で開発された、水辺の業務・住宅地区を歩いて通過`, en: `A walk through a waterfront district built in about 20 years, without stopping.` },
+    plan: { ja: `約20年で開発された地区の水辺を、遊歩道で歩いて通過`, en: `A walk along the water through a district built in about 20 years.` },
     maps: [{ q: `Seaport District, Boston` }],
     facts: { ja: [`主にこの20年ほどで、駐車場や鉄道用地などの跡地に開発された、水辺の業務・住宅地区`,
                   `Vertex（製薬）やBCGが本社を置き、Amazonなども進出`,
@@ -679,26 +679,26 @@ var P = {
   },
   'fort-point': {
     n: 3, lists: [7, 1],
-    time: { ja: `10:30頃から11:20頃`, en: `about 10:30 to 11:20 AM` },
+    time: { ja: `10:15頃から11:10頃`, en: `about 10:15 to 11:10 AM` },
     name: { ja: `フォート・ポイント水路と|サウス・ステーション・|タワー`, en: `Fort Point Channel and South Station Tower` },
     short: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` },
     alt: { ja: `Fort Point Channel / South Station Tower`, en: `` },
     sub: { ja: `れんが倉庫を転用した水路沿いと、線路の上の高層ビル`, en: `Brick warehouses along a channel, and a tower built over station tracks.` },
-    plan: { ja: `れんが倉庫の並ぶ水路沿いを歩き、タワーは外観を見学`, en: `A walk along the brick warehouses; the tower from outside.` },
+    plan: { ja: `れんが倉庫の並ぶ水路沿いを歩き、タワーは駅の構内から見学`, en: `A walk along the brick warehouses; the tower from inside the station.` },
     maps: [{ q: `Fort Point Channel, Boston`, label: { ja: `地図：フォート・ポイント水路`, en: `Map: Fort Point Channel` } },
            { q: `South Station Tower, Boston`, label: { ja: `地図：サウス・ステーション・タワー`, en: `Map: South Station Tower` } }],
     facts: { ja: [`シーポートと都心の間の細い水路沿いに、19世紀末から20世紀初頭のれんが造りの倉庫が並ぶ地区`,
                   `倉庫は事務所や芸術家のアトリエ、飲食店に転用され、対岸には新しい高層ビルが並ぶ`,
-                  `水路の先のサウス・ステーション・タワー（Hines開発、51階建て、13本の線路の上に建設）は外観を見学`],
+                  `水路の先のサウス・ステーション・タワー（Hines開発、51階建て、13本の線路の上に建設）は、駅の構内から見学`],
              en: [`Late 19th and early 20th century brick warehouses line a narrow channel between the Seaport and downtown`,
                   `They are now offices, artist studios and restaurants, facing new towers across the water`,
-                  `South Station Tower, by Hines, is 51 floors built over 13 tracks. The group sees it from outside`] },
+                  `South Station Tower, by Hines, is 51 floors built over 13 tracks. The group sees it from inside the station`] },
     why: { ja: `品川浦の水路沿いを、古い建物を生かしながら更新する際の参考。線路の上を使った駅の開発として、品川駅周辺の参考にも`,
            en: `A reference for renewing the Shinagawa Ura waterway while keeping old buildings, and for building over station tracks around Shinagawa Station.` }
   },
   'greenway': {
     n: 4, lists: [5],
-    time: { ja: `11:20頃から11:55頃`, en: `about 11:20 to 11:55 AM` },
+    time: { ja: `11:10頃から11:45頃`, en: `about 11:10 to 11:45 AM` },
     name: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
     short: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
     alt: { ja: `Rose Kennedy Greenway`, en: `` },
@@ -716,7 +716,7 @@ var P = {
   },
   'markets': {
     n: 5, lists: [6],
-    time: { ja: `11:55頃から12:15頃`, en: `about 11:55 AM to 12:15 PM` },
+    time: { ja: `11:45頃から12:15頃`, en: `about 11:45 AM to 12:15 PM` },
     name: { ja: `クインシー・マーケット`, en: `Quincy Market` },
     alt: { ja: `Quincy Market`, en: `` },
     sub: { ja: `1820年代の市場の建物を、飲食と物販の施設として再生した事例`, en: `An 1820s market hall reopened in 1976 for food and shops.` },
@@ -751,19 +751,19 @@ var P = {
   },
   'allston': {
     n: 6, lists: [9],
-    time: { ja: `14:30頃から15:20頃`, en: `about 2:30 to 3:20 PM` },
+    time: { ja: `14:30頃から15:00頃`, en: `about 2:30 to 3:00 PM` },
     name: { ja: `ハーバード大学の|キャンパス`, en: `Harvard campus` },
     short: { ja: `ハーバード大学の|新研究キャンパス`, en: `Harvard's Enterprise Research Campus` },
     alt: { ja: `Harvard Enterprise Research Campus, Allston`, en: `` },
     sub: { ja: `研究施設と住宅を組み合わせた、オールストンの新キャンパス`, en: `Harvard's new research campus in Allston, combining research space and homes.` },
-    plan: { ja: `オールストンの新研究キャンパスを見学し、ホテルまで徒歩`, en: `A visit to the new research campus in Allston, then on foot to the hotel.` },
+    plan: { ja: `オールストンの新研究キャンパスを見学し、車でホテルへ`, en: `A visit to the new research campus in Allston, then by car to the hotel.` },
     maps: [{ q: `Harvard Enterprise Research Campus, Allston, MA` }],
     facts: { ja: [`オールストン地区の新研究キャンパスは、研究施設と住宅などの複合開発`,
                   `第1期は2026年6月に開業し、住宅343戸のうち25%は所得制限付き`,
-                  `見学の後は、ハーバード・ビジネス・スクールの横を通り、チャールズ川を渡って、ホテルまで徒歩約30分`],
+                  `見学の後は、車でホテルへ（約10分）`],
              en: [`The Enterprise Research Campus in Allston combines research space and housing`,
                   `Phase 1 opened in June 2026 with 343 homes, 25% of them income-restricted`,
-                  `Afterward the group walks to the hotel in about 30 minutes, past Harvard Business School and across the Charles River`] }
+                  `Afterward the group returns to the hotel by car, in about 10 minutes`] }
   }
 };
 var GUIDED = ['gsd'];
@@ -786,7 +786,7 @@ var MAP = {
   st: 'M195,152L230,169L241,160M230,169L256,206M302,-2L350,18L360,16L359,10L318,-6M411,311L437,272M81,335L78,338L71,338L8,297M104,460L123,376M325,500L296,483L319,445M376,427L417,354M49,461L-6,432M9,383L10,399L8,405M10,399L28,405M604,466L614,453L658,373M275,248L200,173M287,436L336,480M156,419L73,392M72,392L38,382L11,383L-6,378M103,220L72,258M110,210L117,194M356,409L390,349M388,437L419,383M60,195L83,160M17,505L52,386M330,449L334,453L385,484M307,108L286,112M229,121L214,127M152,65L146,41L137,18M575,448L551,488M102,114L92,141L83,138L94,111M200,173L190,162L174,114M162,273L183,269L200,260M24,-6L46,15L63,3M6,211L52,240M67,382L62,343M229,53L235,102M152,7L169,27L184,39M6,1L41,34M168,61L174,67L178,93M185,111L181,95M58,388L48,343M532,355L501,337L484,357M174,70L158,72L159,84L172,82M172,82L242,73M122,316L106,317L76,316L70,314L58,306M181,95L234,88M322,408L336,392M480,297L454,338M469,316L426,289M480,297L437,272M304,415L301,422L302,429L344,468M416,389L475,423M508,512L533,467M471,271L420,351M174,67L230,60M305,87L372,72M471,271L475,270L489,277L480,297M429,455L436,440L444,440L447,434L453,414M467,389L455,409',
   stMajor: 'M519,378L375,289M604,466L674,504L684,512M141,359L128,445M54,150L110,170M598,512L584,502L501,457L487,455L463,460L446,460L427,457L404,450L322,380L271,351L173,224L163,192L160,163L135,39L128,20L109,-6M659,496L651,512M290,197L290,211L287,227L282,238L272,251L262,260L180,316L164,331M168,-6L130,24M143,451L181,354L191,336L206,322L291,266L302,251L309,207L308,179L294,154L278,79L269,61L256,45L270,24L297,5L303,-6M455,512L370,456L261,391L197,348L170,336L149,320L127,311L52,240M393,469L369,512M148,-6L235,51L245,59L255,70L264,89L290,197M164,331L119,350L100,364L87,385L72,430M270,147L254,180L178,235L132,242L113,241L105,238L95,230L80,207M-6,367L-2,349L-1,319L7,299L20,280L99,185L116,162L123,144L123,120M150,118L138,128L136,165L136,236L135,247L132,252L133,272L118,304M256,45L185,-6M449,370L404,450M604,466L578,512M588,512L621,474M604,466L600,462L524,419L488,394L377,325L359,316L307,280L284,254L275,248M99,185L108,192L117,194L155,193L180,188L195,178L245,132L305,118L308,116M33,264L-6,236M33,43L44,32L102,-6M85,106L74,100L65,76L48,53L35,44L19,37L-6,32M-6,36L8,38L31,47L44,55L53,62L61,73L67,86L71,113M305,87L158,118L123,120M72,430L54,490L50,512M508,512L491,497L479,490L462,487L446,488M432,512L456,507L484,512M438,492L420,512M29,345L35,382L-4,512M69,391L32,512M137,70L141,67L162,61L174,53L193,23M200,5L207,-6M278,19L247,-6M36,345L39,335L58,306L81,279L88,275M254,291L178,189M123,120L102,114L85,106M232,124L245,119L253,120L270,116M102,289L80,319L84,368L78,376M-6,153L24,140L54,150M246,404L256,378L270,351M166,306L151,193M116,162L131,165L164,164L190,156L219,137M80,207L33,179M88,275L95,271L121,237L125,221L123,195M71,113L68,126L52,154L-6,228M83,478L59,473M90,450L117,357L122,314L124,309M31,47L23,107L25,111L26,140M243,35L269,-6M143,451L135,450L76,431L8,405L-6,402M232,49L181,56L174,53M127,512L135,490L138,460L143,451M-2,349L48,343L80,344L119,350L129,355L141,359L147,359L175,369M270,147L245,135L232,124L227,118L222,104M294,154L283,155L278,154M149,320L189,290L242,224L253,208L261,203L284,197L309,197M287,179L277,179L225,152L207,106M132,252L125,257L102,289M82,482L90,450M334,390L387,296M451,464L517,346M519,416L496,459M318,512L370,422',
   ferry: 'M367,119L440,123Q482,128 508,162L628,319Q641,337 633,353L600,417Q594,427 583,424',
-  walk: 'M580,424L570,444L600,462L604,466L614,453L634,416M570,444L524,419L488,394L377,325L360,318L342,345L331,366L321,385L306,418L261,391L197,348L196,330L207,314L225,298L257,277L285,256L296,236L299,210L300,196L294,174L287,153L270,90L264,75L242,73L205,77L172,82L146,88L152,125L160,163L163,192L173,224L178,235L157,239L160,268',
+  walk: 'M580,424L570,444L600,462L604,466L614,453L634,416M570,444L540,427L518,418L508,401L509,337L499,334L488,327L476,320L471,313L481,293L492,268L475,260L461,257L446,255L429,256L413,261L398,268L384,280L377,288L371,296L360,318L342,345L331,366L321,385L306,418L261,391L197,348L196,330L207,314L225,298L257,277L285,256L296,236L299,210L300,196L294,174L287,153L270,90L264,75L242,73L205,77L172,82L146,88L152,125L160,163L163,192L173,224L178,235L157,239L160,268',
   pins: { 'ferry': [367, 119], 'fish-pier': [637, 411], 'fort-point': [334, 364], 'greenway': [299, 208], 'markets': [203, 71] },
   arrive: [581, 423],
   lunch: [157, 270]
@@ -859,8 +859,8 @@ var GUIDE = {
           v: { ja: `2ドル40セント（地下鉄と同額）。タッチ決済、船内での現金やカード払い、アプリに対応`,
                en: `$2.40, the same as the subway. Pay by contactless card, by cash or card on board, or in the app` } },
         { k: { ja: `当日の便`, en: `The group's boat` },
-          v: { ja: `セントラル・ワーフ（水族館付近）からシーポート（コモンウェルス・ピア）まで。9時10分発、9時20分着、または9時30分発、9時40分着。どちらの便かは、ホテルの出発時刻による`,
-               en: `From Central Wharf, by the Aquarium, to the Seaport stop at Commonwealth Pier: 9:10 AM, arriving 9:20, or 9:30 AM, arriving 9:40, depending on when the group leaves the hotel` } }
+          v: { ja: `セントラル・ワーフ（水族館付近）からシーポート（コモンウェルス・ピア）まで。9時10分発、9時20分着`,
+               en: `From Central Wharf, by the Aquarium, to the Seaport stop at Commonwealth Pier: 9:10 AM, arriving 9:20` } }
       ] },
       { h: { ja: `水上タクシー`, en: `Water taxis` }, rows: [
         { k: { ja: `運航`, en: `Service` },
@@ -1588,7 +1588,7 @@ function mapSvg() {
   s += '<text class="m-lbl ja" text-anchor="middle">' + u.mapStation.split('|').map(function (ln, i) {
     return '<tspan x="187" y="' + (407 + i * 23) + '">' + escPlain(ln) + '</tspan>';
   }).join('') + '</text>';
-  s += '<text class="m-lbl ja area" x="505" y="357" text-anchor="middle">' + escPlain(u.mapSeaport) + '</text>';
+  s += '<text class="m-lbl ja area" x="418" y="414" text-anchor="middle">' + escPlain(u.mapSeaport) + '</text>';
   s += '<path class="m-ferry" d="' + M.ferry + '"/><path class="m-walk" d="' + M.walk + '"/>';
   s += '<circle class="m-stop" cx="' + M.arrive[0] + '" cy="' + M.arrive[1] + '" r="5.5"/>';
   s += '<circle class="m-stop" cx="' + M.lunch[0] + '" cy="' + M.lunch[1] + '" r="5.5"/>';
