@@ -175,7 +175,11 @@ button.card:active { transform: scale(.985); }
 .panel p { margin: 6px 0; font-size: 16px; }
 .panel .pname { font-weight: 700; color: var(--text-heading); margin-bottom: 0; }
 .panel .paddr { font-family: var(--font-mono); font-size: 13.5px; color: var(--text-muted); margin-top: 2px; user-select: all; }
-.panel .stops { margin-top: 10px; }
+.panel .stops { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 340px) {
+  .contact { grid-template-columns: 1fr; }
+  .contact .p { grid-column: 1; grid-row: auto; text-align: left; margin-top: 2px; }
+}
 .driver { background: var(--surface-inverse); color: var(--text-inverse); border-radius: 10px; padding: 18px; margin-bottom: 12px; position: relative; overflow: hidden; }
 .driver p.big { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; margin: 8px 0 8px; color: #fff; letter-spacing: -.005em; }
 :root[lang="ja"] .driver p.big { font-family: var(--font-ja); }
@@ -210,6 +214,22 @@ button.card:active { transform: scale(.985); }
 .why { background: var(--surface-editorial); color: var(--text-on-editorial); padding: 16px 18px; border-radius: 10px; margin: 18px 0; }
 .why .eyebrow { margin-bottom: 6px; color: var(--text-on-editorial); opacity: .72; }
 .why p { margin: 0; font-family: var(--font-editorial); font-size: 16.5px; line-height: 1.6; }
+.ttags { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.ttag { display: inline-block; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.5; border: 1px solid var(--border-default); border-radius: 999px; padding: 1px 8px; color: var(--text-muted); white-space: nowrap; }
+:root[lang="ja"] .ttag { font-family: var(--font-ja); }
+.ttag .tt-nm { font-weight: 400; }
+.why .ttags { margin: 0 0 8px; }
+.why .ttag { color: var(--text-on-editorial); border-color: currentColor; opacity: .82; }
+.card .ttags { grid-column: 1 / -1; margin-top: 6px; }
+.card.numbered .ttags { grid-column: 2 / -1; }
+.tlede { margin-top: 2px; }
+.tlegend { margin: 6px 0 4px; }
+.ask { background: var(--surface-brand-subtle); border: 1px solid var(--border-subtle); color: var(--text-body); padding: 10px 14px; border-radius: 10px; font-size: 16px; margin: 14px 0 4px; }
+.ask .eyebrow { margin-bottom: 3px; }
+.ask p { margin: 2px 0; }
+.devnote { margin: -6px 0 14px; font-size: 13.5px; color: var(--text-muted); }
+.part-head { margin: 26px 0 0; padding-top: 16px; border-top: 2px solid var(--border-default); font-size: 19px; font-weight: 600; }
+.part-head + .why { margin-top: 12px; }
 .facts { margin: 8px 0 14px; padding: 0; list-style: none; }
 .facts li { padding: 8px 0; border-top: 1px solid var(--border-subtle); font-size: 16px; display: grid; grid-template-columns: 10px 1fr; gap: 10px; }
 .facts li::before { content: ''; width: 6px; height: 6px; background: var(--gwv-wave-blue); margin-top: 9px; }
@@ -382,6 +402,9 @@ button.card:active { transform: scale(.985); }
   11. PASSBY holds places the group walks through or past without stopping. They have a page but no number and no pin.
   12. A day can carry questions (a title, one line and a short numbered list), shown under its notes.
       A place can carry links, shown beside its map links. A panel in ESS.panels can carry name, addr, tel and map.
+  13. STOPS, after GUIDE, holds what each stop offers Shinagawa: theme tags, the For Shinagawa line, what to look for,
+      one question and the developer facts. The three newest pages (Charles Square, Boston Public Market, Winthrop Center)
+      are defined there in full. A meal row can carry link, a button to a place page.
    Rules: no invented times, names or prices. Write 貴社. No em dashes or en dashes. */
 
 /* ---------- Text shown around the content ---------- */
@@ -398,8 +421,14 @@ var UI = {
     routeLede: `名称を押すと、概要、品川との関係、くわしい解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     or: `または`,
     passby: `道中で通る場所`,
-    passbyLede: `立ち寄らずに、歩いて通る場所`,
-    placesLede: `各見学先の概要と品川との関係に加え、基本データ、歴史、出典を掲載`,
+    passbyLede: `順路の番号のない場所。出発地、歩いて通る場所、昼食会場など`,
+    placesLede: `各見学先について、品川との関係、現地で見る点、開発の基礎情報、歴史、出典を掲載`,
+    themeLede: `「テーマ3」などは、12月にお送りした資料の7つのテーマの番号`,
+    themeWord: `テーマ`,
+    lookTitle: `現地で見る点`,
+    askTitle: `考えたい問い`,
+    devTitle: `開発の基礎情報`,
+    devNote: `円は1ドル159円で換算。＊はGreat\u00a0Wave\u00a0Venturesの計算値`,
     tagLede: `「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     whatTitle: `概要`,
     whyTitle: `品川との関係`,
@@ -411,7 +440,7 @@ var UI = {
     keyTitle: `基本データ`,
     historyTitle: `歴史`,
     sourcesTitle: `出典`,
-    sourcesNote: `数字と年は、以下の公開資料による（2026年12月3日までに確認、英語）`,
+    sourcesNote: `数字と年は、以下の公開資料による（2026年12月4日までに確認）`,
     mapAria: `12月9日午前の順路の地図`,
     mapWalk: `徒歩（順路の目安）`,
     mapFerry: `フェリー`,
@@ -441,8 +470,14 @@ var UI = {
     routeLede: `Tap a name for what it is, why it matters for Shinagawa, and the background. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     or: `or`,
     passby: `Along the way`,
-    passbyLede: `Places the group walks through or past without stopping.`,
-    placesLede: `What each stop is and why it matters for Shinagawa, with key facts, history and sources.`,
+    passbyLede: `Places without a route number: the start, places the group walks past and the lunch venue.`,
+    placesLede: `For each stop: what Shinagawa can take from it, what to look for, developer facts, history and sources.`,
+    themeLede: `Theme numbers refer to the seven themes of the deck sent in December.`,
+    themeWord: `Theme `,
+    lookTitle: `What to look for`,
+    askTitle: `A question to ask`,
+    devTitle: `Developer facts`,
+    devNote: `Yen at ¥159 per dollar. Figures marked * are Great Wave Ventures calculations.`,
     tagLede: `Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     whatTitle: `What it is`,
     whyTitle: `For Shinagawa`,
@@ -454,7 +489,7 @@ var UI = {
     keyTitle: `Key facts`,
     historyTitle: `History`,
     sourcesTitle: `Sources`,
-    sourcesNote: `Figures and dates come from these public sources, checked by December 3, 2026.`,
+    sourcesNote: `Figures and dates come from these public sources, checked by December 4, 2026.`,
     mapAria: `Map of the December 9 morning walking route`,
     mapWalk: `On foot (approximate route)`,
     mapFerry: `Ferry`,
@@ -529,7 +564,8 @@ var DAYS = {
       { time: { ja: `8:20`, en: `8:20 AM` },
         title: { ja: `チャールズ・ホテルの|ロビーに集合`, en: `Meet in The Charles Hotel lobby` },
         detail: { ja: `出発の前に、ホテルのある複合施設「チャールズ・スクエア」の中庭を約5分見学`,
-                  en: `First, about 5 minutes in the courtyard of Charles Square, the complex the hotel belongs to.` } },
+                  en: `First, about 5 minutes in the courtyard of Charles Square, the complex the hotel belongs to.` },
+        link: { id: 'charles-square', label: { ja: `チャールズ・スクエアの解説`, en: `About Charles Square` } } },
       { time: { ja: `8:30`, en: `8:30 AM` },
         title: { ja: `チャールズ・ホテルを出発`, en: `Leave The Charles Hotel` },
         detail: { ja: `車2台で、水族館近くの船着き場（セントラル・ワーフ）へ`, en: `Two cars to Central Wharf, the ferry landing by the Aquarium.` } },
@@ -556,10 +592,11 @@ var DAYS = {
       { time: { ja: `11:45`, en: `11:45 AM` },
         links: [{ id: 'markets' }], list: 6,
         detail: { ja: `1820年代の建物を再生した市場を見学。時間が許せば、近くのボストン・パブリック・マーケットにも約10分立ち寄り`,
-                  en: `An 1820s market hall reopened for food and shops. If time allows, about 10 minutes at the nearby Boston Public Market as well.` } },
+                  en: `An 1820s market hall reopened for food and shops. If time allows, about 10 minutes at the nearby Boston Public Market as well.` },
+        link: { id: 'boston-public-market', label: { ja: `パブリック・マーケットの解説`, en: `About Boston Public Market` } } },
       { time: { ja: `12:15`, en: `12:15 PM` },
         title: { ja: `昼食会場へ徒歩で移動`, en: `Walk to lunch` },
-        detail: { ja: `ポスト・オフィス・スクエアの横を通り、約10分`, en: `About 10 minutes, passing Post Office Square.` },
+        detail: { ja: `約10分。途中、ポスト・オフィス・スクエアの公園で約5分立ち止まる`, en: `About 10 minutes on foot, with a pause of about 5 minutes in the park at Post Office Square.` },
         link: { id: 'post-office-square', label: { ja: `ポスト・オフィス・スクエアの解説`, en: `About Post Office Square` } } },
       { meal: {
           time: { ja: `12:30`, en: `12:30 PM` },
@@ -567,7 +604,8 @@ var DAYS = {
           detail: { ja: `金融街の高層ビル「ウィンスロップ・センター」内。建物を通り抜ける公共空間「The Connector」の中2階にあるレストラン`,
                     en: `In Winthrop Center, a tower in the Financial District. The restaurant sits on the mezzanine of The Connector, the public space that runs through the building.` },
           addr: `115 Federal Street, Boston, MA 02110`,
-          map: `Vermilion, 115 Federal Street, Boston, MA 02110` } },
+          map: `Vermilion, 115 Federal Street, Boston, MA 02110`,
+          link: { id: 'winthrop-center', label: { ja: `この建物の解説`, en: `About the building` } } } },
       { time: { ja: `14:00`, en: `2:00 PM` },
         title: { ja: `オールストンへ移動`, en: `To Allston by car` },
         detail: { ja: `車2台で、20分から25分`, en: `Two cars, 20 to 25 minutes.` } },
@@ -665,8 +703,7 @@ var P = {
                   `Four stops: near North Station, near the Aquarium, the Seaport and Logan Airport`,
                   `The fare is $2.40, the same as the subway. It runs on weekdays only`,
                   `The group boards at Central Wharf, by the Aquarium: the 9:10 AM boat, arriving 9:20`,
-                  `On-call water taxis, at about $20 per person, also run all year`] },
-    why: { ja: `空港に寄港する公共のフェリーは、羽田と品川を水上交通で結ぶ構想の参考`, en: `A public ferry that calls at the airport is a reference for linking Haneda and Shinagawa by water.` }
+                  `On-call water taxis, at about $20 per person, also run all year`] }
   },
   'fish-pier': {
     n: 2, lists: [8],
@@ -680,9 +717,7 @@ var P = {
     facts: { ja: [`港湾関連の産業用途が守られた、約77ヘクタールの地区`,
                   `1914年開業の漁港施設「フィッシュ・ピア」では、シーポートの高層ビルのすぐ隣で、漁船や水産加工の事業者が今も操業`],
              en: [`About 77 ha kept for maritime industry`,
-                  `The Fish Pier, opened in 1914, still works next to the Seaport towers, with fishing boats and seafood processors`] },
-    why: { ja: `品川駅東側の食肉市場のように、産業の場が再開発の中で機能し続ける例。2028年初めには、ロボット産業の非営利団体MassRoboticsがこの埠頭に海洋ロボットの拠点を開設する予定で、既存の産業と新しい技術の組み合わせという点でも参考`,
-           en: `Like the meat market east of Shinagawa Station, a place of industry that keeps working inside a redevelopment. MassRobotics, a nonprofit robotics hub, plans a marine robotics site on this pier in early 2028, so it also shows existing industry combined with new technology.` }
+                  `The Fish Pier, opened in 1914, still works next to the Seaport towers, with fishing boats and seafood processors`] }
   },
   'seaport': {
     pass: true,
@@ -698,9 +733,7 @@ var P = {
                   `水際には、州法で一般開放が義務付けられた遊歩道（ハーバーウォーク）が続く`],
              en: [`Built mostly in the last 20 years on former parking and rail land`,
                   `Vertex and BCG have their headquarters here, and Amazon has offices`,
-                  `A public waterfront path, the Harborwalk, is required by state law`] },
-    why: { ja: `大規模な一体開発で企業の誘致に成功した一方、短期間に一斉に建てられたため画一的との評価もあり、品川の今後の開発で何を加えるべきかを考える材料`,
-           en: `Commercially strong, but built all at once and criticized as uniform. It is material for thinking about what to add in Shinagawa's future development.` }
+                  `A public waterfront path, the Harborwalk, is required by state law`] }
   },
   'fort-point': {
     n: 3, lists: [7, 1],
@@ -717,9 +750,7 @@ var P = {
                   `水路の先のサウス・ステーション・タワー（Hines開発、51階建て、13本の線路の上に建設）は、駅の構内から見学`],
              en: [`Late 19th and early 20th century brick warehouses line a narrow channel between the Seaport and downtown`,
                   `They are now offices, artist studios and restaurants, facing new towers across the water`,
-                  `South Station Tower, by Hines, is 51 floors built over 13 tracks. The group sees it from inside the station`] },
-    why: { ja: `品川浦の水路沿いを、古い建物を生かしながら更新する際の参考。線路の上を使った駅の開発として、品川駅周辺の参考にも`,
-           en: `A reference for renewing the Shinagawa Ura waterway while keeping old buildings, and for building over station tracks around Shinagawa Station.` }
+                  `South Station Tower, by Hines, is 51 floors built over 13 tracks. The group sees it from inside the station`] }
   },
   'greenway': {
     n: 4, lists: [5],
@@ -733,12 +764,10 @@ var P = {
     links: [{ u: `https://www.rosekennedygreenway.org/selfguidedtour`, label: { ja: `運営団体のセルフガイドツアー（英語）`, en: `The Conservancy's self-guided tour` } }],
     facts: { ja: [`高架の高速道路を地下化した「ビッグ・ディッグ」（1991年頃から2007年頃、総事業費約150億ドル）の跡地につくられた公園`,
                   `全長約2.4km、約7ヘクタールの帯状の公園で、2008年に開園`,
-                  `非営利団体が、寄付、周辺地権者の負担金（年約150万ドル）、ビアガーデンや屋台などの事業収入、公的資金を組み合わせて運営`],
+                  `非営利団体が、寄付、周辺地権者の負担金（2025年は約160万ドル）、ビアガーデンや屋台などの事業収入、公的資金を組み合わせて運営`],
              en: [`A park on the route of the old elevated highway, made possible by the Big Dig (about 1991 to 2007, about $15B)`,
                   `About 2.4 km long and 7 ha, opened in 2008`,
-                  `Run by a nonprofit on donations, a charge on neighboring property owners (about $1.5M a year), earned income and public money`] },
-    why: { ja: `首都高日本橋区間の地下化と同じ発想で、道路を公共空間に変えた先例。公園の運営と財源の仕組みは、品川のエリアマネジメントの参考`,
-           en: `The same idea as putting the Nihonbashi expressway underground. How the park is run and funded is a model for area management in Shinagawa.` }
+                  `Run by a nonprofit on donations, a charge on neighboring property owners (about $1.6M in 2025), earned income and public money`] }
   },
   'markets': {
     n: 5, lists: [6],
@@ -751,18 +780,16 @@ var P = {
     facts: { ja: [`1820年代の市場の建物を、1976年に飲食と物販の施設として再生した先駆的な事例`,
                   `再生前は老朽化が進み、取り壊しも検討されていた建物`],
              en: [`An 1820s market hall reopened in 1976 for food and shops, an early example of its kind`,
-                  `Before its revival the building was run down, and demolition had been considered`] },
-    why: { ja: `古い建物を生かして新旧の店を組み合わせる手法は、品川で老舗や地元の店を誘致する際の参考`,
-           en: `Mixing old and new shops in an old building is a reference for bringing long-established and local shops to Shinagawa.` }
+                  `Before its revival the building was run down, and demolition had been considered`] }
   },
   'post-office-square': {
     pass: true,
-    visit: { ja: [`12月9日（水） 12:15頃。クインシー・マーケットから昼食会場へ向かう途中に、横を通過`],
-             en: [`Wednesday, December 9, about 12:15 PM. The group passes it on the walk from Quincy Market to lunch.`] },
+    visit: { ja: [`12月9日（水） 12:15頃。クインシー・マーケットから昼食会場へ向かう途中に、公園で約5分立ち止まる`],
+             en: [`Wednesday, December 9, about 12:15 PM. The group pauses here for about 5 minutes on the walk from Quincy Market to lunch.`] },
     name: { ja: `ポスト・オフィス・|スクエア`, en: `Post Office Square` },
     alt: { ja: `Norman B. Leventhal Park at Post Office Square`, en: `` },
     sub: { ja: `地上の駐車場を地下に移し、その上につくられた民間運営の公園`, en: `A privately run park built where a parking garage stood, with the garage moved underground.` },
-    plan: { ja: `昼食会場へ向かう途中に、横を通過`, en: `Passed on the walk to lunch.` },
+    plan: { ja: `昼食会場へ向かう途中に、公園で約5分立ち止まる`, en: `A pause of about 5 minutes on the walk to lunch.` },
     maps: [{ q: `Norman B. Leventhal Park, Post Office Square, Boston` }],
     facts: { ja: [`金融街の中心にある約0.7ヘクタールの公園で、正式名称はノーマン・B・レベンサール公園`,
                   `地上にあった立体駐車場を取り壊し、地下7層、約1,400台の駐車場の上に整備`,
@@ -771,9 +798,7 @@ var P = {
              en: [`A 1.7-acre (0.7 ha) park in the middle of the Financial District, formally Norman B. Leventhal Park`,
                   `An above-ground parking garage was torn down and replaced by a seven-level, 1,400-space garage underground, with the park on top`,
                   `A group of neighboring businesses raised the $80 million cost privately. The garage opened in 1990 and the park in 1992`,
-                  `Parking fees repay the building cost and pay for the park's upkeep`] },
-    why: { ja: `公共空間の整備と維持の費用を、同じ敷地の事業収入でまかなう例。品川で広場や緑地を民間が整備し、運営する際の参考`,
-           en: `Public space built and kept up with income earned on the same site. A reference for privately built and run plazas and green space in Shinagawa.` }
+                  `Parking fees repay the building cost and pay for the park's upkeep`] }
   },
   'allston': {
     n: 6, lists: [9],
@@ -794,7 +819,7 @@ var P = {
 };
 var GUIDED = ['gsd'];
 var ROUTE = ['ferry', 'fish-pier', 'fort-point', 'greenway', 'markets', 'allston'];
-var PASSBY = ['seaport', 'post-office-square'];
+var PASSBY = ['charles-square', 'seaport', 'boston-public-market', 'post-office-square', 'winthrop-center'];
 
 /* ---------- Route map data ----------
    Made by scripts/map_make.py. Land: City of Boston neighborhood boundaries (Boston Redevelopment Authority).
@@ -1140,13 +1165,13 @@ var GUIDE = {
       { h: { ja: `運営と財源`, en: `How it is run and funded` },
         list: { ja: [`2008年の州法は、費用を公的資金と運営団体で半分ずつ負担する考え方。実際の公的資金の割合は約4割（2015年時点）`,
                      `2017年の合意で、州と市に加えて、周辺の地権者も費用を負担する形に変更`,
-                     `2018年7月、周辺地権者による「ビジネス改善地区（BID）」が発足。負担金は年約150万ドルで、市が固定資産税と一緒に徴収し、運営団体に配分`,
+                     `2018年7月、周辺地権者による「ビジネス改善地区（BID）」が発足。負担金は年150万ドルから170万ドルほどで、市が固定資産税と一緒に徴収し、運営団体に配分`,
                      `負担金のうち、100万ドルは維持管理と植栽、50万ドルは公園の改良に充当。改良の内容は、運営団体と地権者が合意して決定`,
                      `運営団体は、寄付と事業収入で年300万ドル以上を自ら確保。運営費の約8割が民間の資金、約2割が公的資金`,
                      `2022年11月、地権者はBIDの5年延長を決議`],
                 en: [`The 2008 state law assumed costs split half and half between public money and the Conservancy. In practice public money covered about 41% (as of 2015)`,
                      `A 2017 agreement changed this: neighboring property owners now pay toward the park alongside the State and the City`,
-                     `In July 2018 a Business Improvement District of neighboring owners began. It raises about $1.5 million a year, collected by the City with property tax bills and passed to the Conservancy`,
+                     `In July 2018 a Business Improvement District of neighboring owners began. It raises about $1.5 to $1.7 million a year, collected by the City with property tax bills and passed to the Conservancy`,
                      `Of that, $1 million goes to maintenance and planting and $500,000 to improvements agreed between the Conservancy and the owners`,
                      `The Conservancy raises or earns more than $3 million a year itself. About 80% of the operating budget is private money and 20% public`,
                      `In November 2022 the owners voted to extend the district for five more years`] } },
@@ -1485,6 +1510,297 @@ Object.keys(GUIDE).forEach(function (id) {
   if (!P[id]) P[id] = {};
   Object.keys(GUIDE[id]).forEach(function (f) { P[id][f] = GUIDE[id][f]; });
 });
+/* ---------- Themes, and what each stop offers Shinagawa ----------
+   From "Boston Visit, December 9: Recommendations" (Great Wave Ventures, December 4, 2026): public parts only.
+   THEMES are the seven themes of the deck sent in December. STOPS adds to a place page: themes, why (the For Shinagawa
+   line), look (what to look for), ask (one question), dev (developer facts: label and value) and sources (added to the
+   page's list). A page that covers two stops carries parts, each with a name and the same fields.
+   Yen at 159 per dollar. A value marked ＊ in Japanese and * in English is our own calculation: set devNote: true so
+   the note under the table explains both. Add a fact only after reading its source, and list the source. */
+var THEMES = {
+  1: { ja: `水辺`, en: `Waterfront` },
+  2: { ja: `新旧`, en: `Old and new` },
+  3: { ja: `緑の道`, en: `Greenway` },
+  4: { ja: `住まい`, en: `Housing` },
+  5: { ja: `働く`, en: `Work` },
+  6: { ja: `運営`, en: `Operations` },
+  7: { ja: `段階`, en: `Phasing` }
+};
+var STOPS = {
+  'gsd': {
+    why: { ja: `翌日の最終講評に先立ち、品川のスタジオの学生が制作してきた場所を見学`,
+           en: `See where the Shinagawa studio worked, ahead of tomorrow's review.` }
+  },
+  'charles-square': {
+    pass: true, themes: [3, 7],
+    name: { ja: `チャールズ・スクエア`, en: `Charles Square` },
+    alt: { ja: `Charles Square / The Charles Hotel`, en: `` },
+    sub: { ja: `宿泊先のチャールズ・ホテルを含む、1985年開業の複合開発`, en: `The 1985 mixed-use complex that includes The Charles Hotel.` },
+    plan: { ja: `出発の前に、中庭を約5分見学`, en: `About 5 minutes in the courtyard before leaving.` },
+    addr: `One Bennett Street, Cambridge, MA 02138`,
+    maps: [{ q: `Charles Square, One Bennett Street, Cambridge, MA 02138` }],
+    visit: { ja: [`12月9日（水） 8:20。ロビーに集合し、出発の前に中庭を見学`],
+             en: [`Wednesday, December 9, 8:20 AM. The group meets in the lobby and looks at the courtyard before leaving.`] },
+    why: { ja: `この日の出発点も、かつての交通用地。チャールズ・スクエアは、公共交通機関MBTAのバス車庫の跡地に1985年に開業し、ホテル、住宅、オフィス、店が一つの広場を囲む。駅に近い交通用地を、人が滞在する場所に変えた先例`,
+           en: `The day starts on former transit land. Charles Square opened in 1985 on the site of the MBTA's bus barns, with a hotel, homes, offices and shops around one plaza: transit land near a station, turned into a place to stay.` },
+    look: { ja: [`広場を街路より高くしている階段`, `広場に面している店と施設`], en: [`The steps that lift the plaza above the street`, `What faces the plaza`] },
+    facts: { ja: [`ハーバード・スクエアの近く、ケネディ・スクール（行政大学院）の隣にある複合開発`,
+                  `ホテル、分譲住宅36戸、7階建てのオフィス棟、専門店の並ぶ広場で構成`,
+                  `約7年にわたる法的、政治的な争いと19か月の工事を経て、1985年春に開業`],
+             en: [`A mixed-use complex near Harvard Square, next to the Kennedy School`,
+                  `A hotel, 36 condominiums, a seven-story office building and a plaza of specialty shops`,
+                  `It opened in spring 1985, after nearly seven years of legal and political battles and 19 months of construction`] },
+    dev: [
+      { k: { ja: `土地`, en: `Land` }, v: { ja: `MBTAのバス車庫の跡地。一時は、ケネディ大統領図書館の建設予定地`, en: `The former site of the MBTA's bus barns, once designated for the John F. Kennedy presidential library` } },
+      { k: { ja: `開発事業者`, en: `Developer` }, v: { ja: `Carpenter & Company`, en: `Carpenter & Company` } },
+      { k: { ja: `規模と費用`, en: `Size and cost` }, v: { ja: `約1.7ヘクタール、事業費7,500万ドル（1985年当時）`, en: `1.7 ha (4.2 acres) and $75M in 1985` } }
+    ],
+    sources: [
+      { t: `The Harvard Crimson: Parade, Hoopla Mark Charles Square Debut (April 1, 1985)`, u: `https://www.thecrimson.com/article/1985/4/1/parade-hoopla-mark-charles-square-debut/` },
+      { t: `The Charles Hotel: Frequently asked questions`, u: `https://www.charleshotel.com/faq` }
+    ]
+  },
+  'ferry': {
+    themes: [1], devNote: true,
+    why: { ja: `公共の航路を、民間の事業者が、地下鉄と同じ運賃で運航する仕組み。航路と運賃は公共交通機関MBTAが決め、船の運航はBay State Cruise Companyが担当。品川の運河で日中の定期船を運航する場合の参考`,
+           en: `A public route, a private operator and the subway fare: the MBTA sets the loop and the price, and Bay State Cruise Company runs the boats. A daytime boat service on Shinagawa's canals could be organized the same way.` },
+    look: { ja: [`朝9時台の乗客の顔ぶれ`, `各船着き場と街路のつながり方`], en: [`Who rides at 9 AM`, `How each landing meets the street`] },
+    dev: [
+      { k: { ja: `運航事業者`, en: `Operator` }, v: { ja: `民間のBay State Cruise Companyが、MBTAの航路F10として運航`, en: `Bay State Cruise Company, a private operator, runs the boats as MBTA route F10` } },
+      { k: { ja: `運航`, en: `Service` }, v: { ja: `2026年6月29日に開始。平日のみ、朝夕の通勤時間帯に約30分間隔。11時30分までは反時計回り`, en: `Since June 29, 2026. Weekdays only, about every 30 minutes in the morning and evening peaks, counterclockwise until 11:30 AM` } },
+      { k: { ja: `運賃`, en: `Fare` }, v: { ja: `2ドル40セント（約380円）。地下鉄と同額`, en: `$2.40 (about ¥380), the same as the subway` } }
+    ],
+    sources: [
+      { t: `Mass.gov: Governor Healey celebrates new MBTA Harbor Loop ferry service (July 2026)`, u: `https://www.mass.gov/news/governor-healey-celebrates-new-mbta-harbor-loop-ferry-service` }
+    ]
+  },
+  'fish-pier': {
+    themes: [2, 5, 1],
+    why: { ja: `公的な家主が、新しい高層ビルの隣で操業中の漁港を維持し、閉店した老舗レストランの建物にはロボット産業の拠点を選定。品川にも、再開発が進む地区の隣に、食肉市場と屋形船の船宿という同様の組み合わせがある`,
+           en: `A public landlord keeps a working fish pier beside new towers, and has just chosen a robotics hub for a closed restaurant building on the pier. Shinagawa has similar pairs: the meat market and the boathouses, beside districts being rebuilt.` },
+    look: { ja: [`旧No Name Restaurantの建物`, `トラック、フォークリフト、見学者が埠頭を共用する様子`], en: [`The former No Name Restaurant building`, `How trucks, forklifts and visitors share the pier`] },
+    ask: { ja: `操業中の市場の隣でロボットの試験場を成り立たせるには、どのような賃貸条件が必要か`, en: `What lease would let a robot test site work next to a working market?` },
+    dev: [
+      { k: { ja: `所有者`, en: `Owner` }, v: { ja: `マサチューセッツ港湾公社（Massport）。1972年から所有し、水産事業者に区画を賃貸`, en: `Massport, the state port authority, since 1972. It leases space to seafood businesses` } },
+      { k: { ja: `現在の利用`, en: `Today` }, v: { ja: `漁船約20隻、水産事業者約20社（2020年時点）`, en: `About 20 boats and about 20 seafood firms (as of 2020)` } },
+      { k: { ja: `新しい入居者`, en: `New tenant` }, v: { ja: `2026年11月19日発表：MassportがMassRoboticsを選定。応募は3者。対象は、2019年に閉店した旧No Name Restaurantの2階建ての建物。賃料などの条件は今後交渉`, en: `Announced November 19, 2026: Massport chose MassRobotics, one of three bidders, for the two-story former No Name Restaurant, closed since 2019. Financial terms are still to be negotiated` } },
+      { k: { ja: `施設`, en: `Facility` }, v: { ja: `水槽、埠頭の横の浮き試験台、ロボットの投入と回収に使う吊り上げ設備。2027年に催しを始め、2028年初めに開業予定。MassRoboticsの本部から徒歩約10分`, en: `A water tank, a floating test platform beside the pier and lifting gear to launch and recover robots. Programs start in 2027 and it opens in early 2028. MassRobotics' headquarters is a 10-minute walk away` } }
+    ],
+    sources: [
+      { t: `Boston.com: Former No Name Restaurant to become marine robotics hub (November 20, 2026)`, u: `https://boston.com/news/local-news/2026/11/20/former-no-name-restaurant-to-become-marine-robotics-hub/` },
+      { t: `The Robot Report: MassRobotics launching marine robotics facility on Boston Harbor (November 20, 2026)`, u: `https://www.therobotreport.com/massrobotics-launching-marine-robotics-facility-on-boston-harbor/` },
+      { t: `Robotics and Automation News: MassRobotics to open marine robotics facility at Boston Fish Pier (November 24, 2026)`, u: `https://roboticsandautomationnews.com/2026/11/24/massrobotics-to-open-marine-robotics-facility-at-boston-fish-pier/107593/` },
+      { t: `Marine Technology News: MassRobotics develops new marine robotics facility at Boston Fish Pier (November 19, 2026)`, u: `https://www.marinetechnologynews.com/news/massrobotics-develops-marine-robotics-667550` }
+    ]
+  },
+  'seaport': {
+    themes: [4, 5, 6, 7], devNote: true,
+    why: { ja: `出発点は品川と共通：港湾と鉄道の用地、空港への近さ、大きな区画。床面積が先に整い、滞在する理由は後から加えられた。品川は、その順序を最初から計画できる`,
+           en: `The Seaport began with what Shinagawa has: port and rail land, an airport link and big parcels. Floor area came first, and reasons to stay were added later. Shinagawa can plan that sequence from the start.` },
+    look: { ja: [`ボストン現代美術館（ICA）の、港に面した階段`, `平日10時の通りにいる人`], en: [`The ICA's steps facing the harbor`, `Who is on the street at 10 AM on a weekday`] },
+    ask: { ja: `オフィスが埋まった後に、開発事業者は何を追加したか。その理由は何か`, en: `What did developers add after the offices filled, and why?` },
+    dev: [
+      { k: { ja: `シーポート・スクエア`, en: `Seaport Square` }, v: { ja: `約9.3ヘクタール。2006年に、BGIとMorgan Stanleyが駐車場の用地を2億400万ドルで取得。現在の認可は延べ約70万6,000m²`, en: `9.3 ha (23 acres). BGI and Morgan Stanley bought the parking lots in 2006 for $204M. It is now approved for 706,000 m² (7.6M sq ft)` } },
+      { k: { ja: `土地と主導権`, en: `Land and control` }, v: { ja: `2015年、WS Developmentが残りの約5ヘクタールを3億5,900万ドル（約570億円）で取得し、開発を主導する立場に。全棟の店舗部分を所有、運営`, en: `In 2015 WS Development bought the last 5 ha (12.5 acres) for $359M (about ¥57 billion) and became lead developer. It owns and operates the retail in every Seaport Square building` } },
+      { k: { ja: `取引価格の例`, en: `Value` }, v: { ja: `オフィスビル「101 Seaport」（17階建て、約4万900m²）は、完成の約半年後の2016年に4億5,200万ドル（約720億円）で売却。1m²当たり約176万円＊`, en: `101 Seaport, a 17-story office building of 40,900 m² (440,000 sq ft), sold in 2016, about six months after completion, for $452M (about ¥72 billion), or about ¥1.76M per m²*` } }
+    ],
+    sources: [
+      { t: `Urban Land (ULI): The Creation of a Neighborhood: Boston's Seaport`, u: `https://urbanland.uli.org/development-business/the-creation-of-a-neighborhood-bostons-seaport` },
+      { t: `Banker & Tradesman: Developer Buys 12 Acres in Seaport Square for $359M (2015)`, u: `https://bankerandtradesman.com/developer-buys-12-acres-in-seaport-square-for-359m/` },
+      { t: `GlobeSt: Skanska's Seaport office building trades for $452M (April 2016)`, u: `https://globest.com/2016/04/13/skanskas-seaport-office-building-trades-for-452m` }
+    ]
+  },
+  'fort-point': {
+    parts: [
+      { name: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` }, themes: [2, 1, 4], devNote: true,
+        why: { ja: `倉庫の建物は残ったが、この地区をつくった芸術家が残れたのは、建物を共同で所有できた場所か、長く住める住戸を確保できた場所に限られる。市は現在、新しい開発に芸術家向けの住戸を求めている。老舗が並ぶ通りの承継にも通じる課題`,
+               en: `The lofts survived, but the artists who made Fort Point stayed only where they secured ownership or long-term homes, and the City now asks new projects for artist units. It is the succession question for any street of long-established shops.` },
+        look: { ja: [`事務所に変わった倉庫と、今もアトリエが残る倉庫`], en: [`Which lofts are now offices, and which still hold studios`] },
+        ask: { ja: `残った芸術家を支えたのは、所有、長期の賃貸、市の規則のどれか`, en: `What kept the artists who stayed: ownership, long leases or City rules?` },
+        dev: [
+          { k: { ja: `残った芸術家`, en: `Who stayed` }, v: { ja: `協同組合が所有する2棟：サマー・ストリート300番地（48戸、1995年から）とAストリート249番地（44戸）。ほかにMidway Studios（住居兼アトリエ89戸）`, en: `Two buildings owned by artist co-ops: 300 Summer Street (48 units, since 1995) and 249 A Street (44 units). Also Midway Studios, with 89 live-work studios` } },
+          { k: { ja: `次の開発`, en: `Next project` }, v: { ja: `Channelside（Related Beal）：2019年に、旧ジレット社の駐車場を2億1,800万ドル（約350億円）で取得。約2.6ヘクタールに延べ約10万m²。オフィスと研究施設、住宅340戸、公園など約1.4ヘクタール`, en: `Channelside, by Related Beal: the former Gillette parking lot, bought in 2019 for $218M (about ¥35 billion). On 2.6 ha (6.5 acres), about 100,000 m² (1.1M sq ft) of offices and labs, 340 homes and 1.4 ha (3.5 acres) of parks and open space` } },
+          { k: { ja: `芸術家の住戸`, en: `Artist housing` }, v: { ja: `住宅の20%（68戸）を所得制限付きとし、その最大75%を芸術家向けに。市は、少なくとも45戸の住居兼アトリエを敷地内に設けるよう要請`, en: `20% of the homes (68) are income-restricted, up to three quarters of them for artists. The City pressed for at least 45 artist live-work units on site` } }
+        ] },
+      { name: { ja: `サウス・ステーション・|タワー`, en: `South Station Tower` }, themes: [3, 5, 7],
+        why: { ja: `稼働中の線路の上に建つ民間のタワーが、公共交通の改善を伴った例：鉄道とつながる拡張されたバスターミナルと、新しいコンコース。計画から完成まで約30年。オフィス需要が弱い中でも、ニューイングランドで最も利用者の多い交通拠点の上で、入居が進んでいる`,
+               en: `A private tower over live tracks came with public transit gains: a bigger bus terminal linked to the trains and a new concourse. It took about 30 years, and it is leasing up in a weak office market on New England's busiest transit hub.` },
+        look: { ja: [`コンコースの中で、街路、ホーム、バスの階がどうつながっているか`], en: [`Inside the concourse, how the street, the platforms and the bus level connect`] },
+        dev: [
+          { k: { ja: `建物`, en: `Building` }, v: { ja: `51階建て。オフィス約6万3,000m²、最上部の16階に分譲住宅166戸`, en: `51 floors, with about 63,000 m² (680,000 sq ft) of offices and 166 condominiums on the top 16 floors` } },
+          { k: { ja: `入居の状況`, en: `Leasing` }, v: { ja: `2026年初めにJPMorgan Chaseが約2万3,000m²（8フロア超）を賃借し、契約済みの割合は65%に。2026年7月には法律事務所Greenberg Traurigが約7,400m²を賃借。ほかにFM、Jones Day、Citadel`, en: `In early 2026 JPMorgan Chase took about 23,000 m² (250,000 sq ft, more than eight floors), bringing the tower to 65% leased. In July 2026 the law firm Greenberg Traurig took about 7,400 m² (80,000 sq ft). Other tenants are FM, Jones Day and Citadel` } },
+          { k: { ja: `市況`, en: `Market` }, v: { ja: `ボストン都心で貸し出し中のオフィス床の割合は、2025年末で23.7%（CBRE）`, en: `Office availability in downtown Boston was 23.7% at the end of 2025 (CBRE)` } }
+        ] }
+    ],
+    sources: [
+      { t: `Metro US: Fort Point is still an artists' enclave`, u: `https://www.metro.us/fort-point-is-still-an-artists-enclave/` },
+      { t: `Banker & Tradesman: Channelside Pressed for Cultural Anchor in Fort Point`, u: `https://bankerandtradesman.com/channelside-pressed-for-cultural-anchor-in-fort-point/` },
+      { t: `Banker & Tradesman: Channelside Developer Ups Offer of Affordable and Artist Housing`, u: `https://bankerandtradesman.com/channelside-developer-offers-more-affordable-and-artist-housing/` },
+      { t: `Connect CRE: Related Beal's $1.2B Channelside development greenlighted`, u: `https://www.connectcre.com/?p=287966` },
+      { t: `Boston Planning: 244-284 A Street`, u: `https://www.bostonplans.org/projects/development-projects/244-284-a-street-pda` },
+      { t: `Fort Point Development Collaborative: Midway Studios (2010)`, u: `https://www.slideshare.net/slideshow/fpdc2010/7686432` },
+      { t: `Bisnow: JPMorgan Signs 250K SF Lease At South Station Tower (2026)`, u: `https://www.bisnow.com/news/boston/office/jpmorgan-signs-250k-sf-lease-south-station-tower-133683` },
+      { t: `Bisnow: Law Firm Relocating To South Station Tower (July 2026)`, u: `https://www.bisnow.com/news/boston/deal-sheet/international-law-firm-relocates-to-south-station-tower-the-boston-deal-sheet-135601` },
+      { t: `Commercial Property Executive: Hines Signs JP Morgan Chase at Boston Tower`, u: `https://www.commercialsearch.com/news/hines-signs-jpmorgan-chase-at-boston-tower/` }
+    ]
+  },
+  'greenway': {
+    themes: [3, 6], devNote: true,
+    why: { ja: `平均の幅は30m弱＊で、品川セントラルガーデンの約45mより狭い。それでも使われ続けているのは、安定した財源を持つ運営者がいるため。非営利団体が年400件を超える無料の催しを、事業収入、周辺地権者の負担金、寄付、公的資金で運営`,
+           en: `At under 30 m wide on average*, the Greenway is narrower than Shinagawa Central Garden's 45 m. What keeps it in use is an operator with steady money: a nonprofit that runs over 400 free events a year on earned income, an owners' levy, donations and public funds.` },
+    look: { ja: [`公園に面した建物の1階`, `道路を横断する箇所`, `12月でも人がとどまる工夫`], en: [`Ground floors facing the park`, `The road crossings`, `How it holds people in December`] },
+    ask: { ja: `周辺の地権者は、どのような条件なら、固定資産税と一緒に徴収される負担金に同意するか`, en: `What would make neighboring owners agree to a levy collected with property tax?` },
+    dev: [
+      { k: { ja: `土地と運営`, en: `Land and operator` }, v: { ja: `州（MassDOT）が所有。非営利団体グリーンウェイ・コンサーバンシーが2009年2月から管理運営。州との協定は2028年6月末までで、10年の更新を2回選べる`, en: `Owned by the state (MassDOT). The nonprofit Greenway Conservancy has run it since February 2009, under agreements through June 2028 with two 10-year renewal options` } },
+      { k: { ja: `規模`, en: `Size` }, v: { ja: `全長約2.4km、約6.9ヘクタール。平均の幅は30m弱＊`, en: `2.4 km long and 6.9 ha (17 acres), under 30 m wide on average*` } },
+      { k: { ja: `2025年の収入`, en: `2025 income` }, v: { ja: `運営収入は約700万ドル（約11億円）。事業収入18%、周辺地権者の負担金17%、寄付15%、州の運輸局14%、基金からの繰り入れ12%、その他24%`, en: `About $7.0M of operating income (about ¥1.1 billion): earned income 18%, the owners' levy 17%, donations 15%, MassDOT 14%, an endowment draw 12% and other sources 24%` } },
+      { k: { ja: `2025年の支出`, en: `2025 spending` }, v: { ja: `運営費は約770万ドル（約12億円）。1ヘクタール当たり約1億8,000万円＊`, en: `About $7.7M of operating expenses (about ¥1.2 billion), or about ¥180M per ha*` } },
+      { k: { ja: `地権者の負担金`, en: `Owners' levy` }, v: { ja: `2018年7月に開始し、2022年に継続を決定。市が固定資産税と一緒に徴収。2025年は約160万ドル（運営に120万ドル、設備に40万ドル）`, en: `Started in July 2018 and renewed in 2022. The City collects it with property tax bills. In 2025 it came to about $1.6M: $1.2M for operations and $0.4M for capital work` } }
+    ],
+    sources: [
+      { t: `Greenway Conservancy: Financial statements, December 31, 2025 and 2024`, u: `https://www.rosekennedygreenway.org/wp-content/uploads/2026/03/Rose-Fitzgerald-Kennedy-Greenway-Conservancy-CY2025-Financial-Statements.pdf` },
+      { t: `Greenway Conservancy: Calendar (over 400 free events per year)`, u: `https://www.rosekennedygreenway.org/calendar/` },
+      { t: `Obayashi Corporation: Shinagawa Grand Commons and Central Garden (in Japanese)`, u: `https://www.obayashi.co.jp/chronicle/works/37110.html` }
+    ]
+  },
+  'boston-public-market': {
+    pass: true, themes: [2],
+    name: { ja: `ボストン・|パブリック・マーケット`, en: `Boston Public Market` },
+    short: { ja: `パブリック・マーケット`, en: `Boston Public Market` },
+    alt: { ja: `Boston Public Market`, en: `` },
+    sub: { ja: `ニューイングランド産だけを扱う、非営利団体運営の屋内市場`, en: `An indoor market run by a nonprofit, selling only what comes from New England.` },
+    plan: { ja: `時間が許せば、約10分立ち寄り`, en: `An optional stop of about 10 minutes, if time allows.` },
+    addr: `100 Hanover Street, Boston, MA 02108`,
+    maps: [{ q: `Boston Public Market, 100 Hanover Street, Boston, MA 02108` }],
+    visit: { ja: [`12月9日（水） 11:45頃。時間が許せば、クインシー・マーケットの見学の前に約10分立ち寄り`],
+             en: [`Wednesday, December 9, about 11:45 AM. If time allows, the group stops here for about 10 minutes before Quincy Market.`] },
+    why: { ja: `この市場を形づくるのは一つの規則：売るものはすべてニューイングランド産。非営利団体が出店者を選び、支える。独立した店が並ぶ通りの個性を保つ方法の参考`,
+           en: `One rule shapes the market: everything sold must come from New England. A nonprofit selects and supports the vendors, which is how a street of independent shops stays curated.` },
+    look: { ja: [`小さな店の区画のつくりと照明`, `昼どきの買い物客の顔ぶれ`], en: [`How small stalls are fitted and lit`, `Who shops at noon`] },
+    facts: { ja: [`地下鉄ヘイマーケット駅の真上にある建物の1階に入る、通年営業の屋内市場`,
+                  `非営利団体Boston Public Market Associationが運営し、2015年7月30日に開業`,
+                  `ニューイングランドの生産者や職人など、30を超える店が出店`],
+             en: [`A year-round indoor market on the ground floor of a building directly above Haymarket station`,
+                  `Run by the nonprofit Boston Public Market Association, it opened on July 30, 2015`,
+                  `Over 30 New England food producers and artisans sell here`] },
+    dev: [
+      { k: { ja: `運営者`, en: `Operator` }, v: { ja: `Boston Public Market Association。2001年に設立された非営利団体`, en: `The Boston Public Market Association, a nonprofit formed in 2001` } },
+      { k: { ja: `資金`, en: `Funding` }, v: { ja: `設計、許認可、建設のために1,300万ドルを調達。州が最初の資金を出し、市と寄付者も参加`, en: `It raised $13M for design, permitting and construction. The state was the seed funder, joined by the City and donors` } },
+      { k: { ja: `出店の規則`, en: `Vendor rule` }, v: { ja: `売るものはすべて、ニューイングランドで生産されたものか、同地域に由来するもの（季節の範囲で）`, en: `Everything sold is produced or originates in New England, as the seasons allow` } },
+      { k: { ja: `営業時間`, en: `Hours` }, v: { ja: `水曜から土曜は8時から20時、日曜から火曜は8時から18時`, en: `Wednesday to Saturday 8 AM to 8 PM, Sunday to Tuesday 8 AM to 6 PM` } }
+    ],
+    sources: [
+      { t: `Boston Public Market: About`, u: `https://bostonpublicmarket.org/about/` }
+    ]
+  },
+  'markets': {
+    themes: [2], devNote: true,
+    why: { ja: `古い建物に新しい店を入れる手法は、1976年に成功した。50年後の今、土地は市の所有だが、2074年までの99年の賃貸借契約のため、店の構成や修繕について市の発言力は小さい。市の計画責任者は、この市場がボストン市民にとっての魅力を失ったと述べている。老舗の通りが地元のものであり続けるかは、出店者を選ぶ権限を誰が持つかで決まる`,
+           en: `Old building, new shops worked in 1976. Fifty years on, the City owns the land, but a 99-year lease to 2074 leaves it little say over tenants or repairs, and its planning chief says the market has lost its appeal for Bostonians. Whoever controls tenant selection decides whether an old-shop street stays local.` },
+    look: { ja: [`全国チェーンの店と独立した店の割合`, `近くのオフィスで働く人が、ここで食事をしているか`], en: [`Chains against independent shops`, `Whether office workers eat here`] },
+    dev: [
+      { k: { ja: `土地と賃貸借`, en: `Land and lease` }, v: { ja: `土地は市の所有。1975年に市が開発事業者Rouseと結んだ99年の賃貸借契約は2074年まで。賃料は年10ドルで、ほかに税に代わる支払いがある`, en: `City-owned land. The 99-year lease the City signed with the developer Rouse in 1975 runs to 2074, at a rent of $10 a year plus payments in lieu of taxes` } },
+      { k: { ja: `借り手の変遷`, en: `Leaseholders` }, v: { ja: `RouseからGeneral Growthを経て、2011年にAshkenazyが取得（約1億4,000万ドル）。2024年1月にJ. Safra Groupが取得（金額は非公表）`, en: `From Rouse to General Growth, then Ashkenazy in 2011 (about $140M) and J. Safra Group in January 2024 (price not disclosed)` } },
+      { k: { ja: `修繕`, en: `Repairs` }, v: { ja: `市の調査で、約4,500万ドル（約72億円）の修繕が必要と指摘（2024年）`, en: `A City study identified about $45M (about ¥7.2 billion) of needed repairs (2024)` } },
+      { k: { ja: `見直しの動き`, en: `What is next` }, v: { ja: `2024年、市は契約を2123年まで延長する代わりに、5年ごとに店舗構成の方針を提出させ、市が承認する案を提示。2026年3月には、市長が外部の専門家を集めて将来像を議論`, en: `In 2024 the City proposed extending the lease to 2123 in return for a tenanting strategy every five years, subject to City approval. In March 2026 the Mayor convened outside experts on the market's future` } }
+    ],
+    sources: [
+      { t: `Boston Globe: A new landlord is taking over Faneuil Hall Marketplace (January 29, 2024)`, u: `https://www.bostonglobe.com/2024/01/29/business/faneuil-hall-landlord/` },
+      { t: `Banker & Tradesman: Ashkenazy Sells Faneuil Hall Lease After Tension with City (January 2024)`, u: `https://bankerandtradesman.com/ashkenazy-sells-faneuil-hall-lease-after-tension-with-city` },
+      { t: `Banker & Tradesman: New Faneuil Hall Operator Pressed for Changes (2024)`, u: `https://bankerandtradesman.com/new-faneuil-hall-operator-pressed-for-changes` },
+      { t: `Banker & Tradesman: Wu Seeks Big-Picture Game Plan for Faneuil Hall's Future (March 2026)`, u: `https://bankerandtradesman.com/wu-seeks-big-picture-game-plan-for-faneuil-halls-future/` },
+      { t: `Commercial Property Executive: J. Safra Real Estate to Buy Historic Boston Landmark (2024)`, u: `https://www.commercialsearch.com/news/j-safra-real-estate-to-buy-historic-boston-landmark` }
+    ]
+  },
+  'post-office-square': {
+    themes: [6, 3],
+    why: { ja: `公園の費用を、その下の駐車場の収入でまかなう例。近隣の企業が古い駐車場の借地権を買い取り、駐車場の収入を返済に充てて資金を調達し、公的資金なしで公園を運営。費用の返済を終える40年後に、市へ返還される`,
+           en: `The park pays for itself from the garage beneath it. Neighboring businesses bought out the old garage lease, financed the work against parking income and run the park without public money. It returns to the City after 40 years, once the cost is repaid.` },
+    look: { ja: [`駐車場の出入口の隠し方`, `公園の縁が人を招き入れるつくり`], en: [`How the garage ramps are hidden`, `How the edges invite people in`] },
+    dev: [
+      { k: { ja: `取引の条件`, en: `Deal` }, v: { ja: `Friends of Post Office Squareが、古い駐車場の借地権を600万ドルで買い取り（1987年）、市に100万ドルを支払って土地を取得。40年後に、公園と駐車場を市へ返還`, en: `Friends of Post Office Square bought out the old garage's lease for $6M (1987) and paid the City $1M for the land. The park and the garage return to the City after 40 years` } },
+      { k: { ja: `資金`, en: `Money` }, v: { ja: `取得と開発の費用は約8,000万ドル：銀行借入5,000万ドルと、近隣企業が購入した優先株2,925万ドル`, en: `About $80M to acquire and build: a $50M bank loan and $29.25M of preferred shares bought by local businesses` } },
+      { k: { ja: `市への支払い`, en: `Paid to the City` }, v: { ja: `税として年約100万ドル。運営の余剰は、市の一般会計と公園の基金へ`, en: `About $1M a year in taxes. Any operating surplus goes to the City's general fund and its parks trust fund` } }
+    ],
+    sources: [
+      { t: `Project for Public Spaces: Garage Below Supports Park Above In Boston`, u: `https://www.pps.org/article/posquare` }
+    ]
+  },
+  'winthrop-center': {
+    pass: true, themes: [3, 6], devNote: true,
+    name: { ja: `ウィンスロップ・センターと|The Connector`, en: `Winthrop Center and The Connector` },
+    short: { ja: `ウィンスロップ・センター`, en: `Winthrop Center` },
+    alt: { ja: `Winthrop Center / The Connector`, en: `` },
+    sub: { ja: `高層ビルの1階を通り抜ける、一般に開放された屋内の空間`, en: `A public indoor space that runs through the ground floor of a tower.` },
+    plan: { ja: `昼食会場のある建物。昼食の前後に通り抜ける`, en: `The building where the group has lunch, walked through before or after.` },
+    addr: `115 Federal Street, Boston, MA 02110`,
+    maps: [{ q: `Winthrop Center, 115 Federal Street, Boston, MA 02110` }],
+    visit: { ja: [`12月9日（水） 12:30から14:00。この建物の中のVermilionで昼食`],
+             en: [`Wednesday, December 9, 12:30 to 2:00 PM. Lunch is at Vermilion, inside this building.`] },
+    why: { ja: `1階が公共の空間になっている例。The Connectorは、市との協定により、週7日、1日16時間以上、一般に開放する義務がある。2024年4月、週末に閉めていたことについて、市の計画開発局が所有者に是正を求めた。民間の建物の中の公共の通路は、義務を文書で定め、守らせて初めて機能する`,
+           en: `The ground floor is a public room. Under an agreement with the City, The Connector must stay open to the public seven days a week, at least 16 hours a day. In April 2024 the City's planning agency told the owner to end its weekend closures. A public route through private space works when the duty is written and enforced.` },
+    look: { ja: [`昼どきにThe Connectorを使っている人`, `私的な空間と公共の空間の境目`], en: [`Who uses The Connector at lunch`, `Where private and public space meet`] },
+    facts: { ja: [`金融街にある、オフィスと住宅の複合高層ビル。延べ約16万7,000m²を超える規模`,
+                  `1階のThe Connectorは、フェデラル・ストリートとデボンシャー・ストリートを結ぶ、屋内の通り抜け空間`,
+                  `市が所有していた立体駐車場の跡地に、Millennium Partnersが開発`],
+             en: [`A mixed-use tower of offices and homes in the Financial District, with over 167,000 m² (1.8M sq ft) of space`,
+                  `The Connector, on the ground floor, is an indoor passage between Federal Street and Devonshire Street`,
+                  `Built by Millennium Partners on the site of a City-owned parking garage`] },
+    dev: [
+      { k: { ja: `敷地`, en: `Site` }, v: { ja: `市が所有していた立体駐車場の跡地。Millennium Partnersが約1億5,300万ドル（約243億円）で取得：引き渡し時に1億200万ドル、残りの約5,100万ドルは分譲住宅の販売に応じて支払い`, en: `A former City-owned parking garage, bought by Millennium Partners for about $153M (about ¥24 billion): $102M when the property was conveyed and about $51M as the condominiums sell` } },
+      { k: { ja: `事業規模`, en: `Project` }, v: { ja: `総事業費は約13億ドル（約2,070億円）`, en: `A $1.3 billion project (about ¥207 billion)` } },
+      { k: { ja: `公開の義務`, en: `Public duty` }, v: { ja: `管理運営協定で、The Connectorを週7日、1日16時間以上開放すると規定`, en: `The management and operation agreement requires The Connector to be open seven days a week, at least 16 hours a day` } },
+      { k: { ja: `運営の費用`, en: `Running costs` }, v: { ja: `協定では、開発事業者が運営と催しのために当初最大100万ドルを負担し、分譲住宅の管理組合が年7万5,000ドルを負担`, en: `Under the agreement the developer provides an initial subsidy of up to $1M for operations and events, and the condominium association pays $75,000 a year` } }
+    ],
+    sources: [
+      { t: `Universal Hub: BPDA letter on weekend access to The Connector (April 18, 2024)`, u: `https://universalhub.com/node/121409` },
+      { t: `Banker & Tradesman: BPDA orders Winthrop Center's public space opened on weekends (April 2024)`, u: `https://bankerandtradesman.com/?p=204024` },
+      { t: `Handel Architects: Winthrop Center interiors`, u: `https://handelarchitects.com/project/winthrop-center-interiors` },
+      { t: `Bisnow: Millennium Partners Moves Ahead With Winthrop Square Garage Site`, u: `https://www.bisnow.com/news/boston/mixed-use/millennium-partners-moves-ahead-with-winthrop-square-garage-site-82607` },
+      { t: `City of Boston: City Council meeting transcript, April 24, 2017`, u: `https://content.boston.gov/sites/default/files/file/document_files/2017/05/gop_2017-4-24_0566.pdf` }
+    ]
+  },
+  'allston': {
+    themes: [4, 5, 7], devNote: true,
+    why: { ja: `一つの土地所有者が、かつての鉄道とトラックの貨物ヤードで、数十年かけて地区を段階的に整備する例。第1期で、研究施設の隣に住宅、ホテル、会議場、店舗、公園をそろえたため、研究施設の入居が進む間も、街として機能している`,
+           en: `A landowner phasing a district over decades on a former rail and truck yard. The first phase put homes, a hotel, a conference center, shops and a park beside the labs, so the place works while the lab space fills.` },
+    look: { ja: [`平日の午後に、通りに面した1階で営業している店`], en: [`What is open at street level on a weekday afternoon`] },
+    dev: [
+      { k: { ja: `資金`, en: `Financing` }, v: { ja: `第1期の建設資金は7億5,000万ドル（約1,190億円）。2023年に、Otera Capitalを中心とする金融機関から調達`, en: `Phase 1 was built with $750M of construction financing (about ¥119 billion), arranged in 2023 from lenders led by Otera Capital` } },
+      { k: { ja: `第1期の内容`, en: `Phase 1` }, v: { ja: `約3.6ヘクタール。研究棟2棟、賃貸住宅343戸、246室のホテル、会議場、店舗と飲食店約3,700m²、公開された緑地約0.8ヘクタール`, en: `3.6 ha (9 acres): two lab buildings, 343 rental homes, a 246-room hotel, a conference center, 3,700 m² (40,000 sq ft) of shops and restaurants and 0.8 ha (2 acres) of public open space` } },
+      { k: { ja: `住宅`, en: `Housing` }, v: { ja: `343戸のうち86戸（25%）が所得制限付き。ハーバード大学は別に2,500万ドル（約40億円）を、地元の手頃な住宅のための基金に拠出`, en: `86 of the 343 homes (25%) are income-restricted. Harvard also pledged $25M (about ¥4 billion) to an affordable housing fund for Allston and Brighton` } },
+      { k: { ja: `研究施設の入居`, en: `Lab leasing` }, v: { ja: `Roche傘下のGenentechが、研究施設約3万7,000m²の約4分の1を賃借`, en: `Genentech, part of Roche, has leased about a quarter of the roughly 37,000 m² (400,000 sq ft) of lab space` } }
+    ],
+    sources: [
+      { t: `Harvard Magazine: Harvard and City Leaders Celebrate ERC Opening (June 2026)`, u: `https://www.harvardmagazine.com/university-news/erc-official-opening-celebration` },
+      { t: `Harvard Magazine: The Enterprise Research Campus in Allston Nears Completion`, u: `https://www.harvardmagazine.com/university-news/harvard-allston-enterprise-research-campus` },
+      { t: `REBusinessOnline: Partnership completes Phase I of Boston mixed-use development (2026)`, u: `https://rebusinessonline.com/partnership-completes-phase-i-of-boston-mixed-use-development/` }
+    ]
+  },
+  'big-dig': {
+    why: { ja: `公園は2008年に、長期の財源が固まらないまま開園し、周辺地権者の負担金が始まったのは10年後の2018年。運営者とその財源を、開園の前に決めておくことが教訓`,
+           en: `The park opened in 2008 without settled long-term funding, and the owners' levy came 10 years later, in 2018. The lesson: settle the operator and its money before opening.` }
+  },
+  'made-land': {
+    why: { ja: `夕食会場のあるバック・ベイは、埋め立てでできた街として最もよく知られた例。品川の湾岸側も埋立地で、浸水への備えは共通の課題`,
+           en: `Back Bay, where dinner is, is the best-known example of made land. Shinagawa's bay side is made land too, so flood planning is a shared question.` }
+  },
+  'chapter-91': {
+    why: { ja: `水辺の開発の許可と引き換えに、遊歩道などの一般開放を確保する仕組み。東京都も2005年から「運河ルネサンス」で品川浦・天王洲地区を推進地区に指定し、水域の利用の規制を緩和している`,
+           en: `Each waterfront license buys public access, such as the walkways. Tokyo has a comparable program: since 2005 its Canal Renaissance has designated the Shinagawa Ura and Tennozu district and eased the rules on using the water.` },
+    sources: [
+      { t: `Tokyo Metropolitan Government, Bureau of Port and Harbor: Canal Renaissance in the Shinagawa Ura and Tennozu district (in Japanese)`, u: `https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/250903_tennouzu` }
+    ]
+  }
+};
+Object.keys(STOPS).forEach(function (id) {
+  if (!P[id]) P[id] = {};
+  Object.keys(STOPS[id]).forEach(function (f) {
+    if (f !== 'sources') { P[id][f] = STOPS[id][f]; return; }
+    var have = P[id].sources || [];
+    P[id].sources = have.concat(STOPS[id].sources.filter(function (x) { return !have.some(function (o) { return o.u === x.u; }); }));
+  });
+});
 var BACKGROUND = ['big-dig', 'made-land', 'chapter-91'];
 
 /* ---------- Essentials ---------- */
@@ -1512,6 +1828,15 @@ var ESS = {
     { h: { ja: `天候と服装`, en: `Weather and dress` },
       p: { ja: [`12月9日前後のボストンの平年値は、最高7℃前後、最低0℃前後`, `9日は屋外を歩く時間が長いため、防寒着と歩きやすい靴がおすすめ`],
            en: [`Around December 9, Boston averages a high of about 7°C and a low of about 0°C.`, `The 9th is mostly outdoors and on foot, so a warm coat and walking shoes are recommended.`] } },
+    { h: { ja: `雨天の場合`, en: `If it rains` },
+      p: { ja: [`強い雨の場合は、車でフィッシュ・ピアまで移動し、フォート・ポイント水路の見学はサマー・ストリートの橋までに短縮`,
+                `その分の時間は屋内で使う：サウス・ステーションのコンコース、ボストン・パブリック・マーケット、クインシー・マーケット、The Connector`,
+                `ハーバード大学の新研究キャンパスでは中央の広場を見学し、ホテルへは車で移動`,
+                `どちらの行程にするかは、12月8日の天気予報で判断`],
+           en: [`In heavy rain the cars go to the Fish Pier, and the Fort Point Channel walk is cut to the Summer Street bridge.`,
+                `The time saved is spent indoors: the South Station concourse, Boston Public Market, Quincy Market and The Connector.`,
+                `At Harvard's campus in Allston the group keeps to the central open space, then takes the cars to the hotel.`,
+                `The choice between the two plans is made from the forecast on December 8.`] } },
     { h: { ja: `日没`, en: `Sunset` },
       p: { ja: [`12月9日の日没は16時11分頃`, `屋外の見学は、それまでに終了`], en: [`Sunset on December 9 is about 4:11 PM.`, `The outdoor stops end before then.`] } },
     { h: { ja: `時差`, en: `Time difference` },
@@ -1679,6 +2004,19 @@ function ltagHtml(nums) {
   }).join('');
 }
 
+function themesOf(p) {
+  var out = (p.themes || []).slice();
+  (p.parts || []).forEach(function (x) { (x.themes || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); });
+  return out;
+}
+function themeTagsHtml(nums) {
+  if (!nums || !nums.length) return '';
+  var u = ui();
+  return '<span class="ttags">' + nums.map(function (n) {
+    return '<span class="ttag">' + esc(u.themeWord + n) + ' <span class="tt-nm">' + t(THEMES[n]) + '</span></span>';
+  }).join('') + '</span>';
+}
+
 function titleCell(id, label) {
   var p = P[id];
   if (p.noSheet) return esc(label);
@@ -1687,7 +2025,8 @@ function titleCell(id, label) {
 
 function mealHtml(m) {
   var u = ui();
-  return '<li class="item"><div class="time">' + t(m.time) + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops"><a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
+  var more = m.link ? '<button type="button" class="tagbtn" data-open="' + m.link.id + '">' + t(m.link.label) + ' →</button>' : '';
+  return '<li class="item"><div class="time">' + t(m.time) + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops">' + more + '<a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
 }
 
 function itemHtml(it) {
@@ -1735,13 +2074,14 @@ function cardHtml(id) {
   var ltags = p.lists ? '<span class="ltags">' + ltagHtml(p.lists) + '</span>' : '';
   var badge = p.n ? '<span class="badge">' + p.n + '</span>' : '';
   var cls = 'card' + (p.n ? ' numbered' : '') + (p.noSheet ? ' static' : '');
-  var inner = badge + '<p class="name">' + nameHtml(p) + '</p><p class="sub">' + t(p.sub) + '</p>' + ltags;
+  var inner = badge + '<p class="name">' + nameHtml(p) + '</p><p class="sub">' + t(p.sub) + '</p>' + ltags + themeTagsHtml(themesOf(p));
   return '<li>' + (p.noSheet ? '<div class="' + cls + '">' + inner + '</div>' : '<button type="button" class="' + cls + '" data-open="' + id + '">' + inner + '</button>') + '</li>';
 }
 
 function renderPlaces() {
   var u = ui();
   $('view-places').innerHTML = '<p class="lede">' + esc(u.placesLede) + '</p>' +
+    '<p class="lede small tlede">' + esc(u.themeLede) + '</p><div class="tlegend">' + themeTagsHtml([1, 2, 3, 4, 5, 6, 7]) + '</div>' +
     '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.route) + '</h2><p class="lede small">' + esc(u.tagLede) + '</p>' + mapHtml() + '<ul class="cards">' + ROUTE.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.passby) + '</h2><p class="lede small">' + esc(u.passbyLede) + '</p><ul class="cards">' + PASSBY.map(cardHtml).join('') + '</ul>' +
@@ -1787,6 +2127,20 @@ function srcHtml(list) {
   }).join('') + '</ul></details>';
 }
 
+/* The For Shinagawa line with its themes, what to look for and the question: for a stop, or for one part of a page. */
+function takeHtml(x) {
+  var u = ui(), h = '';
+  if (x.why) h += '<div class="why"><div class="eyebrow">' + esc(u.whyTitle) + '</div>' + themeTagsHtml(x.themes) + '<p>' + t(x.why) + '</p></div>';
+  if (x.look) h += '<div class="eyebrow facts-title">' + esc(u.lookTitle) + '</div>' + factsHtml(x.look[lang]);
+  if (x.ask) h += '<div class="ask"><div class="eyebrow">' + esc(u.askTitle) + '</div><p>' + t(x.ask) + '</p></div>';
+  return h;
+}
+function devHtml(x) {
+  var u = ui();
+  if (!x.dev) return '';
+  return '<div class="eyebrow facts-title">' + esc(u.devTitle) + '</div>' + kvHtml([{ rows: x.dev }]) + (x.devNote ? '<p class="devnote">' + esc(u.devNote) + '</p>' : '');
+}
+
 function renderSheet() {
   if (!openId) { $('sheet').hidden = true; return; }
   var p = P[openId], u = ui(), h = '';
@@ -1806,9 +2160,11 @@ function renderSheet() {
   var sep = lang === 'ja' ? '。' : '. ';
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
+  if (p.parts) p.parts.forEach(function (x) { h += '<h3 class="display part-head">' + t(x.name) + '</h3>' + takeHtml(x) + devHtml(x); });
+  else h += takeHtml(p);
   if (p.facts) h += '<div class="eyebrow facts-title">' + (p.factsTitle ? t(p.factsTitle) : esc(u.whatTitle)) + '</div>' + factsHtml(p.facts[lang]);
   if (p.options) p.options.forEach(function (o) { h += '<h3 class="display optname">' + t(o.name) + '</h3>' + factsHtml(o.facts[lang]); });
-  if (p.why) h += '<div class="why"><div class="eyebrow">' + esc(u.whyTitle) + '</div><p>' + t(p.why) + '</p></div>';
+  if (!p.parts) h += devHtml(p);
   if (p.key || p.topics || p.history) {
     if (!p.bg) h += '<h3 class="display guide-head">' + esc(u.guideTitle) + '</h3>';
     if (p.key) h += '<div class="eyebrow facts-title">' + esc(u.keyTitle) + '</div>' + kvHtml(p.key);
