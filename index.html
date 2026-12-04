@@ -430,10 +430,12 @@ button.card:active { transform: scale(.985); }
       for each number, worded as in the deck. The tag shows the two-digit number, then the name.
   11. PASSBY holds places the group walks through or past without stopping. They have a page but no number and no pin.
   12. A day can carry questions (a title, one line and a short numbered list), shown under its notes.
+      Day One uses it for the three questions of the day, Day Two for how the review runs.
       A place can carry links, shown beside its map links. A panel in ESS.panels can carry name, addr, tel and map.
   13. STOPS, after GUIDE, holds what each stop offers Shinagawa: theme tags, the For Shinagawa line, what to look for,
       one question and the developer facts. The three newest pages (Charles Square, Boston Public Market, Winthrop Center)
-      are defined there in full. A meal row can carry link, a button to a place page.
+      are defined there in full. A meal row can carry link, a button to a place page, and may have no time (time: null).
+      Any other row can carry addr, an address line under its detail, and map, a map button.
   14. Photos are files in the img folder beside this page, made by scripts/photo_build.py and listed in PHOTO_FILES
       (refresh that list with scripts/photo_inject.py). PHOTOS holds each photo's caption, author, license and the
       page it comes from: use only freely licensed photos and always fill these in. PLACE_PHOTOS says which photos
@@ -712,23 +714,60 @@ var DAYS = {
     chip: { ja: [`2日目`, `12月10日`], en: [`Day Two`, `Dec 10`] },
     eyebrow: { ja: `12月10日（木）`, en: `Thursday, December 10` },
     title: { ja: `GSDスタジオ|最終講評`, en: `GSD studio final review` },
+    notes: [
+      { label: { ja: `進め方`, en: `Approach` },
+        text: { ja: `日中は、GSDの校舎ガンド・ホールで、品川浦を対象としたスタジオの最終講評に参加。終了後は、近くのハーバード・ファカルティ・クラブで、GSDの教員の方々と夕食を兼ねて討議。どちらの会場も、ホテルから歩ける距離`,
+                en: `The day is the final review of the Shinagawa Ura studio at Gund Hall, the GSD building. A dinner discussion with GSD faculty follows at the Harvard Faculty Club nearby. Both are within walking distance of the hotel.` } },
+      { label: { ja: `時刻`, en: `Timing` },
+        text: { ja: `最終講評は9時から17時の予定。GSDが公表している日程表には、12月4日時点で時刻の記載なし。夕食は講評の終了後で、開始時刻は未定`,
+                en: `The review is planned for 9 AM to 5 PM. GSD's published schedule gives no times yet, as of December 4. The dinner follows the review, and its start time is not set.` } },
+      { label: { ja: `服装`, en: `Dress` },
+        text: { ja: `ジャケットとスラックス（ジーンズ以外）で十分。ネクタイは不要。夕食会場のファカルティ・クラブは、ビジネスにふさわしい服装を推奨`,
+                en: `A jacket and trousers, not jeans, are enough, and no tie is needed. The Faculty Club, where the dinner is held, prefers business attire.` } },
+      { label: { ja: `GSDとの調整`, en: `Coordination` },
+        text: { ja: `夕食には貴社の6名と井口が出席し、お食事の制限は把握している限り「なし」とGSDへ回答済み。制限のある方は、井口までご連絡ください。キャンパス到着時の段取りは、GSDより貴社へ直接ご連絡予定`,
+                en: `We have told GSD that six from your team and Nobu Iguchi will attend the dinner, and that we know of no dietary restrictions. If you have one, please tell Nobu Iguchi. GSD will contact your team directly about campus arrival details.` } }
+    ],
     studioLabel: { ja: `スタジオ`, en: `Studio` },
     studio: `Before the Master Plan: Architecture as Cultural Hypothesis in the Story of Shinagawa Ura, Tokyo`,
+    /* How the review runs: from the call with GSD of November 24, 2026 and the call with the team of December 2. */
+    questions: {
+      title: { ja: `講評の進み方`, en: `How the review runs` },
+      lede: { ja: `GSDとの打ち合わせをもとにした進め方。細部は当日変わる場合があります`, en: `Based on our discussions with GSD. Details may change on the day.` },
+      items: { ja: [`冒頭に、スタジオを指導するElizabeth Christoforetti先生が、ねらいと進め方を説明`,
+                    `学生8チームが順に発表。1チームにつき約1時間で、目安は発表45分と議論15分`,
+                    `各チームは、2060年の品川を物語として語り、建築の表現でそこでの暮らしを示す`,
+                    `発表ごとに、GSDの教員を中心とする講評者が、質問と意見を述べて学生と議論`,
+                    `三輪社長は招待講評者として前列の席へ。GSDは、ご同行の皆様のご発言も歓迎する意向`],
+               en: [`Elizabeth Christoforetti, who leads the studio, opens with its aims and approach`,
+                    `Eight student teams present in turn, about one hour each: roughly 45 minutes to present and 15 to discuss`,
+                    `Each team tells the story of Shinagawa in 2060 and uses its architecture to show life there`,
+                    `After each presentation the jurors, mainly GSD faculty, ask questions, comment and discuss with the students`,
+                    `President Miwa sits in the front row as an invited juror. GSD has said it welcomes comments from the rest of your team too`] }
+    },
     items: [
       { time: { ja: `9:00`, en: `9:00 AM` },
         title: { ja: `最終講評|（ガンド・ホール）`, en: `Final review, Gund Hall` },
-        detail: { ja: `9時から17時の予定。三輪社長は講評者としてご参加`,
-                  en: `Planned for 9 AM to 5 PM. President Miwa takes part as a juror.` },
-        link: { id: 'gsd', label: { ja: `会場とGSDの解説`, en: `Venue and background` } } },
-      { time: null,
-        title: { ja: `夕食を兼ねた討議|（ハーバード・|ファカルティ・クラブ）`, en: `Dinner discussion, Harvard Faculty Club` },
-        detail: { ja: `最終講評の後、2から3時間。Elizabeth Christoforetti先生とGSDの教員の方々の主催で、学生の成果が品川浦にとって持つ意味を話し合う場`,
-                  en: `After the review, for 2 to 3 hours. Hosted by Elizabeth Christoforetti and GSD faculty, to discuss the student work and what it means for Shinagawa Ura.` },
-        map: `Harvard Faculty Club, Cambridge, MA` },
+        detail: { ja: `9時から17時の予定で、会場は124号室（GSDの日程表による）。ホテルからは約1km、徒歩で12分から15分。三輪社長は講評者としてご参加`,
+                  en: `Planned for 9 AM to 5 PM, in Room 124 according to GSD's schedule. About 1 km from the hotel, a walk of 12 to 15 minutes. President Miwa takes part as a juror.` },
+        addr: `48 Quincy Street, Cambridge, MA 02138`,
+        link: { id: 'gsd', label: { ja: `会場とGSDの解説`, en: `Venue and background` } },
+        map: `Gund Hall, 48 Quincy Street, Cambridge, MA 02138` },
       { time: '',
-        title: { ja: `GSDとの調整`, en: `Coordination with GSD` },
-        detail: { ja: `夕食のお食事の制限は、把握している限り「なし」とGSDへ回答済み。制限のある方は、井口までご連絡ください。キャンパス到着時の段取りは、GSDより貴社へ直接ご連絡予定`,
-                  en: `We have told GSD that we know of no dietary restrictions for the dinner. If you have one, please tell Nobu Iguchi. GSD will contact your team directly about campus arrival details.` } }
+        title: { ja: `ファカルティ・クラブへ|徒歩で移動`, en: `Walk to the Faculty Club` },
+        detail: { ja: `講評の終了後、そのまま移動。ガンド・ホールと同じクインシー通りにあり、約350m、徒歩約5分`,
+                  en: `Straight after the review. The club is on Quincy Street, the same street as Gund Hall: about 350 m, or 5 minutes on foot.` } },
+      { meal: {
+          time: null,
+          title: { ja: `夕食を兼ねた討議|（ハーバード・|ファカルティ・クラブ）`, en: `Dinner discussion, Harvard Faculty Club` },
+          detail: { ja: `GSDの主催で、2から3時間の予定。学生は同席しない少人数の席で、GSDからはElizabeth Christoforetti先生、建築学科長のGrace La先生、Alice Roebuckさんがご出席の見込み。Elizabeth先生がスタジオ全体を約10分でまとめた後、学生の成果が品川浦にとって持つ意味を話し合う`,
+                    en: `Hosted by GSD and planned for 2 to 3 hours. A small dinner without the students. From GSD, Elizabeth Christoforetti, Grace La (chair of the Department of Architecture) and Alice Roebuck are likely to attend. Elizabeth first sums up the studio in about 10 minutes, and the table then discusses the student work and what it means for Shinagawa Ura.` },
+          addr: `20 Quincy Street, Cambridge, MA 02138`,
+          map: `Harvard Faculty Club, 20 Quincy Street, Cambridge, MA 02138` } },
+      { time: '',
+        title: { ja: `チャールズ・ホテルへ戻る`, en: `Back to The Charles Hotel` },
+        detail: { ja: `夕食の終了後。ファカルティ・クラブからは約900m、徒歩で10分から12分`,
+                  en: `After the dinner. About 900 m from the Faculty Club, a walk of 10 to 12 minutes.` } }
     ]
   }
 };
@@ -745,13 +784,15 @@ var P = {
             en: `GSD has agreed to the tour, set for 4:30 to 5:30 PM.` },
     addr: `48 Quincy Street, Cambridge, MA 02138`,
     maps: [{ q: `Gund Hall, 48 Quincy Street, Cambridge, MA 02138` }],
-    visit: { ja: [`12月9日（水）：ガンド・ホールの見学。16時30分から17時30分`, `12月10日（木）：スタジオ最終講評。9時から17時の予定`],
-             en: [`Wednesday, December 9: tour of Gund Hall, 4:30 to 5:30 PM.`, `Thursday, December 10: studio final review, planned for 9 AM to 5 PM.`] },
+    visit: { ja: [`12月9日（水）：ガンド・ホールの見学。16時30分から17時30分`, `12月10日（木）：スタジオ最終講評。9時から17時の予定で、会場は124号室`],
+             en: [`Wednesday, December 9: tour of Gund Hall, 4:30 to 5:30 PM.`, `Thursday, December 10: studio final review, planned for 9 AM to 5 PM, in Room 124.`] },
     factsTitle: { ja: `手配の状況`, en: `Arrangements` },
     facts: { ja: [`Alice Roebuckさんより、校舎ガンド・ホールの見学をご快諾いただき、時間は16時30分から17時30分`,
-                  `10日は、秋学期スタジオの最終講評の会場。その後の夕食を兼ねた討議は、ハーバード・ファカルティ・クラブで開催`],
+                  `10日は、秋学期スタジオの最終講評の会場。GSDの日程表では124号室で、12月4日時点で時刻の記載なし`,
+                  `講評後の夕食を兼ねた討議は、同じクインシー通りのハーバード・ファカルティ・クラブで開催。ガンド・ホールから約350m、徒歩約5分`],
              en: [`Alice Roebuck of GSD has agreed to a tour of Gund Hall, set for 4:30 to 5:30 PM`,
-                  `On the 10th, the fall studio's final review is held here. The dinner discussion follows at the Harvard Faculty Club`] }
+                  `On the 10th, the fall studio's final review is held here. GSD's schedule lists Room 124 and, as of December 4, no times`,
+                  `The dinner discussion follows at the Harvard Faculty Club on the same street, about 350 m or 5 minutes on foot from Gund Hall`] }
   },
   'ferry': {
     n: 2, lists: [4],
@@ -952,11 +993,31 @@ var GUIDE = {
     topics: [
       { h: { ja: `最終講評とは`, en: `What a final review is` },
         list: { ja: [`学期の終わりに、学生がスタジオの成果を発表し、招かれた講評者と議論する場`,
-                     `10日の講評は、品川浦を対象とした秋学期のスタジオ。題目は「日程」の2日目に記載`,
+                     `GSDの今学期の最終講評のうち、選択制のスタジオの講評は12月8日から10日の3日間`,
+                     `品川浦のスタジオの講評は、最終日の10日。科目番号はSTU\u00a01306で、題目は「日程」の2日目に記載`,
                      `三輪社長は、講評者としてご招待`],
                 en: [`At the end of term, students present their studio work and discuss it with invited jurors`,
-                     `The review on the 10th is for the fall studio on Shinagawa Ura. Its title is shown under Day Two on the Schedule tab`,
-                     `President Miwa is invited as a juror`] } }
+                     `GSD holds this term's option studio final reviews over three days, December 8 to 10`,
+                     `The Shinagawa Ura studio (course STU\u00a01306) is reviewed on the last day, the 10th. Its title is shown under Day Two on the Schedule tab`,
+                     `President Miwa is invited as a juror`] } },
+      { h: { ja: `このスタジオについて`, en: `About the studio` },
+        list: { ja: [`Elizabeth Bowie Christoforetti先生が指導する、2026年秋学期の選択制のスタジオ`,
+                     `全体計画を先に定めるのではなく、個々の建築の提案を通して街の将来像を探る、という考え方`,
+                     `GSDは、品川浦地区の開発を担う貴社との協働として紹介`,
+                     `学生は、10月5日の週に東京を訪問`],
+                en: [`An option studio of the fall 2026 term, led by Elizabeth Bowie Christoforetti`,
+                     `Its premise: explore the district's future through individual works of architecture, instead of fixing a master plan first and fitting buildings into it`,
+                     `GSD presents it as a collaboration with your company, the developer of the Shinagawa Ura site`,
+                     `The students traveled to Tokyo in the week of October 5`] } },
+      { h: { ja: `ハーバード・ファカルティ・クラブ`, en: `Harvard Faculty Club` },
+        list: { ja: [`10日の夕食を兼ねた討議の会場。ガンド・ホールから約350m、徒歩約5分で、住所は20\u00a0Quincy\u00a0Street`,
+                     `1931年に現在の場所で開業した、ハーバード大学の教職員のためのクラブ`,
+                     `2009年からは学生も利用でき、大学全体に開かれた施設`,
+                     `クラブの案内では、ビジネスにふさわしい服装を推奨`],
+                en: [`The venue of the dinner discussion on the 10th, at 20\u00a0Quincy\u00a0Street: about 350 m, or 5 minutes on foot, from Gund Hall`,
+                     `Opened on this site in 1931 as a club for Harvard's faculty`,
+                     `Open to students as well since 2009, and so to the whole Harvard community`,
+                     `The club's guidance says business attire is preferred`] } }
     ],
     history: [
       { y: { ja: `1874年`, en: `1874` }, t: { ja: `ハーバード大学で最初の建築の講義`, en: `The first architecture classes at Harvard` } },
@@ -973,7 +1034,12 @@ var GUIDE = {
       { t: `Harvard Gazette: The inspiration in the trays (2016)`, u: `https://news.harvard.edu/gazette/story/2016/05/the-inspiration-in-the-trays` },
       { t: `Harvard GSD: The Renovated Gund Hall`, u: `https://www.gsd.harvard.edu/2024/11/gund-hall-renovation-trays/` },
       { t: `Harvard GSD: Gund Hall receives 2025 Modernism in America Award`, u: `https://www.gsd.harvard.edu/?p=2662478` },
-      { t: `Harvard GSD: Walter Gropius and the Making of the Modern GSD`, u: `https://www.gsd.harvard.edu/?p=2685472` }
+      { t: `Harvard GSD: Walter Gropius and the Making of the Modern GSD`, u: `https://www.gsd.harvard.edu/?p=2685472` },
+      { t: `Harvard GSD: Fall 2026 Final Review Schedule`, u: `https://www.gsd.harvard.edu/resources/final-review-schedule/` },
+      { t: `Harvard GSD: course page of STU 1306`, u: `https://www.gsd.harvard.edu/course/before-the-master-plan-architecture-as-cultural-hypothesis-for-shinagawa-ura-tokyo-fall-2026/` },
+      { t: `Harvard Faculty Club: About`, u: `https://www.hfc.harvard.edu/about` },
+      { t: `Harvard Faculty Club: Contact`, u: `https://www.hfc.harvard.edu/contact` },
+      { t: `OpenStreetMap: walking route from The Charles Hotel to Gund Hall`, u: `https://www.openstreetmap.org/directions?engine=fossgis_valhalla_foot&route=42.37246%2C-71.12309%3B42.37584%2C-71.11387` }
     ]
   },
 
@@ -2286,7 +2352,7 @@ function titleCell(id, label) {
 function mealHtml(m) {
   var u = ui();
   var more = m.link ? '<button type="button" class="tagbtn" data-open="' + m.link.id + '">' + t(m.link.label) + ' →</button>' : '';
-  return '<li class="item"><div class="time">' + t(m.time) + (m.link ? thumbHtml(m.link.id) : '') + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops">' + more + '<a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
+  return '<li class="item"><div class="time">' + (m.time ? t(m.time) : '') + (m.link ? thumbHtml(m.link.id) : '') + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops">' + more + '<a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
 }
 
 function itemHtml(it) {
@@ -2305,7 +2371,7 @@ function itemHtml(it) {
   var stops = '';
   if (it.link) stops += '<button type="button" class="tagbtn" data-open="' + it.link.id + '">' + t(it.link.label) + ' →</button>';
   if (it.map) stops += '<a class="tagbtn" href="' + mapUrl(it.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a>';
-  return '<li class="item">' + time + '<div class="body"><p class="title">' + title + '</p>' + (pill ? '<div class="pills">' + pill + '</div>' : '') + '<p class="detail">' + t(it.detail) + '</p>' + (stops ? '<div class="stops">' + stops + '</div>' : '') + '</div></li>';
+  return '<li class="item">' + time + '<div class="body"><p class="title">' + title + '</p>' + (pill ? '<div class="pills">' + pill + '</div>' : '') + '<p class="detail">' + t(it.detail) + '</p>' + (it.addr ? '<p class="where" lang="en">' + esc(it.addr) + '</p>' : '') + (stops ? '<div class="stops">' + stops + '</div>' : '') + '</div></li>';
 }
 
 function renderSchedule() {
