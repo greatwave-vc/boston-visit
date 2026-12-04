@@ -119,6 +119,11 @@ main { padding-block: 18px 28px; }
 .dayhead .label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-brand); margin-right: 8px; }
 :root[lang="ja"] .dayhead .label { font-family: var(--font-ja); font-size: 12px; letter-spacing: .04em; }
 .dayhead .studio { font-family: var(--font-editorial); color: var(--text-body); font-size: 16px; }
+.qbox { margin: 12px 0 2px; padding: 11px 14px 10px; background: var(--surface-brand-subtle); border: 1px solid var(--border-subtle); border-radius: 10px; }
+.qbox .eyebrow { margin-bottom: 2px; }
+.dayhead .qbox p { margin: 2px 0 6px; font-size: 15px; }
+.qbox ol { margin: 0; padding-left: 22px; font-size: 16px; color: var(--text-body); }
+.qbox li { margin: 3px 0; padding-left: 2px; }
 
 /* Timeline */
 .timeline { list-style: none; margin: 0; padding: 0; }
@@ -168,6 +173,9 @@ button.card:active { transform: scale(.985); }
 .panel { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow-xs); }
 .panel h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .panel p { margin: 6px 0; font-size: 16px; }
+.panel .pname { font-weight: 700; color: var(--text-heading); margin-bottom: 0; }
+.panel .paddr { font-family: var(--font-mono); font-size: 13.5px; color: var(--text-muted); margin-top: 2px; user-select: all; }
+.panel .stops { margin-top: 10px; }
 .driver { background: var(--surface-inverse); color: var(--text-inverse); border-radius: 10px; padding: 18px; margin-bottom: 12px; position: relative; overflow: hidden; }
 .driver p.big { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; margin: 8px 0 8px; color: #fff; letter-spacing: -.005em; }
 :root[lang="ja"] .driver p.big { font-family: var(--font-ja); }
@@ -372,6 +380,8 @@ button.card:active { transform: scale(.985); }
       ボストン視察先候補 (October 2026). A place takes lists, one or more of those numbers. LIST holds the stop name
       for each number, worded as in the deck. The tag shows the two-digit number, then the name.
   11. PASSBY holds places the group walks through or past without stopping. They have a page but no number and no pin.
+  12. A day can carry questions (a title, one line and a short numbered list), shown under its notes.
+      A place can carry links, shown beside its map links. A panel in ESS.panels can carry name, addr, tel and map.
    Rules: no invented times, names or prices. Write 貴社. No em dashes or en dashes. */
 
 /* ---------- Text shown around the content ---------- */
@@ -470,7 +480,7 @@ var UI = {
    In Japanese, | marks where a long name may wrap. */
 var LIST = {
   1: { ja: `Hines｜|サウスステーション・タワー`, en: `Hines, South Station Tower` },
-  4: { ja: `空港からの水上交通`, en: `Logan Ferry / Water Taxi` },
+  4: { ja: `空港からの水上交通`, en: `Airport water transport (Harbor Loop)` },
   5: { ja: `ローズ・ケネディ・|グリーンウェイ`, en: `Rose Kennedy Greenway` },
   6: { ja: `クインシー・マーケット`, en: `Quincy Market` },
   7: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` },
@@ -490,8 +500,8 @@ var DAYS = {
           title: { ja: `夕食|（Bar Enza）`, en: `Dinner, Bar Enza` },
           detail: { ja: `ハーバード・スクエアのチャールズ・ホテル内にある、イタリア料理のレストラン`,
                     en: `An Italian restaurant inside The Charles Hotel in Harvard Square.` },
-          addr: `1 Bennett Street, Cambridge, MA 02138`,
-          map: `Bar Enza, 1 Bennett Street, Cambridge, MA 02138` } }
+          addr: `One Bennett Street, Cambridge, MA 02138`,
+          map: `Bar Enza, One Bennett Street, Cambridge, MA 02138` } }
     ]
   },
   d1: {
@@ -506,12 +516,22 @@ var DAYS = {
         text: { ja: `時刻は目安。屋外の見学は、日没（16時11分頃）より前に終了`,
                 en: `Times are approximate. Outdoor stops end before sunset, about 4:11 PM.` } }
     ],
+    questions: {
+      title: { ja: `この日の3つの問い`, en: `Three questions for the day` },
+      lede: { ja: `どの見学先でも、品川に生かせる点を次の問いで確認`, en: `At every stop, these questions show what Shinagawa can take from it.` },
+      items: { ja: [`人が滞在する理由は何か`, `その費用を誰が負担しているか`, `新旧がどう共存しているか`],
+               en: [`What makes people stay`, `Who pays to keep it that way`, `How old and new share the same ground`] }
+    },
     itemsTitle: { ja: `当日の行程`, en: `Itinerary` },
     background: true,
     map: true,
     items: [
+      { time: { ja: `8:20`, en: `8:20 AM` },
+        title: { ja: `チャールズ・ホテルの|ロビーに集合`, en: `Meet in The Charles Hotel lobby` },
+        detail: { ja: `出発の前に、ホテルのある複合施設「チャールズ・スクエア」の中庭を約5分見学`,
+                  en: `First, about 5 minutes in the courtyard of Charles Square, the complex the hotel belongs to.` } },
       { time: { ja: `8:30`, en: `8:30 AM` },
-        title: { ja: `ホテルを出発`, en: `Leave the hotel` },
+        title: { ja: `チャールズ・ホテルを出発`, en: `Leave The Charles Hotel` },
         detail: { ja: `車2台で、水族館近くの船着き場（セントラル・ワーフ）へ`, en: `Two cars to Central Wharf, the ferry landing by the Aquarium.` } },
       { time: { ja: `9:10`, en: `9:10 AM` },
         links: [{ id: 'ferry' }], list: 4,
@@ -535,7 +555,8 @@ var DAYS = {
         detail: { ja: `デューイ・スクエアからロング・ワーフまで、帯状の公園を北へ歩く`, en: `North through the park, from Dewey Square to Long Wharf.` } },
       { time: { ja: `11:45`, en: `11:45 AM` },
         links: [{ id: 'markets' }], list: 6,
-        detail: { ja: `1820年代の建物を再生した市場を見学`, en: `An 1820s market hall reopened for food and shops.` } },
+        detail: { ja: `1820年代の建物を再生した市場を見学。時間が許せば、近くのボストン・パブリック・マーケットにも約10分立ち寄り`,
+                  en: `An 1820s market hall reopened for food and shops. If time allows, about 10 minutes at the nearby Boston Public Market as well.` } },
       { time: { ja: `12:15`, en: `12:15 PM` },
         title: { ja: `昼食会場へ徒歩で移動`, en: `Walk to lunch` },
         detail: { ja: `ポスト・オフィス・スクエアの横を通り、約10分`, en: `About 10 minutes, passing Post Office Square.` },
@@ -554,10 +575,14 @@ var DAYS = {
         links: [{ id: 'allston' }], list: 9,
         detail: { ja: `オールストン地区にある、研究施設と住宅などの複合開発を見学`, en: `A mixed-use district of labs and homes in Allston.` } },
       { time: { ja: `15:00`, en: `3:00 PM` },
-        title: { ja: `ホテルへ戻り、休憩`, en: `Back to the hotel to rest` },
-        detail: { ja: `車2台で、約10分。16時10分の出発まで休憩`, en: `Two cars, about 10 minutes. Rest until the 4:10 PM departure.` } },
+        title: { ja: `チャールズ・ホテルまで|歩く`, en: `Walk to The Charles Hotel` },
+        detail: { ja: `ハーバード・ビジネス・スクール（HBS）の構内を通り、歩行者専用のウィークス橋でチャールズ川を渡って、約30分`,
+                  en: `About 30 minutes, through the Harvard Business School campus and over the Weeks Footbridge across the Charles River.` } },
+      { time: { ja: `15:30`, en: `3:30 PM` },
+        title: { ja: `チャールズ・ホテルで休憩`, en: `Rest at The Charles Hotel` },
+        detail: { ja: `16時10分の出発まで`, en: `Until the 4:10 PM departure.` } },
       { time: { ja: `16:10`, en: `4:10 PM` },
-        title: { ja: `ホテルを出発`, en: `Leave the hotel` },
+        title: { ja: `チャールズ・ホテルを出発`, en: `Leave The Charles Hotel` },
         detail: { ja: `GSDのガンド・ホールまで徒歩`, en: `On foot to Gund Hall at GSD.` } },
       { time: { ja: `16:30`, en: `4:30 PM` },
         links: [{ id: 'gsd', label: { ja: `GSDガンド・ホールの|見学`, en: `GSD Gund Hall tour` } }],
@@ -573,7 +598,7 @@ var DAYS = {
           addr: `1 Charles Street South, Boston, MA 02116`,
           map: `Ostra, 1 Charles Street South, Boston, MA 02116` } },
       { time: { ja: `20:30`, en: `8:30 PM` },
-        title: { ja: `ホテルへ戻る`, en: `Back to the hotel` },
+        title: { ja: `チャールズ・ホテルへ戻る`, en: `Back to The Charles Hotel` },
         detail: { ja: `20時30分頃に、車2台で移動`, en: `Two cars, at about 8:30 PM.` } }
     ]
   },
@@ -705,6 +730,7 @@ var P = {
     sub: { ja: `高速道路の地下化の跡地につくられた、帯状の公園`, en: `A park on the route of the old elevated highway.` },
     plan: { ja: `高速道路の地下化の跡地につくられた、帯状の公園を歩く`, en: `A walk through the park built where a highway stood.` },
     maps: [{ q: `Rose Kennedy Greenway, Boston` }],
+    links: [{ u: `https://www.rosekennedygreenway.org/selfguidedtour`, label: { ja: `運営団体のセルフガイドツアー（英語）`, en: `The Conservancy's self-guided tour` } }],
     facts: { ja: [`高架の高速道路を地下化した「ビッグ・ディッグ」（1991年頃から2007年頃、総事業費約150億ドル）の跡地につくられた公園`,
                   `全長約2.4km、約7ヘクタールの帯状の公園で、2008年に開園`,
                   `非営利団体が、寄付、周辺地権者の負担金（年約150万ドル）、ビアガーデンや屋台などの事業収入、公的資金を組み合わせて運営`],
@@ -756,14 +782,14 @@ var P = {
     short: { ja: `ハーバード大学の|新研究キャンパス`, en: `Harvard's Enterprise Research Campus` },
     alt: { ja: `Harvard Enterprise Research Campus, Allston`, en: `` },
     sub: { ja: `研究施設と住宅を組み合わせた、オールストンの新キャンパス`, en: `Harvard's new research campus in Allston, combining research space and homes.` },
-    plan: { ja: `オールストンの新研究キャンパスを見学し、車でホテルへ`, en: `A visit to the new research campus in Allston, then by car to the hotel.` },
+    plan: { ja: `オールストンの新研究キャンパスを見学し、ホテルまで歩く`, en: `A visit to the new research campus in Allston, then a walk to the hotel.` },
     maps: [{ q: `Harvard Enterprise Research Campus, Allston, MA` }],
     facts: { ja: [`オールストン地区の新研究キャンパスは、研究施設と住宅などの複合開発`,
                   `第1期は2026年6月に開業し、住宅343戸のうち25%は所得制限付き`,
-                  `見学の後は、車でホテルへ（約10分）`],
+                  `見学の後は、ハーバード・ビジネス・スクールの構内を通り、ウィークス橋でチャールズ川を渡って、ホテルまで約30分歩く`],
              en: [`The Enterprise Research Campus in Allston combines research space and housing`,
                   `Phase 1 opened in June 2026 with 343 homes, 25% of them income-restricted`,
-                  `Afterward the group returns to the hotel by car, in about 10 minutes`] }
+                  `Afterward the group walks to the hotel in about 30 minutes, through the Harvard Business School campus and over the Weeks Footbridge`] }
   }
 };
 var GUIDED = ['gsd'];
@@ -1145,6 +1171,7 @@ var GUIDE = {
     ],
     sources: [
       { t: `Greenway Conservancy: History`, u: `https://www.rosekennedygreenway.org/history/` },
+      { t: `Greenway Conservancy: Self-Guided Tour`, u: `https://www.rosekennedygreenway.org/selfguidedtour` },
       { t: `Greenway Conservancy: Greenway BID questions and answers`, u: `https://www.rosekennedygreenway.org/?p=5338` },
       { t: `Greenway Conservancy: How the Greenway is funded (2015)`, u: `https://www.rosekennedygreenway.org/?p=3837` },
       { t: `A Better City: Greenway BID`, u: `https://www.abettercity.org/our-work/greenway-bid` },
@@ -1475,6 +1502,13 @@ var ESS = {
   venueEyebrow: { ja: `12月10日の会場`, en: `Venue on December 10` },
   venueBig: { ja: `GSD ガンド・ホール`, en: `GSD, Gund Hall` },
   panels: [
+    { h: { ja: `宿泊`, en: `Hotel` },
+      name: { ja: `チャールズ・ホテル|（The\u00a0Charles\u00a0Hotel）`, en: `The Charles Hotel` },
+      addr: `One Bennett Street, Cambridge, MA 02138`,
+      p: { ja: [`12月9日は、8時20分にロビーに集合し、8時30分に出発`, `平日の7時から10時は、無料のシャトルあり。行き先と空き状況はフロントで確認`],
+           en: [`On December 9 the group meets in the lobby at 8:20 AM and leaves at 8:30.`, `A free shuttle runs on weekdays from 7 to 10 AM. Ask the front desk about destinations and availability.`] },
+      tel: `+16178641200`, telText: `+1 617-864-1200`,
+      map: `The Charles Hotel, One Bennett Street, Cambridge, MA 02138` },
     { h: { ja: `天候と服装`, en: `Weather and dress` },
       p: { ja: [`12月9日前後のボストンの平年値は、最高7℃前後、最低0℃前後`, `9日は屋外を歩く時間が長いため、防寒着と歩きやすい靴がおすすめ`],
            en: [`Around December 9, Boston averages a high of about 7°C and a low of about 0°C.`, `The 9th is mostly outdoors and on foot, so a warm coat and walking shoes are recommended.`] } },
@@ -1564,6 +1598,7 @@ var t = function (o) { return esc(o[lang]); };
 var ui = function () { return UI[lang]; };
 var mapUrl = function (q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); };
 var ICON_MAP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+var ICON_LINK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 var ICON_COPY = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
 function nameHtml(p) {
@@ -1682,6 +1717,7 @@ function renderSchedule() {
   h += '<div class="dayhead"><div class="eyebrow">' + t(d.eyebrow) + '</div><h2 class="display">' + t(d.title) + '</h2>';
   if (d.notes) d.notes.forEach(function (n) { h += '<p><span class="label">' + t(n.label) + '</span>' + t(n.text) + '</p>'; });
   if (d.studio) h += '<p><span class="label">' + t(d.studioLabel) + '</span><span class="studio" lang="en">' + esc(d.studio) + '</span></p>';
+  if (d.questions) h += '<div class="qbox"><div class="eyebrow">' + t(d.questions.title) + '</div><p>' + t(d.questions.lede) + '</p><ol>' + d.questions.items[lang].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
   h += '</div>';
   if (d.itemsTitle) h += '<h3 class="display subhead">' + t(d.itemsTitle) + '</h3><p class="lede">' + esc(u.routeLede) + '</p>';
   if (d.map) h += mapHtml();
@@ -1719,7 +1755,14 @@ function renderEssentials() {
     return '<div class="contact"><div class="n">' + t(c.n) + '</div>' + lines(c.r, 'r') + '<div class="p">' + p + '</div></div>';
   }).join('') + '</div>';
   h += '<div class="driver"><div class="eyebrow on-navy">' + t(ESS.venueEyebrow) + '</div><p class="big">' + t(ESS.venueBig) + '</p><p class="addr" id="venue-addr">' + esc(VENUE_ADDR) + '</p><div class="row"><button type="button" class="btn inverse" id="copy-addr">' + ICON_COPY + '<span>' + esc(u.copy) + '</span></button><a class="btn inverse" href="' + mapUrl('Gund Hall, ' + VENUE_ADDR) + '" target="_blank" rel="noopener">' + ICON_MAP + esc(u.openMap) + '</a></div></div>';
-  h += ESS.panels.map(function (p) { return '<div class="panel"><h3 class="display">' + t(p.h) + '</h3>' + p.p[lang].map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'; }).join('');
+  h += ESS.panels.map(function (p) {
+    var x = '<div class="panel"><h3 class="display">' + t(p.h) + '</h3>';
+    if (p.name) x += '<p class="pname">' + t(p.name) + '</p>';
+    if (p.addr) x += '<p class="paddr" lang="en">' + esc(p.addr) + '</p>';
+    x += p.p[lang].map(function (y) { return '<p>' + esc(y) + '</p>'; }).join('');
+    if (p.tel || p.map) x += '<div class="stops">' + (p.tel ? '<a class="tagbtn" href="tel:' + p.tel + '">' + esc(p.telText) + '</a>' : '') + (p.map ? '<a class="tagbtn" href="' + mapUrl(p.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a>' : '') + '</div>';
+    return x + '</div>';
+  }).join('');
   h += '<p class="foot">' + esc(u.updated) + '</p>';
   $('view-essentials').innerHTML = h;
 }
@@ -1755,6 +1798,9 @@ function renderSheet() {
   if (p.lists) meta += ltagHtml(p.lists);
   (p.maps || []).forEach(function (m) {
     meta += '<a href="' + mapUrl(m.q) + '" target="_blank" rel="noopener">' + ICON_MAP + esc(m.label ? m.label[lang] : u.openMap) + '</a>';
+  });
+  (p.links || []).forEach(function (l) {
+    meta += '<a href="' + l.u + '" target="_blank" rel="noopener">' + ICON_LINK + esc(l.label[lang]) + '</a>';
   });
   if (meta) h += '<div class="meta">' + meta + '</div>';
   var sep = lang === 'ja' ? '。' : '. ';
