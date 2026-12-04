@@ -169,6 +169,24 @@ button.card:active { transform: scale(.985); }
 .card.numbered .name { grid-column: 2 / -1; }
 .card.numbered .sub { grid-column: 2 / -1; }
 
+/* Photos. The files are in img/ (PHOTO_FILES); captions and credits are in PHOTOS */
+.photo { margin: 0 0 16px; }
+.photo img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--surface-brand-subtle); }
+.photo figcaption { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--text-muted); }
+.photo .pcap { display: block; color: var(--text-body); }
+.photo .pcred { display: block; margin-top: 1px; font-size: 12px; overflow-wrap: anywhere; word-break: normal; }
+.photo .pcred a, .pcredits li a { display: inline-block; line-height: 1.25; padding-top: 10px; margin-top: -10px; }
+.photo .pcred .cr, .pcredits li .cr { white-space: nowrap; }
+.photo.inset { margin: 20px 0 18px; }
+.pcredits .pcap { display: block; color: var(--text-body); }
+:root[lang="ja"] .pcredits .pcap { word-break: keep-all; }
+.card.has-photo { padding-top: 0; }
+.card .cphoto { display: block; grid-column: 1 / -1; margin: 0 -16px 12px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 9px 9px 0 0; background: var(--surface-brand-subtle); }
+.card .cphoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card.has-photo.numbered .badge { grid-row: 2 / span 2; }
+.item .time .thumb { display: block; width: 72px; height: 54px; margin-top: 8px; border-radius: 8px; overflow: hidden; background: var(--surface-brand-subtle); cursor: pointer; }
+.item .time .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 /* Panels */
 .panel { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow-xs); }
 .panel h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
@@ -416,6 +434,12 @@ button.card:active { transform: scale(.985); }
   13. STOPS, after GUIDE, holds what each stop offers Shinagawa: theme tags, the For Shinagawa line, what to look for,
       one question and the developer facts. The three newest pages (Charles Square, Boston Public Market, Winthrop Center)
       are defined there in full. A meal row can carry link, a button to a place page.
+  14. Photos are files in the img folder beside this page, made by scripts/photo_build.py and listed in PHOTO_FILES
+      (refresh that list with scripts/photo_inject.py). PHOTOS holds each photo's caption, author, license and the
+      page it comes from: use only freely licensed photos and always fill these in. PLACE_PHOTOS says which photos
+      a place shows: the first is the one at the top of its page, on its card and on its schedule rows.
+      A schedule row can name another photo with photo, as the South Station row does.
+      The page needs the img folder beside it: publish and upload both.
    Rules: no invented times, names or prices. Write 貴社. No em dashes or en dashes. */
 
 /* ---------- Text shown around the content ---------- */
@@ -474,6 +498,12 @@ var UI = {
     mapRiver: `チャールズ川`,
     mapTo: `から`,
     mapFrame: `下の地図`,
+    photoBy: `写真：`,
+    imageBy: `画像：`,
+    photoPd: `パブリック・ドメイン`,
+    photoCut: `一部を切り抜き`,
+    photoCredits: `写真の出典`,
+    photoCreditsNote: `写真は表示用に縮小し、カードと日程の行では枠に合わせて切り抜いて掲載。「一部を切り抜き」とある写真は、解説のページでも元の写真の一部を表示`,
     background: `背景知識`,
     bgLede: `当日の見学先の多くに共通する、ボストンの3つの背景`,
     copy: `住所をコピー`,
@@ -534,6 +564,12 @@ var UI = {
     mapRiver: `Charles River`,
     mapTo: ` to `,
     mapFrame: `map below`,
+    photoBy: `Photo: `,
+    imageBy: `Image: `,
+    photoPd: `public domain`,
+    photoCut: `cropped`,
+    photoCredits: `Photo credits`,
+    photoCreditsNote: `Photos are resized, and cropped to fit on cards and schedule rows. Those marked cropped show part of the original on the place page too.`,
     background: `Background`,
     bgLede: `Three pieces of Boston background that explain most of the stops.`,
     copy: `Copy address`,
@@ -616,7 +652,7 @@ var DAYS = {
         links: [{ id: 'fort-point', label: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` } }], list: 7,
         detail: { ja: `れんが倉庫の並ぶ水路沿いの遊歩道（ハーバーウォーク）を歩く`, en: `A walk on the Harborwalk, past the brick warehouses along the channel.` } },
       { time: { ja: `10:40`, en: `10:40 AM` },
-        links: [{ id: 'fort-point', label: { ja: `サウス・ステーションと|タワー`, en: `South Station and the Tower` } }], list: 1,
+        links: [{ id: 'fort-point', label: { ja: `サウス・ステーションと|タワー`, en: `South Station and the Tower` }, photo: 'south-station-tower' }], list: 1,
         detail: { ja: `駅の構内に入り、線路の上に建つ51階建てのタワーの構造を見学`, en: `Inside the station, to see how the 51-floor tower is built over the tracks.` } },
       { time: { ja: `11:10`, en: `11:10 AM` },
         links: [{ id: 'greenway' }], list: 5,
@@ -1603,7 +1639,9 @@ var STOPS = {
     ],
     sources: [
       { t: `The Harvard Crimson: Parade, Hoopla Mark Charles Square Debut (April 1, 1985)`, u: `https://www.thecrimson.com/article/1985/4/1/parade-hoopla-mark-charles-square-debut/` },
-      { t: `The Charles Hotel: Frequently asked questions`, u: `https://www.charleshotel.com/faq` }
+      { t: `The Charles Hotel: Frequently asked questions`, u: `https://www.charleshotel.com/faq` },
+      { t: `CambridgeSeven: Charles Square, Our New Home`, u: `https://www.cambridgeseven.com/about/news/charles-square-our-new-home/` },
+      { t: `Wikipedia: Harvard station (MBTA), on Bennett Street Yard and Eliot Shops`, u: `https://en.wikipedia.org/wiki/Harvard_(MBTA)` }
     ]
   },
   'ferry': {
@@ -1848,6 +1886,95 @@ Object.keys(STOPS).forEach(function (id) {
   });
 });
 var BACKGROUND = ['big-dig', 'made-land', 'chapter-91'];
+
+/* ---------- Photos ----------
+   PHOTO_FILES is made by scripts/photo_build.py: l is the large file, s the 2:1 file for cards, t the 4:3 file for
+   schedule rows, w and h the size of the large file.
+   PHOTOS: cap is the caption, by the author or holder, lic the license with licUrl its text (no licUrl: public domain),
+   src the page the image comes from, cut: true when part of the original is shown, img: true for a map or postcard. */
+/* PHOTO-FILES-START */
+var PHOTO_FILES = {
+  'gsd': { l: 'img/gsd-1281cb18.jpg', s: 'img/gsd-1281cb18-s.jpg', t: 'img/gsd-1281cb18-t.jpg', w: 1200, h: 675 },
+  'charles-square': { l: 'img/charles-square-4d9e1688.jpg', s: 'img/charles-square-4d9e1688-s.jpg', t: 'img/charles-square-4d9e1688-t.jpg', w: 1142, h: 770 },
+  'charles-yard-1925': { l: 'img/charles-yard-1925-05bb9fe8.jpg', s: 'img/charles-yard-1925-05bb9fe8-s.jpg', t: 'img/charles-yard-1925-05bb9fe8-t.jpg', w: 1200, h: 626 },
+  'ferry': { l: 'img/ferry-b5efbeed.jpg', s: 'img/ferry-b5efbeed-s.jpg', t: 'img/ferry-b5efbeed-t.jpg', w: 1200, h: 799 },
+  'fish-pier': { l: 'img/fish-pier-3f90ed7f.jpg', s: 'img/fish-pier-3f90ed7f-s.jpg', t: 'img/fish-pier-3f90ed7f-t.jpg', w: 1200, h: 800 },
+  'seaport': { l: 'img/seaport-bde14fbe.jpg', s: 'img/seaport-bde14fbe-s.jpg', t: 'img/seaport-bde14fbe-t.jpg', w: 1200, h: 840 },
+  'fort-point': { l: 'img/fort-point-99c3a5c8.jpg', s: 'img/fort-point-99c3a5c8-s.jpg', t: 'img/fort-point-99c3a5c8-t.jpg', w: 1200, h: 675 },
+  'south-station-tower': { l: 'img/south-station-tower-e3393057.jpg', s: 'img/south-station-tower-e3393057-s.jpg', t: 'img/south-station-tower-e3393057-t.jpg', w: 1200, h: 551 },
+  'greenway': { l: 'img/greenway-c1eb2f35.jpg', s: 'img/greenway-c1eb2f35-s.jpg', t: 'img/greenway-c1eb2f35-t.jpg', w: 1096, h: 855 },
+  'markets': { l: 'img/markets-f3cc2bd3.jpg', s: 'img/markets-f3cc2bd3-s.jpg', t: 'img/markets-f3cc2bd3-t.jpg', w: 1200, h: 798 },
+  'boston-public-market': { l: 'img/boston-public-market-ec0c09b1.jpg', s: 'img/boston-public-market-ec0c09b1-s.jpg', t: 'img/boston-public-market-ec0c09b1-t.jpg', w: 1200, h: 749 },
+  'post-office-square': { l: 'img/post-office-square-50ef4886.jpg', s: 'img/post-office-square-50ef4886-s.jpg', t: 'img/post-office-square-50ef4886-t.jpg', w: 1200, h: 675 },
+  'winthrop-center': { l: 'img/winthrop-center-a4a670cd.jpg', s: 'img/winthrop-center-a4a670cd-s.jpg', t: 'img/winthrop-center-a4a670cd-t.jpg', w: 1045, h: 867 },
+  'allston': { l: 'img/allston-586547c9.jpg', s: 'img/allston-586547c9-s.jpg', t: 'img/allston-586547c9-t.jpg', w: 1200, h: 470 },
+  'big-dig': { l: 'img/big-dig-90d110d2.jpg', s: 'img/big-dig-90d110d2-s.jpg', t: 'img/big-dig-90d110d2-t.jpg', w: 1200, h: 749 },
+  'made-land': { l: 'img/made-land-c9851d34.jpg', s: 'img/made-land-c9851d34-s.jpg', t: 'img/made-land-c9851d34-t.jpg', w: 937, h: 855 },
+  'chapter-91': { l: 'img/chapter-91-8f7287f1.jpg', s: 'img/chapter-91-8f7287f1-s.jpg', t: 'img/chapter-91-8f7287f1-t.jpg', w: 1142, h: 684 }
+};
+/* PHOTO-FILES-END */
+var CC = { by4: `https://creativecommons.org/licenses/by/4.0/`, bysa4: `https://creativecommons.org/licenses/by-sa/4.0/`,
+           by2: `https://creativecommons.org/licenses/by/2.0/`, bysa2: `https://creativecommons.org/licenses/by-sa/2.0/` };
+var PHOTOS = {
+  'gsd': { cap: { ja: `GSDの校舎、ガンド・ホール（2025年11月）`, en: `Gund Hall, the GSD building, November 2025` },
+    by: `ajay_suresh`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:Harvard_University_Graduate_School_Of_Design_(54941056183).jpg` },
+  'charles-square': { cap: { ja: `チャールズ・スクエアの広場で開かれる、農産物の直売市（2022年5月）`, en: `The farmers market on the plaza of Charles Square, May 2022` },
+    by: `Todd Van Hoosear`, lic: `CC BY-SA 2.0`, licUrl: CC.bysa2, cut: true,
+    src: `https://www.flickr.com/photos/92787319@N00/52980110410` },
+  'charles-yard-1925': { cap: { ja: `1925年7月。現在のチャールズ・スクエア、ケネディ・スクール、公園の場所にあった、路面電車の車庫と地下鉄の車両工場`,
+                                 en: `July 1925: the streetcar barn and subway car shops on the land where Charles Square, the Kennedy School and the park stand today` },
+    by: `U.S. National Archives and Records Administration`, lic: ``,
+    src: `https://commons.wikimedia.org/wiki/File:Aerial_view_of_Harvard_rail_facilities,_July_1925.jpg` },
+  'ferry': { cap: { ja: `ロング・ワーフのMBTAフェリー（2026年7月）`, en: `An MBTA ferry at Long Wharf, July 2026` },
+    by: `4300streetcar`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:MBTA_ferry_Glory_at_Long_Wharf_July_2026.jpg` },
+  'fish-pier': { cap: { ja: `フィッシュ・ピア。背後はシーポート地区の高層ビル（2024年8月）`, en: `The Fish Pier, with the towers of the Seaport behind it, August 2024` },
+    by: `Fletcher`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:Boston_Fish_Pier,_August_2024.jpg` },
+  'seaport': { cap: { ja: `シーポートの水辺に建つボストン現代美術館（ICA）（2019年11月）`, en: `The Institute of Contemporary Art (ICA) on the Seaport waterfront, November 2019` },
+    by: `Rhododendrites`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:ICA_(36339).jpg` },
+  'fort-point': { cap: { ja: `フォート・ポイント水路（2025年11月）`, en: `Fort Point Channel, November 2025` },
+    by: `ajay_suresh`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:Fort_Point_Channel_(54960643496).jpg` },
+  'south-station-tower': { cap: { ja: `サマー・ストリート橋から見たサウス・ステーション・タワー（左のガラス張りの高層ビル、2025年8月）`, en: `South Station Tower, the glass tower on the left, from the Summer Street bridge, August 2025` },
+    by: `4300streetcar`, lic: `CC BY 4.0`, licUrl: CC.by4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Looking_down_the_Summer_Street_Bridge_in_Boston_August_2025.jpg` },
+  'greenway': { cap: { ja: `上空から見たグリーンウェイ。高層ビル群の足元に、帯状の公園が続く（2017年6月）`, en: `The Greenway from the air: a ribbon of parks at the foot of the towers, June 2017` },
+    by: `Greenway Conservancy`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Greenway_Aerial_Shot.jpg` },
+  'markets': { cap: { ja: `クインシー・マーケット（2019年9月）`, en: `Quincy Market, September 2019` },
+    by: `Domenico Convertini`, lic: `CC BY-SA 2.0`, licUrl: CC.bysa2,
+    src: `https://commons.wikimedia.org/wiki/File:Boston,_Quincy_Market.jpg` },
+  'boston-public-market': { cap: { ja: `ボストン・パブリック・マーケットの外観（2019年8月）`, en: `Boston Public Market, August 2019` },
+    by: `Ajay Suresh`, lic: `CC BY 2.0`, licUrl: CC.by2,
+    src: `https://commons.wikimedia.org/wiki/File:Boston_-_Boston_Public_Market_(48718568138).jpg` },
+  'post-office-square': { cap: { ja: `ポスト・オフィス・スクエアの公園（2016年5月）`, en: `The park at Post Office Square, May 2016` },
+    by: `NewtonCourt`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Post_Office_Square_in_Boston_143042168.jpg` },
+  'winthrop-center': { cap: { ja: `ウィンスロップ・センター（2022年12月）`, en: `Winthrop Center, December 2022` },
+    by: `Jazzman989`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Winthrop_Center_completed.jpg` },
+  'allston': { cap: { ja: `建設中のエンタープライズ・リサーチ・キャンパス（2024年10月）`, en: `The Enterprise Research Campus under construction, October 2024` },
+    by: `ArnoldReinhold`, lic: `CC BY 4.0`, licUrl: CC.by4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Harvard_Enterprise_Research_Campus_UC_2024.agr.jpg` },
+  'big-dig': { cap: { ja: `1950年代の絵はがき。街の中を通る高架の高速道路「セントラル・アーテリー」`, en: `A 1950s postcard of the Central Artery, the elevated highway through the city` },
+    by: `Wikimedia Commons`, lic: ``, img: true,
+    src: `https://commons.wikimedia.org/wiki/File:Central_Artery_1950s_aerial_postcard_(2).jpg` },
+  'made-land': { cap: { ja: `1814年のボストン。薄い線は1880年の街路で、当時の海岸線の外側まで広がる`, en: `Boston in 1814. The fainter lines are the streets of 1880, which reach beyond the old shoreline` },
+    by: `Wikimedia Commons`, lic: ``, img: true,
+    src: `https://commons.wikimedia.org/wiki/File:Boston_1814.jpg` },
+  'chapter-91': { cap: { ja: `シーポートのピア4。住宅棟のまわりにも、水辺の遊歩道ハーバーウォークが続く（2019年9月）`, en: `Pier 4 in the Seaport: the Harborwalk continues around a residential building, September 2019` },
+    by: `NewtonCourt`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Pier_4_Harborwalk_20190911_121732.jpg` }
+};
+var PLACE_PHOTOS = {
+  'gsd': ['gsd'], 'charles-square': ['charles-square', 'charles-yard-1925'], 'ferry': ['ferry'], 'fish-pier': ['fish-pier'],
+  'seaport': ['seaport'], 'fort-point': ['fort-point', 'south-station-tower'], 'greenway': ['greenway'], 'markets': ['markets'],
+  'boston-public-market': ['boston-public-market'], 'post-office-square': ['post-office-square'], 'winthrop-center': ['winthrop-center'],
+  'allston': ['allston'], 'big-dig': ['big-dig'], 'made-land': ['made-land'], 'chapter-91': ['chapter-91']
+};
 
 /* ---------- Essentials ---------- */
 var VENUE_ADDR = `48 Quincy Street, Cambridge, MA 02138`;
@@ -2109,6 +2236,47 @@ function themeTagsHtml(nums) {
   }).join('') + '</span>';
 }
 
+/* ---------- Photos ----------
+   photoKeys: the photos of a place that have both a file and a credit. The first is its main photo. */
+function photoKeys(id) { return (PLACE_PHOTOS[id] || []).filter(function (k) { return PHOTO_FILES[k] && PHOTOS[k]; }); }
+/* The credit of a photo: the author or holder, linked to the page the photo comes from, then in brackets the license,
+   linked to its text, and a note when part of the original is shown. The bracket stays on one line. */
+function creditHtml(k) {
+  var u = ui(), ph = PHOTOS[k], ja = lang === 'ja';
+  var who = '<a href="' + ph.src + '" target="_blank" rel="noopener" lang="en">' + escPlain(ph.by) + '</a>';
+  var lic = ph.licUrl ? '<a href="' + ph.licUrl + '" target="_blank" rel="noopener" lang="en">' + escPlain(ph.lic) + '</a>' : escPlain(u.photoPd);
+  var note = ph.cut ? (ja ? String.fromCharCode(0x3001) : ', ') + escPlain(u.photoCut) : '';
+  return escPlain(ph.img ? u.imageBy : u.photoBy) + who + (ja ? '<wbr>' : ' ') + '<span class="cr">' + (ja ? '（' : '(') + lic + note + (ja ? '）' : ')') + '</span>';
+}
+function photoHtml(k, cls, first) {
+  var f = PHOTO_FILES[k], ph = PHOTOS[k];
+  return '<figure class="photo' + (cls ? ' ' + cls : '') + '" data-photo="' + k + '"><img src="' + f.l + '" width="' + f.w + '" height="' + f.h + '" alt="' + escPlain(ph.cap[lang]) + '"' + (first ? '' : ' loading="lazy"') + ' decoding="async">' +
+    '<figcaption><span class="pcap">' + t(ph.cap) + '</span><span class="pcred">' + creditHtml(k) + '</span></figcaption></figure>';
+}
+function smallImg(k) {
+  return '<img src="' + PHOTO_FILES[k].s + '" width="720" height="360" alt="" loading="lazy" decoding="async">';
+}
+/* The small photo on a schedule row. A tap opens the place page, as the row's title or button does,
+   so it is a plain picture for screen readers and the keyboard. rowPhotos collects the photos of the day shown */
+var rowPhotos = [];
+function thumbHtml(id, k) {
+  var key = k || photoKeys(id)[0];
+  if (!key || !PHOTO_FILES[key] || !PHOTOS[key] || P[id].noSheet) return '';
+  if (rowPhotos.indexOf(key) < 0) rowPhotos.push(key);
+  return '<span class="thumb" data-open="' + id + '" data-photo="' + key + '" aria-hidden="true"><img src="' + PHOTO_FILES[key].t + '" width="240" height="180" alt="" loading="lazy" decoding="async"></span>';
+}
+function placePhotoKeys() {
+  var keys = [];
+  [GUIDED, ROUTE, PASSBY, BACKGROUND].forEach(function (list) { list.forEach(function (id) { keys = keys.concat(photoKeys(id)); }); });
+  return keys;
+}
+function photoCreditsHtml(keys) {
+  var u = ui();
+  if (!keys.length) return '';
+  return '<details class="srcs pcredits"><summary>' + esc(u.photoCredits) + (lang === 'ja' ? '（' + keys.length + '件）' : ' (' + keys.length + ')') + '</summary><p>' + esc(u.photoCreditsNote) + '</p><ul>' +
+    keys.map(function (k) { return '<li data-photo="' + k + '"><span class="pcap">' + t(PHOTOS[k].cap) + '</span>' + creditHtml(k) + '</li>'; }).join('') + '</ul></details>';
+}
+
 function titleCell(id, label) {
   var p = P[id];
   if (p.noSheet) return esc(label);
@@ -2118,7 +2286,7 @@ function titleCell(id, label) {
 function mealHtml(m) {
   var u = ui();
   var more = m.link ? '<button type="button" class="tagbtn" data-open="' + m.link.id + '">' + t(m.link.label) + ' →</button>' : '';
-  return '<li class="item"><div class="time">' + t(m.time) + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops">' + more + '<a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
+  return '<li class="item"><div class="time">' + t(m.time) + (m.link ? thumbHtml(m.link.id) : '') + '</div><div class="body"><p class="title">' + t(m.title) + '</p><p class="detail">' + t(m.detail) + '</p><p class="where" lang="en">' + esc(m.addr) + '</p><div class="stops">' + more + '<a class="tagbtn" href="' + mapUrl(m.map) + '" target="_blank" rel="noopener">' + esc(u.openMap) + ' →</a></div></div></li>';
 }
 
 function itemHtml(it) {
@@ -2127,7 +2295,8 @@ function itemHtml(it) {
   var nums = it.links ? it.links.map(function (l) { return P[l.id].n ? '<span class="nb">' + P[l.id].n + '</span>' : ''; }).join('') : '';
   if (nums) nums = '<span class="nums" aria-hidden="true">' + nums + '</span>';
   var alt = it.alt ? '<span class="alt"><small>' + esc(u.or) + '</small>' + t(it.alt) + '</span>' : '';
-  var time = !it.time ? '<div class="time"></div>' : '<div class="time">' + t(it.time) + alt + nums + '</div>';
+  var thumb = it.links ? thumbHtml(it.links[0].id, it.links[0].photo) : (it.link ? thumbHtml(it.link.id) : '');
+  var time = '<div class="time">' + (it.time ? t(it.time) + alt + nums : '') + thumb + '</div>';
   var title = it.links ? it.links.map(function (l) {
     var p = P[l.id];
     return titleCell(l.id, (l.label || p.short || p.name)[lang]);
@@ -2152,12 +2321,15 @@ function renderSchedule() {
   h += '</div>';
   if (d.itemsTitle) h += '<h3 class="display subhead">' + t(d.itemsTitle) + '</h3><p class="lede">' + esc(u.routeLede) + '</p>';
   if (d.map) h += mapHtml();
+  rowPhotos = [];
   h += '<ol class="timeline">' + d.items.map(itemHtml).join('') + '</ol>';
+  var dayPhotos = rowPhotos.slice();
   if (d.background) {
     h += '<h3 class="display subhead">' + esc(u.background) + '</h3><p class="lede">' + esc(u.bgLede) + '</p><div class="bgrow">' + BACKGROUND.map(function (id) {
       return '<button type="button" class="tagbtn" data-open="' + id + '">' + t(P[id].short) + ' →</button>';
     }).join('') + '</div>';
   }
+  h += photoCreditsHtml(dayPhotos);
   $('view-schedule').innerHTML = h;
 }
 
@@ -2165,8 +2337,9 @@ function cardHtml(id) {
   var p = P[id], u = ui();
   var ltags = p.lists ? '<span class="ltags">' + ltagHtml(p.lists) + '</span>' : '';
   var badge = p.n ? '<span class="badge">' + p.n + '</span>' : '';
-  var cls = 'card' + (p.n ? ' numbered' : '') + (p.noSheet ? ' static' : '');
-  var inner = badge + '<p class="name">' + nameHtml(p) + '</p><p class="sub">' + t(p.sub) + '</p>' + ltags + themeTagsHtml(themesOf(p));
+  var pk = photoKeys(id)[0];
+  var cls = 'card' + (p.n ? ' numbered' : '') + (p.noSheet ? ' static' : '') + (pk ? ' has-photo' : '');
+  var inner = (pk ? '<span class="cphoto" data-photo="' + pk + '">' + smallImg(pk) + '</span>' : '') + badge + '<p class="name">' + nameHtml(p) + '</p><p class="sub">' + t(p.sub) + '</p>' + ltags + themeTagsHtml(themesOf(p));
   return '<li>' + (p.noSheet ? '<div class="' + cls + '">' + inner + '</div>' : '<button type="button" class="' + cls + '" data-open="' + id + '">' + inner + '</button>') + '</li>';
 }
 
@@ -2177,7 +2350,8 @@ function renderPlaces() {
     (GUIDED.length ? '<h2 class="section-title display">' + esc(u.guided) + '</h2><ul class="cards">' + GUIDED.map(cardHtml).join('') + '</ul>' : '') +
     '<h2 class="section-title display">' + esc(u.route) + '</h2><p class="lede small">' + esc(u.tagLede) + '</p>' + mapHtml() + '<ul class="cards">' + ROUTE.map(cardHtml).join('') + '</ul>' +
     '<h2 class="section-title display">' + esc(u.passby) + '</h2><p class="lede small">' + esc(u.passbyLede) + '</p><ul class="cards">' + PASSBY.map(cardHtml).join('') + '</ul>' +
-    '<h2 class="section-title display">' + esc(u.background) + '</h2><p class="lede small">' + esc(u.bgLede) + '</p><ul class="cards">' + BACKGROUND.map(cardHtml).join('') + '</ul>';
+    '<h2 class="section-title display">' + esc(u.background) + '</h2><p class="lede small">' + esc(u.bgLede) + '</p><ul class="cards">' + BACKGROUND.map(cardHtml).join('') + '</ul>' +
+    photoCreditsHtml(placePhotoKeys());
 }
 
 function renderEssentials() {
@@ -2235,7 +2409,8 @@ function devHtml(x) {
 
 function renderSheet() {
   if (!openId) { $('sheet').hidden = true; return; }
-  var p = P[openId], u = ui(), h = '';
+  var p = P[openId], u = ui(), h = '', pks = photoKeys(openId);
+  if (pks[0]) h += photoHtml(pks[0], '', true);
   if (p.n) h += '<div class="eyebrow">' + esc(u.route) + ' ' + p.n + '</div>';
   else h += '<div class="eyebrow">' + esc(p.bg ? u.background : (p.pass ? u.passby : u.guided)) + '</div>';
   h += '<h2 class="display">' + nameHtml(p) + '</h2><p class="oneliner">' + t(p.sub) + '</p>';
@@ -2252,11 +2427,11 @@ function renderSheet() {
   var sep = lang === 'ja' ? '。' : '. ';
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
-  if (p.parts) p.parts.forEach(function (x) { h += '<h3 class="display part-head">' + t(x.name) + '</h3>' + takeHtml(x) + devHtml(x); });
+  if (p.parts) p.parts.forEach(function (x, i) { h += '<h3 class="display part-head">' + t(x.name) + '</h3>' + (i > 0 && pks[i] ? photoHtml(pks[i], 'inset') : '') + takeHtml(x) + devHtml(x); });
   else h += takeHtml(p);
   if (p.facts) h += '<div class="eyebrow facts-title">' + (p.factsTitle ? t(p.factsTitle) : esc(u.whatTitle)) + '</div>' + factsHtml(p.facts[lang]);
   if (p.options) p.options.forEach(function (o) { h += '<h3 class="display optname">' + t(o.name) + '</h3>' + factsHtml(o.facts[lang]); });
-  if (!p.parts) h += devHtml(p);
+  if (!p.parts) h += (pks[1] ? photoHtml(pks[1], 'inset') : '') + devHtml(p);
   if (p.key || p.topics || p.history) {
     if (!p.bg) h += '<h3 class="display guide-head">' + esc(u.guideTitle) + '</h3>';
     if (p.key) h += '<div class="eyebrow facts-title">' + esc(u.keyTitle) + '</div>' + kvHtml(p.key);
