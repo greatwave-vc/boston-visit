@@ -257,6 +257,21 @@ button.card:active { transform: scale(.985); }
 :root[lang="ja"] .hl-h { font-family: var(--font-ja); }
 .hl-t { display: block; font-size: 16px; line-height: 1.65; color: var(--text-body); margin-top: 2px; }
 .tour .photo.inset { margin: 6px 0 16px; }
+/* Written guidance: a heading per section, then paragraphs and business bullets with a bold label */
+.story { margin: 4px 0 0; }
+.story .st-h { margin: 26px 0 10px; padding-top: 14px; border-top: 2px solid var(--border-default); font-size: 19px; font-weight: 700; line-height: 1.35; color: var(--text-heading); }
+:root[lang="ja"] .story .st-h { font-family: var(--font-ja); }
+.story .st-sub { margin: 18px 0 6px; font-size: 16.5px; font-weight: 700; line-height: 1.45; color: var(--text-heading); }
+.story p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.85; color: var(--text-body); }
+:root[lang="en"] .story p { line-height: 1.65; }
+.story .st-b { margin: 4px 0 14px; padding-left: 1.25em; }
+.story .st-b li { margin: 0 0 10px; font-size: 16px; line-height: 1.75; color: var(--text-body); }
+:root[lang="en"] .story .st-b li { line-height: 1.6; }
+.story .st-b li::marker { color: var(--status-caution); }
+.story .st-b b { font-weight: 700; color: var(--text-heading); }
+.story .ttags { margin: 0 0 12px; }
+.story .photo.inset { margin: 8px 0 18px; }
+.story .nw { white-space: nowrap; }
 /* The in-depth section, folded */
 details.guide { margin: 28px 0 0; border-top: 2px solid var(--border-default); }
 details.guide > summary.guide-head { margin: 0; padding: 16px 0 10px; border-top: 0; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
@@ -470,11 +485,11 @@ var UI = {
     back: `戻る`,
     guided: `12月10日の会場`,
     route: `歩いて回る順路`,
-    routeLede: `名称を押すと、見どころ、品川との関係、くわしい解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
+    routeLede: `名称を押すと、その見学先の解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
     or: `または`,
     passby: `道中で通る場所`,
     passbyLede: `順路の番号のない場所。歩いて通る場所、昼食会場など`,
-    placesLede: `各見学先について、まず観光の見どころ、次に品川との関係、現地で見る点、開発の基礎情報を掲載。くわしい解説と出典は、各ページの最後に`,
+    placesLede: `各見学先のページは、どんな場所か、現地で見たいもの、開発の視点、品川に生かせることの順`,
     themeLede: `「テーマ3」などは、12月にお送りした資料の7つのテーマの番号`,
     themeWord: `テーマ`,
     lookTitle: `現地で見る点`,
@@ -521,7 +536,7 @@ var UI = {
     imageBy: `画像：`,
     photoPd: `パブリック・ドメイン`,
     photoCut: `一部を切り抜き`,
-    photoCredits: `写真の出典`,
+    photoCredits: `写真のクレジット`,
     photoCreditsNote: `写真は表示用に縮小し、カードと日程の行では枠に合わせて切り抜いて掲載。「一部を切り抜き」とある写真は、解説のページでも元の写真の一部を表示`,
     background: `背景知識`,
     bgLede: `当日の見学先の多くに共通する、ボストンの3つの背景`,
@@ -538,11 +553,11 @@ var UI = {
     back: `Back`,
     guided: `December 10 venue`,
     route: `Walking route`,
-    routeLede: `Tap a name for the highlights, why it matters for Shinagawa, and the background. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
+    routeLede: `Tap a name to open the guide to that stop. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
     or: `or`,
     passby: `Along the way`,
     passbyLede: `Places without a route number: places the group walks past and the lunch venue.`,
-    placesLede: `For each stop: first the highlights for a visitor, then what Shinagawa can take from it, what to look for and the developer facts. More depth and sources close each page.`,
+    placesLede: `Each page covers what the place is, what to look for, the developer's view and the lessons for Shinagawa.`,
     themeLede: `Theme numbers refer to the seven themes of the deck sent in December.`,
     themeWord: `Theme `,
     lookTitle: `What to look for`,
@@ -3073,6 +3088,121 @@ function devHtml(x) {
   return '<div class="eyebrow facts-title">' + esc(u.devTitle) + '</div>' + kvHtml([{ rows: x.dev }]) + (x.devNote ? '<p class="devnote">' + esc(u.devNote) + '</p>' : '');
 }
 
+/* ---------- The place pages as written guidance ----------
+   Each page in STORY is a list of sections. Every section opens with one of four headings, the same on every page:
+   what the place is, what to look for, the developer's view, and what Shinagawa can take from it.
+   A section holds paragraphs (p), business bullets with a bold label (b), subheadings (sub) and photos (photo).
+   In Japanese, the last sentence of a paragraph or bullet carries no 。, as elsewhere on this site. */
+var STH = {
+  place: { ja: `どんな場所か`, en: `What this place is` },
+  look: { ja: `現地で見たいもの`, en: `What to look for` },
+  dev: { ja: `開発の視点`, en: `The developer's view` },
+  shina: { ja: `品川に生かせること`, en: `Lessons for Shinagawa` }
+};
+var STORY = {
+  'fish-pier': [
+    { k: 'place', body: [
+      { p: { ja: `シーポートの新しい高層ビル街から東へ数分歩くと、景色ががらりと変わる。長さ約370メートルの埠頭に、ほぼ同じ形の長い建物が2棟並び、その前をトラックとフォークリフトが行き交う。1914年に開業したボストンのフィッシュ・ピアで、米国で最も古くから操業を続ける漁港施設だ。開業時は世界で最も近代的な水産埠頭とうたわれ、最盛期の1936年には、年間約15万トンの魚がここで水揚げされた`,
+             en: `A few minutes' walk east of the Seaport's new towers, the scene changes completely. On a pier about 1,200 feet long, two nearly identical long buildings stand side by side, with trucks and forklifts moving in front of them. This is the Boston Fish Pier, opened in 1914 and the oldest fish pier in the US still in continuous operation. When it opened it was billed as the most modern fish pier in the world, and at its peak in 1936 about 339 million pounds of fish were landed here in a year.` } },
+      { p: { ja: `埠頭の突き当たりに建つのは、かつて魚の競りが行われた旧取引所。左右対称の正面に大きなアーチを構えた建物で、今は会議施設として使われている。港の対岸には、ローガン空港が広がる`,
+             en: `At the far end stands the old Fish Exchange, where the fish auctions were held: a symmetrical building with a great central arch, now a conference center. Across the harbor lies Logan Airport.` } },
+      { p: { ja: `フィッシュ・ピアの東には、約77ヘクタールのフリン海事産業パークが広がる。陸軍の補給基地と海軍の施設の跡地を、ボストン市の公社が1977年から取得し、港の産業のための土地として守ってきた。今も水産加工と船の修理が中心で、クルーズ船のターミナルもここにある`,
+             en: `East of the pier spreads the Raymond L. Flynn Marine Park, about 190 acres of former Army and Navy land that a city agency began buying in 1977 and has kept for port industries. Seafood processing and ship repair are still its core, and the cruise terminal is here too.` } }
+    ] },
+    { k: 'look', body: [
+      { b: [
+        { l: { ja: `2棟の長い建物`, en: `The two long buildings` },
+          t: { ja: `魚の卸売や加工の事業者が入る建物。高いアーチ形の通路に沿って44の店舗区画が並び、外壁はテラコッタで飾られている`,
+               en: `Home to fish dealers and processors, with 44 storefronts along high arched hallways and terra cotta trim outside` } },
+        { l: { ja: `突き当たりの旧取引所`, en: `The Fish Exchange` },
+          t: { ja: `魚の競りの会場だった建物は、1995年に会議施設になった。正面の大きなアーチが目印`,
+               en: `The old auction hall at the end of the pier became a conference center in 1995. Look for the great arch on its front` } },
+        { l: { ja: `旧No Name Restaurantの建物`, en: `The old No Name Restaurant` },
+          t: { ja: `2019年に閉店した魚料理の老舗。港湾公社は2026年11月、ここを海で使うロボットの試験拠点にすると決め、運営者にMassRoboticsを選んだ`,
+               en: `A seafood landmark that closed in 2019. In November 2026 Massport decided to make it a test center for marine robots and picked MassRobotics to run it` } },
+        { l: { ja: `振り返ると高層ビル`, en: `The towers behind you` },
+          t: { ja: `数百メートル先には、シーポートのオフィスと住宅のビル。漁港と新しい街がどれほど近いかがよく分かる`,
+               en: `The Seaport's offices and apartments stand a few hundred meters away. It shows how close the fish trade and the new district are` } },
+        { l: { ja: `トラックとフォークリフト`, en: `Trucks and forklifts` },
+          t: { ja: `ここは観光施設ではなく、毎日動いている作業場。荷さばきの場所には近づかず、車両の動きに注意`,
+               en: `This is a working site, not an attraction. Keep clear of loading areas and watch the vehicles` } }
+      ] }
+    ] },
+    { k: 'dev', body: [
+      { p: { ja: `シーポートでは、この20年ほどで駐車場の跡地に高層のオフィスと住宅が建ち並んだ。地価が上がっても漁港が残っているのは、市場ではなく、土地の持ち主とルールが用途を決めているからだ`,
+             en: `In about 20 years, the Seaport's parking lots became towers of offices and homes. The fish pier survived next to them because its owners and its rules, not the market, decide what the land is used for.` } },
+      { b: [
+        { l: { ja: `売らずに貸す公的な家主`, en: `Public landlords that lease, not sell` },
+          t: { ja: `フィッシュ・ピアは州の港湾公社（Massport）が1972年から所有し、水産事業者に区画を貸している。海事産業パークは市の公社の所有。家主が用途と賃料を決められるので、高い賃料を払えない水産業も残る`,
+               en: `Massport, the state port authority, has owned the pier since 1972 and leases space to seafood businesses; a city agency owns the Marine Park. Because the landlord sets uses and rents, an industry that cannot pay high rents can stay` } },
+        { l: { ja: `水際は港の仕事、背後は別の用途`, en: `The water's edge for the port, the land behind for other uses` },
+          t: { ja: `パークのマスタープランは、指定港湾区域の約3分の2を、海事産業のために使うか残しておくと定める。水際は水産加工やクルーズ、背後の土地は製造業、研究開発、それを支える商業に使える`,
+               en: `The park's master plan keeps about two-thirds of its designated port area for maritime industry, in use or held for it. The waterfront goes to seafood processing and cruises; the land behind can take manufacturing, R&D and supporting commercial uses` } },
+        { l: { ja: `上下で用途を重ねる`, en: `Uses stacked on top of each other` },
+          t: { ja: `1985年の改修で、魚を扱う2棟の3階と旧取引所をオフィスに変えた。下の階の作業場を残したまま、上の階で別の賃料を得る形`,
+               en: `The 1985 renovation turned the third floors of both fish buildings, and the Fish Exchange, into offices: the fish trade stays below while the floors above earn office rents` } },
+        { l: { ja: `空いた建物に、新しい港の産業`, en: `New port industries in empty buildings` },
+          t: { ja: `閉店したレストランは、住宅や店ではなく、ロボットの試験拠点になる。水面と岸壁を使う技術なら、港の用途と両立する`,
+               en: `The closed restaurant becomes a robotics test center, not shops or homes. Technology that needs water and a quay fits a port district` } },
+        { l: { ja: `ルールだけでは土地は埋まらない`, en: `Rules alone do not fill land` },
+          t: { ja: `パークには空き地や使われていない区画、傷んだ港湾施設が多く、海事産業を呼び込むのは難しいと市自身が認めている`,
+               en: `The City itself says vacant parcels and worn port infrastructure make maritime tenants hard to attract` } }
+      ] }
+    ] },
+    { k: 'shina', themes: [2, 5, 1], body: [
+      { p: { ja: `品川にも同じ構図がある。再開発が進む地区のすぐ隣に、食肉市場と屋形船の船宿がある。ボストンの例が示すのは、働く水辺が残るかどうかは、土地を誰がどの条件で持つかで決まるということ`,
+             en: `Shinagawa has the same pairing: a meat market and the yakatabune boathouses sit right next to districts being rebuilt. Boston shows that whether a working waterfront survives depends on who holds the land, and on what terms.` } },
+      { b: [
+        { l: { ja: `働く風景は価値になる`, en: `Working scenery is an asset` },
+          t: { ja: `漁船とトラックのある埠頭は、隣の新しい街にはない本物らしさを生んでいる。品川浦の屋形船も、同じ役割を担える`,
+               en: `Fishing boats and trucks give the pier an authenticity the new district next door lacks. The yakatabune of Shinagawa-ura can play the same role` } },
+        { l: { ja: `持ち方を最初に決める`, en: `Decide ownership first` },
+          t: { ja: `ボストンでは、公的な家主が貸し続けることで用途を守っている。品川浦で船宿や作業場を残すなら、土地と岸壁を誰がどの条件で持つかを、計画の初めに決めたい`,
+               en: `Boston protects its port uses through public landlords that keep leasing. To keep boathouses and work yards at Shinagawa-ura, who holds the land and the quay, and on what terms, should be settled at the start of planning` } },
+        { l: { ja: `水際と背後で役割を分ける`, en: `Split the water's edge from the land behind` },
+          t: { ja: `水際は船と作業のために残し、住宅やオフィスは背後に置く。ボストンの区分は、品川浦の配置を考える出発点になる`,
+               en: `Keep the edge for boats and work, and put homes and offices behind it. Boston's division is a starting point for the layout of Shinagawa-ura` } },
+        { l: { ja: `作業と来訪者の動線を分ける`, en: `Separate work from visitors` },
+          t: { ja: `荷さばきと歩行者、早朝の作業と日中の来訪者を分ける設計が、共存の前提になる`,
+               en: `Designs that separate loading from walking, and early-morning work from daytime visitors, are what make the two coexist` } },
+        { l: { ja: `水面を技術の試験場に`, en: `Use the water as a test bed` },
+          t: { ja: `空いた建物を海のロボットの拠点にするボストンの決定は、品川浦の水面でも検討できる。操業中の船宿の隣で、安全と賃貸の条件をどう定めるかが論点`,
+               en: `Boston's choice to turn an empty building into a marine robotics center is an option for Shinagawa-ura's water too. The question is how to set safety and lease terms next to working boathouses` } }
+      ] }
+    ] }
+  ]
+};
+
+/* A story page: four sections, each a heading followed by paragraphs, bullets, subheadings and photos */
+/* In Japanese, the last phrase of a paragraph or bullet stays on one line, so no line ends with one or two characters */
+function keepTail(s) {
+  if (lang !== 'ja') return s;
+  var i = s.lastIndexOf(ZW);
+  return i < 0 ? s : s.slice(0, i + 1) + '<span class="nw">' + s.slice(i + 1) + '</span>';
+}
+function storyHtml(id) {
+  var h = '<div class="story">';
+  STORY[id].forEach(function (sec) {
+    h += '<h3 class="display st-h">' + t(sec.h || STH[sec.k]) + '</h3>';
+    if (sec.themes) h += themeTagsHtml(sec.themes);
+    (sec.body || []).forEach(function (b) {
+      if (b.p) h += '<p>' + keepTail(t(b.p)) + '</p>';
+      else if (b.sub) h += '<h4 class="st-sub">' + t(b.sub) + '</h4>';
+      else if (b.b) h += '<ul class="st-b">' + b.b.map(function (it) {
+        return '<li><b>' + t(it.l) + (lang === 'ja' ? '：' : ':') + '</b>' + (lang === 'ja' ? '' : ' ') + keepTail(t(it.t)) + '</li>';
+      }).join('') + '</ul>';
+      else if (b.photo && PHOTO_FILES[b.photo] && PHOTOS[b.photo]) h += photoHtml(b.photo, 'inset');
+    });
+  });
+  return h + '</div>';
+}
+function relatedHtml(p) {
+  if (!p.related) return '';
+  return '<div class="eyebrow facts-title">' + esc(ui().relatedTitle) + '</div><div class="related">' + p.related.map(function (id) {
+    return '<button type="button" class="tagbtn" data-open="' + id + '">' + t(P[id].short || P[id].name) + ' →</button>';
+  }).join('') + '</div>';
+}
+
 function renderSheet() {
   if (!openId) { $('sheet').hidden = true; return; }
   var p = P[openId], u = ui(), h = '', pks = photoKeys(openId);
@@ -3097,6 +3227,12 @@ function renderSheet() {
   var sep = lang === 'ja' ? '。' : '. ';
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
+  if (STORY[openId]) {
+    h += storyHtml(openId) + relatedHtml(p);
+    $('sheet-body').innerHTML = h;
+    $('sheet').hidden = false;
+    return;
+  }
   /* the visitor's half first (highlights), then the developer's half (For Shinagawa, what to look for, facts);
      a page in parts opens with its overview and then gives each part both halves */
   var facts = p.facts ? '<div class="eyebrow facts-title">' + (p.factsTitle ? t(p.factsTitle) : esc(u.whatTitle)) + '</div>' + factsHtml(p.facts[lang]) : '';
