@@ -272,6 +272,7 @@ button.card:active { transform: scale(.985); }
 .story .ttags { margin: 0 0 12px; }
 .story .photo.inset { margin: 8px 0 18px; }
 .story .nw { white-space: nowrap; }
+.story .st-note { margin: -4px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 /* The in-depth section, folded */
 details.guide { margin: 28px 0 0; border-top: 2px solid var(--border-default); }
 details.guide > summary.guide-head { margin: 0; padding: 16px 0 10px; border-top: 0; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
@@ -3172,6 +3173,911 @@ var STORY = {
     ] }
   ]
 };
+STORY['allston'] = [
+  { k: 'place', body: [
+    { p: { ja: `シャトルバスでチャールズ川を渡ると、ボストン市のオールストン地区に入る。ハーバード・ヤードのあるケンブリッジ側の対岸で、ハーバード・ビジネス・スクールは1927年からここにある。1908年に設立された学校が、銀行家ジョージ・F・ベーカーの寄付で川のこちら側に移り、れんが造りのキャンパスができた。中心のベーカー図書館（1927年）は白い鐘楼が目印で、設計はマッキム・ミード・アンド・ホワイト`,
+           en: `The shuttle crosses the Charles River into Allston, a neighborhood of Boston on the far bank from Harvard Yard. Harvard Business School has been here since 1927: founded in 1908, it moved across the river when the banker George F. Baker paid for a brick campus. At its center, Baker Library (1927), designed by McKim, Mead & White, is known by its white bell tower.` } },
+    { p: { ja: `キャンパスと対岸は、歩行者専用のウィークス橋（1927年）で結ばれる。10月には、世界最大級のボート競技会「ヘッド・オブ・ザ・チャールズ」で、橋の上が観客で埋まる。近くのハーバード・スタジアム（1903年）は、大学スポーツ専用のコンクリート造の競技場として米国で最も古い`,
+           en: `The Weeks Footbridge (1927) joins the campus to the Cambridge bank; in October, spectators pack it for the Head of the Charles, one of the largest rowing races in the world. Nearby, Harvard Stadium (1903) is the oldest permanent concrete structure in the US built for college sports.` } },
+    { p: { ja: `通りの向かいでは、2026年6月、大学の新研究キャンパス（エンタープライズ・リサーチ・キャンパス）の第1期が開業した。研究施設、賃貸住宅、ホテル、会議施設が並ぶ新しい街で、入口のアトラス・ホテル（246室）は2026年1月の開業。大学の会議施設「ツリーハウス」は木材を主な構造とした3階建てで、最上階に600人が入るホールがある。設計はStudio Gang。隣の理工系の校舎（2021年完成）は、ステンレスの網で覆われた外観が目印だ`,
+           en: `Across the street, the first phase of Harvard's Enterprise Research Campus opened in June 2026: a new district of labs, rental homes, a hotel and a conference center. The Atlas Hotel (246 rooms) at its entrance opened in January 2026. The David Rubenstein Treehouse, Harvard's conference center by Studio Gang, is three stories built mainly of timber, with a 600-person hall on the top floor. Next door, the Science and Engineering Complex (2021) is wrapped in stainless steel mesh.` } },
+    { p: { ja: `見学の途中で日没（16時11分頃）を迎える。暗くなり始めた新しい街で、1階の店にどれだけ人がいるかも見ておきたい`,
+           en: `Sunset (about 4:11 PM) comes during the visit. As the new district gets dark, note how many people are in its ground-floor shops.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `白い鐘楼のベーカー図書館`, en: `Baker Library's white tower` },
+        t: { ja: `ビジネス・スクールの中心。1927年のれんが造りの建物群の中で、ひときわ目立つ`,
+             en: `The heart of the Business School, standing out among the brick buildings of 1927` } },
+      { l: { ja: `古いキャンパスと新しい街の境目`, en: `Old campus meets new district` },
+        t: { ja: `通りを挟んで、1927年のキャンパスと2026年の街がどう向き合っているか`,
+             en: `How the 1927 campus and the 2026 district face each other across the street` } },
+      { l: { ja: `木造の会議施設`, en: `The timber conference center` },
+        t: { ja: `木材を主な構造とした「ツリーハウス」の、建物の形と素材`,
+             en: `The form and materials of the Treehouse, built mainly of wood` } },
+      { l: { ja: `ステンレスの網の校舎`, en: `The mesh-clad lab building` },
+        t: { ja: `理工系の校舎を覆う、ステンレスの網の外観`,
+             en: `The stainless steel mesh that wraps the Science and Engineering Complex` } },
+      { l: { ja: `通りに面した1階`, en: `The street-level shops` },
+        t: { ja: `平日の夕方に、新しい街の1階で営業している店と、その客`,
+             en: `Which ground-floor shops are open on a weekday evening, and who is in them` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `新研究キャンパスは、一つの土地所有者が、数十年かけて地区を段階的に整備している例だ。始まりは土地の買い集めにある。大学は1988年から1994年にかけて、開発会社Beal Companiesを通じて名前を伏せたまま、14区画、約21ヘクタールを8,800万ドルで取得した。1997年にそれが明らかになると、当時の市長は大学の姿勢を強く非難し、住民との間に長く続く不信が残った`,
+           en: `The research campus is a case of one landowner building out a district in phases over decades, and it began with land assembly. From 1988 to 1994, Harvard quietly bought 14 parcels, 52.6 acres in all, for $88 million through the Beal Companies, without its name on the deals. When this came out in 1997, the mayor sharply criticized the university, and distrust among residents lingered for years.` } },
+    { p: { ja: `今、大学はオールストンの土地の約3分の1を持つ。かつての鉄道とトラックの貨物ヤードに計画された新研究キャンパスは、全体で約15ヘクタール。大学の子会社が計画を主導し、第1期は開発事業者Tishman Speyerが手がけた`,
+           en: `Today Harvard owns about a third of Allston. The research campus, planned on a former rail and truck freight yard, covers about 36 acres in all. A Harvard subsidiary leads the plan, and Tishman Speyer developed the first phase.` } },
+    { b: [
+      { l: { ja: `第1期で街をそろえる`, en: `A whole neighborhood in phase one` },
+        t: { ja: `約3.6ヘクタールに、研究棟2棟、賃貸住宅343戸、246室のホテル、会議施設、店舗と飲食店約3,700平方メートル、公開された緑地約0.8ヘクタール。研究施設が埋まる前から、街として動くように組んだ`,
+             en: `About 9 acres hold two lab buildings, 343 rental homes, a 246-room hotel, a conference center, about 40,000 square feet of shops and restaurants and about 2 acres of public green space. It was put together to work as a neighborhood before the labs fill up` } },
+      { l: { ja: `建設資金`, en: `Construction finance` },
+        t: { ja: `第1期の建設資金7億5,000万ドル（約1,190億円）を、2023年に金融機関から調達した`,
+             en: `A $750 million construction loan for phase one was raised from lenders in 2023` } },
+      { l: { ja: `住宅の25%を所得制限付きに`, en: `A quarter of the homes income-restricted` },
+        t: { ja: `343戸のうち86戸は、地域の所得中央値の30%から100%の世帯向け。大学は別に2,500万ドルを出し、周辺のオールストンとブライトン向けの住宅基金をつくった`,
+             en: `86 of the 343 homes are for households earning 30% to 100% of the area median income, and Harvard separately put $25 million into a housing fund for Allston and Brighton` } },
+      { l: { ja: `研究施設の入居`, en: `Lab tenants` },
+        t: { ja: `Roche傘下のGenentechが、研究施設約3万7,000平方メートルの約4分の1を借りた`,
+             en: `Genentech, part of Roche, leased about a quarter of roughly 400,000 square feet of labs` } },
+      { l: { ja: `残りは段階的に`, en: `The rest comes in phases` },
+        t: { ja: `第1期は全体計画の約4分の1。住民の諮問組織が計画に助言し、住宅の所得制限の割合が協議の中心になった`,
+             en: `Phase one is about a quarter of the full plan. A resident advisory group advised on it, and the share of income-restricted homes was the core of the talks` } }
+    ] },
+    { note: { ja: `円は1ドル159円で換算`, en: `` } }
+  ] },
+  { k: 'shina', themes: [4, 5, 7], body: [
+    { p: { ja: `品川の大きな開発も、一つの事業者が長い時間をかけ、段階を追って進める形になる。新研究キャンパスは、その進め方と、地域との関係の両方で参考になる`,
+           en: `Large projects in Shinagawa will also be carried out by one developer, in stages, over a long time. The research campus is a reference both for how to phase the work and for how to handle the neighbors.` } },
+    { b: [
+      { l: { ja: `最初の段階で、暮らしの機能をそろえる`, en: `Put daily life into the first phase` },
+        t: { ja: `研究施設やオフィスだけでなく、住宅、ホテル、店、公園を第1期に入れると、入居が進む前から街が動き出す`,
+             en: `With homes, a hotel, shops and parks in the first phase, not only labs or offices, the place comes alive before the tenants arrive` } },
+      { l: { ja: `手頃な住宅を計画の柱にする`, en: `Make affordable housing a pillar` },
+        t: { ja: `所得制限の割合は、住民との協議の中心だった。手頃な住宅は、地域の合意を得るための条件になる`,
+             en: `The share of income-restricted homes was at the center of the talks with residents. Affordable housing is a condition for local agreement` } },
+      { l: { ja: `土地の集め方が、後の関係を決める`, en: `How land is assembled shapes what follows` },
+        t: { ja: `名前を伏せた買収は、長く続く不信を残した。品川浦のように地権者の多い場所では、最初から開かれた形で進めることが、後の段階を速くする`,
+             en: `The anonymous purchases left years of distrust. Where land has many owners, as at Shinagawa-ura, working in the open from the start speeds up the later phases` } },
+      { l: { ja: `持ち主と開発者の役割を分ける`, en: `Separate owner and developer roles` },
+        t: { ja: `大学は土地の持ち主として計画を主導し、開発は専門の事業者に任せた。長く持つ前提の持ち主が全体を描き、建てる力は外から借りる形`,
+             en: `Harvard leads the plan as landowner and leaves development to a specialist. The long-term owner sets the whole picture and brings in the building expertise` } }
+    ] }
+  ] }
+];
+STORY['big-dig'] = [
+  { k: 'place', h: { ja: `どんな事業か`, en: `What the project was` }, body: [
+    { p: { ja: `ボストンの都心には、1959年から約50年、6車線の高架の高速道路「セントラル・アーテリー」が走っていた。都心と水辺やノース・エンドを隔て、開通時に1日約7万5,000台だった交通量は、1990年には20万台を超えて慢性的に渋滞した`,
+           en: `From 1959, for about 50 years, a six-lane elevated highway, the Central Artery, cut through downtown Boston, separating it from the waterfront and the North End. It carried about 75,000 vehicles a day when it opened and more than 200,000 by 1990, with constant traffic jams.` } },
+    { p: { ja: `ビッグ・ディッグは、この高架を8から10車線の地下トンネルに置き換え、あわせて海底トンネルでシーポートとローガン空港に直結させた事業だ。1982年に計画が始まり、1991年に着工、2003年に都心のトンネルが開通し、2004年に高架が撤去された。跡地には2008年、ローズ・ケネディ・グリーンウェイが開いた。チャールズ川には10車線の斜張橋ザキム橋（2003年開通）が架けられ、開通時は世界で最も幅の広い斜張橋だった`,
+           en: `The Big Dig replaced it with an eight- to ten-lane tunnel and extended the highway under the harbor straight to the Seaport and Logan Airport. Planning began in 1982, construction in 1991; the downtown tunnel opened in 2003 and the overpass came down in 2004. The Rose Kennedy Greenway opened in its place in 2008. Over the Charles River, the ten-lane Zakim Bridge (2003) was the widest cable-stayed bridge in the world when it opened.` } },
+    { photo: 'zakim' }
+  ] },
+  { k: 'look', h: { ja: `当日どこで見られるか`, en: `Where you see it on the day` }, body: [
+    { b: [
+      { l: { ja: `グリーンウェイ`, en: `The Greenway` },
+        t: { ja: `高架の跡地の公園。足元を、今もトンネルの高速道路が走る`,
+             en: `The park on the old highway's footprint, with the tunnel still running below` } },
+      { l: { ja: `換気の建物`, en: `The vent buildings` },
+        t: { ja: `公園の沿道に立つ、トンネルの換気のための建物`,
+             en: `The ventilation buildings for the tunnel along the park` } },
+      { l: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` },
+        t: { ja: `水路の下を通る区間は、この事業で最も難しい工区とされた`,
+             en: `The stretch under the channel was considered the hardest part of the whole project` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `ビッグ・ディッグは、都心の価値を一変させた投資であると同時に、費用と工期の大きな超過でも知られる。米国で最も大規模で、最も費用のかかった高速道路事業とされる`,
+           en: `The Big Dig transformed the value of downtown, and it is just as well known for its overruns in cost and time. It is described as the largest and most expensive highway project in the United States.` } },
+    { b: [
+      { l: { ja: `費用は当初の約5倍`, en: `About five times the first estimate` },
+        t: { ja: `当初の見込み約28億ドルに対し、事業費は約148億ドル。連邦の補助約70億ドルと、州の債券約78億ドルでまかなった`,
+             en: `Against a first estimate of about $2.8 billion, it cost about $14.8 billion: about $7 billion of federal aid and $7.8 billion of state bonds` } },
+      { l: { ja: `完成は約9年遅れ`, en: `About nine years late` },
+        t: { ja: `当初の完成予定は1998年。工事は2006年まで続き、事業の完了は2007年12月`,
+             en: `It was due in 1998; work went on to 2006, and the project was completed in December 2007` } },
+      { l: { ja: `交通を止めずに工事`, en: `Downtown kept moving` },
+        t: { ja: `工事中も、都心の交通を止めずに施工した`,
+             en: `Downtown traffic kept flowing throughout construction` } },
+      { l: { ja: `道路と一緒に公共交通も`, en: `Transit came with the roads` },
+        t: { ja: `事業にはシルバーラインの新設も含まれ、シーポート開発の土台になった`,
+             en: `The project included the new Silver Line, which laid the groundwork for the Seaport` } },
+      { l: { ja: `分断がなくなり、土地の価値が生まれた`, en: `Removing the barrier created land value` },
+        t: { ja: `高架の撤去で、都心と水辺、ノース・エンドがつながり、グリーンウェイとシーポートの開発が可能になった`,
+             en: `With the overpass gone, downtown reconnected with the waterfront and the North End, making the Greenway and the Seaport possible` } }
+    ] }
+  ] },
+  { k: 'shina', body: [
+    { p: { ja: `品川でも、鉄道の線路が駅の東西を分けてきた。ビッグ・ディッグは、交通の施設で分けられた街がつながると、その両側に公園と開発の余地が生まれることを示した。同時に、規模の大きな事業ほど、費用と時間が膨らむことも示している`,
+           en: `In Shinagawa too, the tracks have long divided the station's east and west sides. The Big Dig showed that reconnecting a city split by transport infrastructure opens room for parks and development on both sides. It also showed that the bigger the project, the more cost and time grow.` } },
+    { b: [
+      { l: { ja: `分断を解く価値`, en: `The value of reconnecting` },
+        t: { ja: `交通の施設で分けられた地区をつなぐと、両側の土地の価値が上がる`,
+             en: `Joining areas cut apart by infrastructure raises land values on both sides` } },
+      { l: { ja: `運営と財源を先に決める`, en: `Settle operations and money first` },
+        t: { ja: `公園は2008年に長期の財源が固まらないまま開園し、周辺地権者の負担金が始まったのは10年後の2018年。運営者と財源は、開園の前に決めておく`,
+             en: `The park opened in 2008 without long-term funding, and the neighbors' assessment began only ten years later, in 2018. Decide the operator and the money before opening` } },
+      { l: { ja: `費用と工期は大きく見積もる`, en: `Budget generously for cost and time` },
+        t: { ja: `当初の見込みの約5倍の費用と、約9年の遅れ。大規模な基盤整備は、余裕を持った計画と、段階ごとの判断が要る`,
+             en: `Five times the cost and nine years late: large infrastructure needs generous margins and decisions taken stage by stage` } }
+    ] }
+  ] }
+];
+
+STORY['made-land'] = [
+  { k: 'place', h: { ja: `どんな話か`, en: `The story` }, body: [
+    { p: { ja: `1630年に街ができたとき、ボストンは約320ヘクタールの小さな半島だった。人々は丘を削り、干潟や入り江を埋めて土地を広げ、19世紀のうちに半島の面積は2倍以上になった。今では、市域の約6分の1が埋め立て地だ。ボストンは米国で最も古い都市の一つで、市の人口は約68万人（2020年）、周辺を含む都市圏は約500万人（2025年）`,
+           en: `When the town was founded in 1630, Boston was a small peninsula of about 790 acres. People cut down hills and filled tidal flats and coves, and during the 1800s the peninsula more than doubled in size. Today about a sixth of the city is made land. One of the oldest cities in the United States, Boston has about 680,000 people (2020) and a metro area of about 5 million (2025).` } },
+    { p: { ja: `代表例が、夕食の会場Ostraのあるバック・ベイ。19世紀に入り江を埋めてつくった住宅地で、南北の通りの名は、東から順にArlington、Berkeley、Clarendon、Dartmouthと、頭文字がアルファベット順に並ぶ。道路が碁盤の目になっている地区は、埋め立て地であることが多い。都心のボストン・コモンは1634年にできた、米国で最も古い公園だ`,
+           en: `The best-known example is the Back Bay, where dinner at Ostra takes place: a neighborhood built on a filled cove in the 1800s, whose cross streets run alphabetically from the east, Arlington, Berkeley, Clarendon, Dartmouth. Areas with a regular street grid are often made land. Downtown's Boston Common, from 1634, is the oldest public park in the country.` } }
+  ] },
+  { k: 'look', h: { ja: `当日どこで見られるか`, en: `Where you see it on the day` }, body: [
+    { b: [
+      { l: { ja: `シーポートとフォート・ポイント`, en: `The Seaport and Fort Point` },
+        t: { ja: `午前に歩く水辺は、19世紀の埋め立て地。フォート・ポイント水路沿いは、1836年にできたボストン埠頭会社が造成した`,
+             en: `The morning's waterfront is 19th-century fill; the land along Fort Point Channel was made by the Boston Wharf Company, founded in 1836` } },
+      { l: { ja: `クインシー・マーケット`, en: `Quincy Market` },
+        t: { ja: `1826年、船着き場を埋めた土地に開業した。完成した当時は、ここが港の水際だった`,
+             en: `Opened in 1826 on filled-in docks, at what was then the water's edge` } },
+      { l: { ja: `バック・ベイ`, en: `The Back Bay` },
+        t: { ja: `夕食の会場Ostraは、バック・ベイと劇場街の境目にある。アルファベット順の通りの名前に注目`,
+             en: `Ostra sits where the Back Bay meets the Theatre District. Note the alphabetical street names` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `埋め立ては、ボストンに開発の余地を与え続けてきた。シーポートの大きな区画も、港と鉄道のために埋め立てた土地が、用途を終えて空いたものだ。その一方で、埋め立て地は標高が低く、海面上昇とともに、満潮時の浸水が今後増える見通しだ`,
+           en: `Filling the harbor kept giving Boston room to grow. The Seaport's large parcels were land filled for the port and the railroads that later fell out of use. But made land sits low, and with rising seas, flooding at high tide is expected to grow.` } },
+    { b: [
+      { l: { ja: `用途を終えた土地が、次の開発用地になる`, en: `Retired land becomes the next site` },
+        t: { ja: `港、鉄道、倉庫のために造った土地が、役目を終えて大きな区画のまま残り、まとまった開発を可能にした`,
+             en: `Land made for the port, the railroads and warehouses outlived its use and stayed in large parcels, making large-scale development possible` } },
+      { l: { ja: `低い土地には浸水対策が要る`, en: `Low land needs flood protection` },
+        t: { ja: `新しい開発は、建物の床の高さや設備の配置で、浸水への備えを組み込む必要がある`,
+             en: `New buildings must build in flood protection through floor heights and where equipment goes` } }
+    ] }
+  ] },
+  { k: 'shina', body: [
+    { p: { ja: `夕食会場のあるバック・ベイは、埋め立てでできた街として最もよく知られた例だ。品川の湾岸側も埋立地で、ボストンと同じ二つの面を持つ。かつての港湾や工業の用地が、まとまった開発用地になること。そして、低い土地として浸水に備える必要があること`,
+           en: `The Back Bay, where dinner is held, is the best-known example of a neighborhood built on fill. Shinagawa's bayside is made land too, with the same two sides as Boston: former port and industrial land that becomes large development sites, and low ground that has to be protected from flooding.` } },
+    { b: [
+      { l: { ja: `碁盤の目は計画の跡`, en: `A grid is a sign of planning` },
+        t: { ja: `埋め立て地は、街路を最初から計画できる。バック・ベイの整った街並みは、一度に計画された結果`,
+             en: `Made land lets streets be planned from scratch. The Back Bay's orderly blocks were laid out in one go` } },
+      { l: { ja: `浸水への備えは共通の課題`, en: `Flooding is a shared problem` },
+        t: { ja: `海面上昇への備えは、ボストンと品川の湾岸に共通する。計画の最初から、地盤と建物の両方で考える`,
+             en: `Preparing for rising seas is common to Boston and Shinagawa's bayside. Plan for it in both ground levels and buildings from the start` } }
+    ] }
+  ] }
+];
+
+STORY['chapter-91'] = [
+  { k: 'place', h: { ja: `どんな仕組みか`, en: `What it is` }, body: [
+    { p: { ja: `午前に歩く水辺の遊歩道ハーバーウォークは、偶然できたものではない。マサチューセッツ州の公共水辺法、通称「チャプター91」（1866年制定）がつくった道だ。干潟や水際の土地は公共のものという考え方に基づき、市民には水辺に立ち入り、使う権利がある`,
+           en: `The Harborwalk, the waterfront path the group walks in the morning, did not happen by chance. It comes from Massachusetts' public waterfront law, known as Chapter 91 (1866), which rests on the idea that tidelands and the water's edge belong to the public, and that people have a right to reach and use the waterfront.` } },
+    { p: { ja: `水際で開発する事業者は、州の許可を得る条件として、建物を水際から離し、一般に開放する通路や広場を整える。そうして整備された区間をつないだのがハーバーウォークで、東ボストンからドーチェスターまで、港の水際を約69キロにわたって結ぶ。構想は1980年代、港の再生に合わせて始まった`,
+           en: `To get a state license, waterfront developers set their buildings back from the water and build public paths and plazas. The Harborwalk is those pieces joined together: about 43 miles of public path along the harbor from East Boston to Dorchester. The idea took shape in the 1980s along with the harbor's revival.` } }
+  ] },
+  { k: 'look', h: { ja: `当日どこで見られるか`, en: `Where you see it on the day` }, body: [
+    { b: [
+      { l: { ja: `シーポートの水辺`, en: `The Seaport waterfront` },
+        t: { ja: `高層ビルと水の間に、途切れずに続く遊歩道`,
+             en: `The unbroken path between the towers and the water` } },
+      { l: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` },
+        t: { ja: `水路沿いの遊歩道と、浮き桟橋や船着き場`,
+             en: `The path along the channel, with its floating docks and landings` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `チャプター91は、水辺の開発を止める法律ではなく、開発と引き換えに公共の利益を確保する法律だ。市は地区ごとの港湾計画で、建物の高さや水際からの距離の決まりを調整し、その分、広場や桟橋などの公共施設を求める`,
+           en: `Chapter 91 does not stop waterfront development; it trades permission to build for public benefits. Through harbor plans for each district, the City adjusts the rules on height and setbacks from the water and asks for plazas, piers and other public facilities in return.` } },
+    { b: [
+      { l: { ja: `開発のたびに、道が延びる`, en: `Every project adds a piece` },
+        t: { ja: `一つ一つの開発が自分の敷地の水際を整え、それがつながって約69キロの遊歩道になった`,
+             en: `Each project opens its own stretch of waterfront, and together they make 43 miles of path` } },
+      { l: { ja: `公共への還元の形はさまざま`, en: `Public benefits take many forms` },
+        t: { ja: `ホテルの開発事業者が、公共への還元として海事博物館を整えた例もある（バッテリー・ワーフ）`,
+             en: `At Battery Wharf, a hotel developer built a maritime museum as its public benefit` } },
+      { l: { ja: `守らせるしくみ`, en: `Keeping it open` },
+        t: { ja: `通路が閉鎖されていれば、市民は市の窓口（311番）に通報できる`,
+             en: `If a path is closed off, anyone can report it to the City's 311 line` } }
+    ] }
+  ] },
+  { k: 'shina', body: [
+    { p: { ja: `水辺の開発の許可と引き換えに、遊歩道などの一般開放を確保する仕組みは、品川浦の水辺の計画にもそのまま使える考え方だ。東京都も2005年から「運河ルネサンス」で品川浦・天王洲地区を推進地区に指定し、水域の利用の規制を緩和している`,
+           en: `Securing public access, such as waterfront paths, in exchange for permission to develop is an approach that carries straight over to Shinagawa-ura. Since 2005 the Tokyo Metropolitan Government's Canal Renaissance program has named the Shinagawa-ura and Tennozu area a promotion district and relaxed the rules on using the water.` } },
+    { b: [
+      { l: { ja: `水際は公共のものと考える`, en: `Treat the water's edge as public` },
+        t: { ja: `水際を開くことを、開発の条件として最初から計画に入れると、つながった遊歩道が生まれる`,
+             en: `Building public access in as a condition from the start is what produces a continuous path` } },
+      { l: { ja: `緩和と還元をセットにする`, en: `Pair relief with benefits` },
+        t: { ja: `高さや用途の緩和を得る代わりに、広場や桟橋などの公共の施設を提供する`,
+             en: `In return for relief on height or use, provide public facilities such as plazas and piers` } }
+    ] }
+  ] }
+];
+STORY['charles-square'] = [
+  { k: 'place', body: [
+    { p: { ja: `一日は、宿泊先のチャールズ・ホテルのロビーから始まる。ホテルのあるハーバード・スクエアは、ボストンの隣の市ケンブリッジの中心で、地下鉄レッドラインのハーバード駅でボストン都心と結ばれる。街の始まりは1630年にできた村ニュータウンで、1638年にケンブリッジと改名された。書店やカフェの多い学生街で、年間800万人を超える人が訪れる`,
+           en: `The day starts in the lobby of The Charles Hotel. The hotel stands in Harvard Square, the center of Cambridge, the city next to Boston, linked to downtown by the Red Line at Harvard station. The town began in 1630 as the village of Newtowne and was renamed Cambridge in 1638. It is a student town of bookstores and cafes that draws more than 8 million visitors a year.` } },
+    { p: { ja: `ホテルは、1985年に開業した複合開発「チャールズ・スクエア」の一部だ。ホテル、分譲住宅36戸、7階建てのオフィス棟、専門店が、街路より一段高い広場を囲み、広場では農産物の直売市も開かれる。前夜12月8日の夕食会場、イタリア料理店Bar Enza（2021年9月開業）も、このホテルの中にある。出発の前に、約5分、中庭を見る`,
+           en: `The hotel is part of Charles Square, a mixed-use complex opened in 1985: a hotel, 36 condominiums, a seven-story office building and shops around a plaza raised above the street, which also hosts a farmers market. Bar Enza, the Italian restaurant where dinner was held on December 8 (opened September 2021), is in the hotel. The group spends about five minutes in the courtyard before leaving.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `広場を持ち上げる階段`, en: `The steps up to the plaza` },
+        t: { ja: `広場は街路より高い位置にある。通りから広場へ、人がどう上がっていくか`,
+             en: `The plaza sits above the street. Watch how people make their way up from the sidewalk` } },
+      { l: { ja: `広場を囲む用途`, en: `What faces the plaza` },
+        t: { ja: `ホテル、住宅、オフィス、店が、広場にどう顔を向けているか`,
+             en: `How the hotel, homes, offices and shops turn toward the plaza` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `チャールズ・スクエアの敷地は、もとは交通の用地だった。公共交通機関MBTAのバス車庫の跡地で、一時はケネディ大統領図書館の建設予定地にもなった。1925年には、今のチャールズ・スクエア、ケネディ・スクール（行政大学院）、公園の場所に、路面電車の車庫と地下鉄の車両工場が並んでいた`,
+           en: `Charles Square was built on transit land: the site of the MBTA's bus yard, once picked for the John F. Kennedy Presidential Library. In 1925 the streetcar barn and subway car shops stood where Charles Square, the Kennedy School of Government and the park are today.` } },
+    { photo: 'charles-yard-1925' },
+    { b: [
+      { l: { ja: `開発事業者と規模`, en: `Developer and size` },
+        t: { ja: `Carpenter & Companyが、約1.7ヘクタールに、事業費7,500万ドル（1985年当時）で開発した`,
+             en: `Carpenter & Company developed 4.2 acres for $75 million in 1985 dollars` } },
+      { l: { ja: `時間がかかったのは合意`, en: `Agreement took longer than building` },
+        t: { ja: `約7年にわたる法的、政治的な争いを経て、工事は19か月で終わった。建てるより、合意をつくる方に時間がかかった`,
+             en: `About seven years of legal and political fights came before 19 months of construction. Reaching agreement took far longer than building` } },
+      { l: { ja: `用途を一つの広場にまとめる`, en: `One plaza for every use` },
+        t: { ja: `ホテル、住宅、オフィス、店を一つの広場の周りに置き、時間帯の違う人の流れを一か所に集める`,
+             en: `Hotel, homes, offices and shops share one plaza, so people who come at different hours meet in one place` } },
+      { l: { ja: `駅に近い交通用地の転用`, en: `Reusing transit land near a station` },
+        t: { ja: `駅の近くの車庫や工場の用地は、まとまった広さがあり、街の中心に近い。人が滞在する場所への転用に向く`,
+             en: `Yards and shops near a station are large and close to the center of town, which suits them to becoming places to stay` } }
+    ] }
+  ] },
+  { k: 'shina', themes: [3, 7], body: [
+    { p: { ja: `品川駅の周りにも、鉄道やバスのための用地が広がってきた。チャールズ・スクエアは、駅に近い交通の用地を、人が滞在する場所に変えた約40年前の先例だ`,
+           en: `Land for railways and buses has long surrounded Shinagawa Station too. Charles Square is an early precedent, about 40 years old, for turning transit land near a station into a place where people stay.` } },
+    { b: [
+      { l: { ja: `交通用地は街の中心になれる`, en: `Transit land can become the center` },
+        t: { ja: `駅のそばの車庫や車両基地の跡は、街の中心に近い大きな区画。滞在の場所に変える余地が大きい`,
+             en: `Former yards and depots by a station are large parcels near the center, with plenty of room to become places to stay` } },
+      { l: { ja: `合意の時間を見込む`, en: `Allow time for agreement` },
+        t: { ja: `工事19か月に対して、争いに約7年。周辺との合意づくりを、計画の工程に組み込む`,
+             en: `Nineteen months to build, seven years to settle. Build the work of reaching local agreement into the schedule` } },
+      { l: { ja: `広場は街路とつなぐ`, en: `Connect the plaza to the street` },
+        t: { ja: `広場を街路から一段上げると落ち着きは生まれるが、通りから入りにくくもなる。足元のつなぎ方が、広場の使われ方を決める`,
+             en: `Raising a plaza above the street makes it calmer but harder to enter. How it meets the sidewalk decides how it is used` } },
+      { l: { ja: `用途を混ぜて一日中にぎわう`, en: `Mix uses for all-day life` },
+        t: { ja: `ホテル、住宅、オフィス、店を一つの広場に集めると、朝から夜まで人がいる`,
+             en: `With hotel, homes, offices and shops on one plaza, people are there from morning to night` } }
+    ] }
+  ] }
+];
+STORY['ferry'] = [
+  { k: 'place', body: [
+    { p: { ja: `水族館の隣の船着き場から、船で港を渡る。乗り場のセントラル・ワーフは、1969年開館のニューイングランド水族館のすぐ隣。入口の外にあるアザラシの水槽は、入館しなくても無料で見られる。9時10分に出航すると、約10分でシーポートのコモンウェルス・ピアに着く。船からは、都心の高層ビル群と、港の向こうの空港が見える`,
+           en: `From a dock next to the aquarium, the group crosses the harbor by boat. Central Wharf sits beside the New England Aquarium, opened in 1969, and the harbor seal tank outside its entrance is free to watch without a ticket. The 9:10 AM boat reaches Commonwealth Pier in the Seaport about 10 minutes later, with the downtown towers and the airport across the water in view.` } },
+    { p: { ja: `乗るのは、公共交通機関MBTAが2026年6月29日に始めた定期フェリー「ハーバー・ループ」。ノース・ステーション付近、水族館付近、シーポート、ローガン空港の4か所を巡り、運賃は地下鉄と同じ2ドル40セント。タッチ決済にも対応する。平日の朝夕に約30分間隔で走り、日中は呼び出し式の水上タクシー（1人約20ドル）が補う`,
+           en: `The boat is the Harbor Loop, a scheduled ferry that the MBTA, Boston's public transit agency, launched on June 29, 2026. It calls at four stops (near North Station, near the Aquarium, the Seaport and Logan Airport), and the fare is the subway fare of $2.40, with tap-to-pay accepted. It runs on weekdays about every 30 minutes in the morning and evening rush; on-demand water taxis, about $20 a person, fill the hours between.` } },
+    { p: { ja: `今は穏やかに見える港だが、かつてはひどく汚れていた。1985年に裁判所の命令のもとで約38億ドルの浄化事業が始まり、新しい下水処理施設ができた2000年頃から、水質が大きく改善した`,
+           en: `The harbor looks calm today, but it was once badly polluted. A court-ordered cleanup began in 1985 at a cost of about $3.8 billion, and the water improved sharply once a new sewage treatment plant came online around 2000.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `アザラシの水槽`, en: `The seals` },
+        t: { ja: `水族館の入口の外にあり、乗船前の数分で見られる`,
+             en: `The tank outside the aquarium entrance takes only a few minutes before boarding` } },
+      { l: { ja: `船からの景色`, en: `The view from the boat` },
+        t: { ja: `都心の高層ビル群と空港。わずか10分で、港全体の位置関係がつかめる`,
+             en: `Downtown's towers and the airport. In 10 minutes the layout of the whole harbor becomes clear` } },
+      { l: { ja: `乗客の顔ぶれ`, en: `Who is on board` },
+        t: { ja: `朝9時台の便に乗っているのは、通勤客か、観光客か`,
+             en: `On a boat after 9 AM, are the riders commuters or visitors` } },
+      { l: { ja: `船着き場と街のつながり`, en: `From dock to street` },
+        t: { ja: `船を降りてから、桟橋を出て街路に出るまでの歩きやすさ`,
+             en: `How easily you walk from the pier into the streets after landing` } },
+      { l: { ja: `冬の海風`, en: `The winter wind` },
+        t: { ja: `12月の船の上は風が冷たい。手袋と帽子があると安心`,
+             en: `It is cold on the water in December. Gloves and a hat help` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `港の再生は、水をきれいにすることから始まった。浄化によって、港は避ける場所から人が集まる場所に変わり、水辺の土地の価値が上がった。フェリーは、その水辺を公共交通の路線網に組み込む仕組みだ`,
+           en: `The harbor's comeback began with cleaning the water. The cleanup turned the harbor from something to avoid into a place people seek out, and waterfront land gained value. The ferry ties that waterfront into the transit network.` } },
+    { b: [
+      { l: { ja: `公共が決め、民間が運ぶ`, en: `The public sets it, a private firm runs it` },
+        t: { ja: `航路と運賃はMBTAが決め、船の運航は民間のBay State Cruise Companyが担う。公共交通の一系統（F10）として運営されている`,
+             en: `The MBTA sets the route and the fare; Bay State Cruise Company, a private firm, runs the boats as MBTA route F10` } },
+      { l: { ja: `運賃を地下鉄にそろえる`, en: `Subway fares, subway payment` },
+        t: { ja: `運賃も決済の方法も地下鉄と同じ。観光の船ではなく、日常の移動手段として位置づけている`,
+             en: `With the subway's fare and the subway's ways to pay, it is priced as daily transport, not as a tour` } },
+      { l: { ja: `空港につなぐ`, en: `A link to the airport` },
+        t: { ja: `空港の船着き場からは、無料の循環バスで各ターミナルへ。シーポートのホテルやオフィスにとって、空港への近さが価値になる`,
+             en: `From the airport dock, a free shuttle bus runs to every terminal. For Seaport hotels and offices, a quick trip to the airport is part of their value` } },
+      { l: { ja: `需要に合わせた運航`, en: `Service matched to demand` },
+        t: { ja: `定期便は平日の朝夕に絞り、日中は水上タクシーが補う。シーポートには、州の会議場公社が運航する通勤フェリーも別に発着する`,
+             en: `Scheduled boats run only in the weekday rush and water taxis cover the rest of the day. A separate commuter ferry run by the state convention center authority also serves the Seaport` } }
+    ] }
+  ] },
+  { k: 'shina', themes: [1], body: [
+    { p: { ja: `品川浦と運河、そして東京湾に面する品川は、水上交通を生かせる立地にある。ボストンの例は、船が日常の足になるための条件を示している`,
+           en: `With Shinagawa-ura, its canals and Tokyo Bay, Shinagawa is well placed for water transport. Boston shows what it takes for boats to become everyday transport.` } },
+    { b: [
+      { l: { ja: `運賃と決済を鉄道にそろえる`, en: `Match rail fares and payment` },
+        t: { ja: `観光向けの料金ではなく、鉄道と同じ運賃と決済にすると、日常の移動として使われる`,
+             en: `Priced and paid for like the train rather than as a tour, a boat gets used for daily trips` } },
+      { l: { ja: `役割を分ける`, en: `Split the roles` },
+        t: { ja: `航路と運賃は公共、運航は民間。品川の運河で日中の定期船を走らせる場合の、現実的な分担`,
+             en: `The public sets the route and fare and a private firm runs the boats: a realistic split for scheduled daytime boats on Shinagawa's canals` } },
+      { l: { ja: `昼の船を生かす`, en: `Put daytime boats to work` },
+        t: { ja: `屋形船は夜の宴席が中心。日中の時間帯に、定期便や観光便として使えないかを検討する価値がある`,
+             en: `Yakatabune mostly serve evening banquets. Using them in daytime for scheduled or sightseeing runs is worth studying` } },
+      { l: { ja: `船着き場から街へ`, en: `From the dock into town` },
+        t: { ja: `桟橋から駅や街路まで迷わず歩けるかどうかが、利用者の数を左右する`,
+             en: `Whether people can walk easily from the pier to the station and the streets decides how many ride` } },
+      { l: { ja: `水の質が前提`, en: `Clean water comes first` },
+        t: { ja: `ボストンの水辺の価値は、浄化事業から始まった。運河の水質を保つことは、水辺の計画の前提`,
+             en: `Boston's waterfront value began with the cleanup. Keeping the canals' water clean is a precondition for any waterfront plan` } }
+    ] }
+  ] }
+];
+STORY['fort-point'] = [
+  { k: 'place', body: [
+    { p: { ja: `フォート・ポイント水路は、シーポートと都心を隔てる細い水路だ。両岸には、19世紀末から20世紀初めのれんが造りの倉庫が並ぶ。ほぼすべてを、土地を造成したボストン埠頭会社の専属建築家が設計したため、街並みにまとまりがある。1970年代、羊毛取引の衰退で空いた倉庫に芸術家が移り住み、今もニューイングランドで最大とされる芸術家の集まる地区になっている`,
+           en: `Fort Point Channel is the narrow waterway between the Seaport and downtown. Brick warehouses from the late 1800s and early 1900s line both banks, nearly all designed by the staff architect of the Boston Wharf Company, which made the land, so the streets hang together. In the 1970s artists moved into warehouses left empty as the wool trade faded, and it is still called the largest community of artists in New England.` } },
+    { p: { ja: `水路は、アメリカ史の舞台でもある。1773年12月16日、英国の課税に抗議した人々がこの近くで船に乗り込み、約340箱の茶を海に投げ捨てた。独立戦争につながった「ボストン茶会事件」で、コングレス・ストリート橋には当時の船2隻を再現した博物館がある。その先の子ども博物館の前には、高さ12メートルの牛乳瓶の形をした売店が立つ。1934年に別の町で建てられ、1977年に船でここへ運ばれてきた`,
+           en: `The channel is also a stage of American history. On December 16, 1773, people protesting British taxes boarded ships near here and threw about 340 chests of tea into the sea: the Boston Tea Party, one of the events that led to the War of Independence. On the Congress Street Bridge, a museum keeps replicas of two of the ships. Further on, outside the Children's Museum, stands a 40-foot milk bottle, a snack stand built in 1934 in another town and brought here by barge in 1977.` } },
+    { photo: 'tea-party' },
+    { p: { ja: `水路の先にあるのがサウス・ステーション。1899年に開業し、ほどなく全米で最も利用の多い駅になった。今もニューイングランドで最も利用の多い交通拠点で、ニューヨークやワシントンへ向かうアムトラックの列車と、近郊の通勤列車が発着する。駅舎の上の大時計は、ロンドンのビッグ・ベンを手本にした手巻き式だ`,
+           en: `At the end of the channel is South Station. It opened in 1899 and soon became the busiest station in the country; it is still New England's busiest transit hub, with Amtrak trains to New York and Washington and commuter trains to the suburbs. The clock on top of the station is wound by hand and modeled on London's Big Ben.` } },
+    { p: { ja: `その駅の背後に、2025年9月、51階建てのサウス・ステーション・タワーが完成した。運行中の13本の線路の上に建てられ、オフィスの上に分譲住宅166戸が載る。この仕組みを、駅の中のコンコースから見る`,
+           en: `Behind the station, the 51-story South Station Tower was finished in September 2025. It stands over 13 working tracks, with 166 condominiums above its offices. The group looks at how it works from inside the station concourse.` } },
+    { photo: 'south-station-tower' }
+  ] },
+  { k: 'look', body: [
+    { sub: { ja: `フォート・ポイント水路`, en: `Fort Point Channel` } },
+    { b: [
+      { l: { ja: `倉庫の使われ方`, en: `How the warehouses are used` },
+        t: { ja: `事務所に変わった倉庫と、今もアトリエが残る倉庫。入口の表示で見分けられる`,
+             en: `Warehouses turned into offices, and those that still hold studios. The signs at the doors tell them apart` } },
+      { l: { ja: `茶会事件の船`, en: `The Tea Party ships` },
+        t: { ja: `コングレス・ストリート橋の脇に浮かぶ、再現された2隻の船`,
+             en: `The two replica ships moored beside the Congress Street Bridge` } },
+      { l: { ja: `牛乳瓶の売店`, en: `The milk bottle` },
+        t: { ja: `子ども博物館の前の水辺に立つ、高さ12メートルの牛乳瓶`,
+             en: `The 40-foot milk bottle on the waterfront outside the Children's Museum` } },
+      { l: { ja: `水路の水面`, en: `The water itself` },
+        t: { ja: `浮き桟橋や船着き場が、狭い水路の水面をどう使っているか`,
+             en: `How floating docks and landings put the narrow channel to use` } }
+    ] },
+    { sub: { ja: `サウス・ステーション`, en: `South Station` } },
+    { b: [
+      { l: { ja: `手巻きの大時計`, en: `The hand-wound clock` },
+        t: { ja: `動いている手巻きの時計の機構として、ニューイングランドで最大`,
+             en: `The largest working hand-wound clock mechanism in New England` } },
+      { l: { ja: `新しいコンコース`, en: `The new concourse` },
+        t: { ja: `10本のアーチが3つのドームを支える大空間。街路、ホーム、バスの階がどうつながるかを見る`,
+             en: `A great hall where ten arches carry three domes. Note how the street, the platforms and the bus level connect` } },
+      { l: { ja: `駅前のデューイ・スクエア`, en: `Dewey Square` },
+        t: { ja: `次に歩くグリーンウェイは、この広場から北へ続く`,
+             en: `The Greenway, the next walk, starts here and runs north` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { sub: { ja: `倉庫街と芸術家`, en: `The warehouses and the artists` } },
+    { p: { ja: `倉庫街は、2009年に約22ヘクタールが市のランドマーク地区に指定され、建物は守られた。ただし、守られたのは建物で、そこで暮らす芸術家ではない。賃料が上がる中で残れたのは、建物を共同で所有できた芸術家か、長く住める住戸を確保できた芸術家に限られる`,
+           en: `About 55 acres of the warehouse district became a city Landmark District in 2009, and the buildings were saved. But what was protected was the buildings, not the artists in them. As rents rose, the artists who stayed were those who could own their buildings together or secure long-term homes.` } },
+    { b: [
+      { l: { ja: `共同所有で残った例`, en: `Ownership kept some` },
+        t: { ja: `協同組合が所有するサマー・ストリート300番地（48戸、1995年から）とAストリート249番地（44戸）。住居兼アトリエ89戸のMidway Studiosもある`,
+             en: `Two artist co-op buildings: 300 Summer Street (48 units, since 1995) and 249 A Street (44 units). Midway Studios adds 89 live-work studios` } },
+      { l: { ja: `新しい開発に求める条件`, en: `Conditions on new projects` },
+        t: { ja: `旧ジレット社の駐車場を2019年に2億1,800万ドルで取得したRelated Bealの「Channelside」は、住宅340戸の20%（68戸）を所得制限付きとし、その最大75%を芸術家向けにする。市は、少なくとも45戸の住居兼アトリエを求めた`,
+             en: `Related Beal bought the former Gillette parking lot in 2019 for $218 million. Its Channelside plan makes 20% of 340 homes (68) income-restricted, up to three quarters of them for artists, and the City pressed for at least 45 live-work units on site` } },
+      { l: { ja: `水面も計画の対象`, en: `The water is planned too` },
+        t: { ja: `市は2002年の「水面活用計画」で、浮き桟橋、船着き場、文化行事の場を位置づけた。州の許可の条件として、その整備への拠出を求められた水際の事業者もある`,
+             en: `The City's 2002 watersheet plan sets out floating docks, landings and places for cultural events, and some waterfront developers have had to help pay for them as a condition of their state permits` } }
+    ] },
+    { sub: { ja: `線路の上に建てる`, en: `Building over the tracks` } },
+    { p: { ja: `サウス・ステーション・タワーは、民間の高層ビルが、公共交通の改善を一緒に実現した例だ。Hinesの参加は1997年で、計画から完成まで約30年かかった。事業費は約15億ドル`,
+           en: `South Station Tower is a private high-rise that delivered public transit improvements along with it. Hines joined in 1997, and from plan to completion took about 30 years. It cost about $1.5 billion.` } },
+    { b: [
+      { l: { ja: `運行を止めずに建てる`, en: `Built over working tracks` },
+        t: { ja: `運行中の13本の線路の上に建設し、歴史的な駅舎には荷重をかけない構造とした`,
+             en: `The tower rises over 13 working tracks, and its structure puts no load on the historic headhouse` } },
+      { l: { ja: `駅の改良と一体`, en: `One project with the station` },
+        t: { ja: `拡張したバスターミナルを鉄道と直結させ、新しいコンコースを設けた。市、州の交通当局、Amtrakと組んだ事業`,
+             en: `The bus terminal was expanded and linked directly to the trains, and a new concourse was built, together with the City, the state transit agencies and Amtrak` } },
+      { l: { ja: `弱い市況でも埋まる`, en: `Leasing in a weak market` },
+        t: { ja: `ボストン都心では2025年末、オフィス床の23.7%が貸し出し中だった。それでもタワーは、2026年初めにJPMorgan Chaseが8フロア超を借りて契約済み65%に達し、7月には法律事務所も入居を決めた`,
+             en: `At the end of 2025, 23.7% of downtown Boston office space was available. Even so, JPMorgan Chase took more than eight floors in early 2026, bringing the tower to 65% leased, and a law firm followed in July` } },
+      { l: { ja: `オフィスの上に住まい`, en: `Homes above the offices` },
+        t: { ja: `約6万3,000平方メートルのオフィスの上、最上部の16フロアに分譲住宅166戸。駅の真上に住む需要も取り込んでいる`,
+             en: `Above about 680,000 square feet of offices, the top 16 floors hold 166 condominiums, catching demand to live right above the station` } }
+    ] }
+  ] },
+  { k: 'shina', themes: [2, 4, 5, 7], body: [
+    { p: { ja: `この2か所は、品川の2つの課題に直接つながる。古い街の担い手をどう残すか。そして、巨大な駅の上と周りをどう開発するか`,
+           en: `These two places speak directly to two questions Shinagawa faces: how to keep the people who make an old district what it is, and how to build on and around a very large station.` } },
+    { b: [
+      { l: { ja: `建物より人を残す`, en: `Keep the people, not just the buildings` },
+        t: { ja: `歴史的な建物を守っても、賃料が上がれば使い手は入れ替わる。旧東海道の老舗や品川浦の船宿を残すには、共同所有や長期の賃貸など、使い手が残れる仕組みが要る`,
+             en: `Saving historic buildings does not stop rents from replacing the people in them. Keeping the old shops of the Tokaido and the boathouses of Shinagawa-ura takes arrangements that let them stay, such as shared ownership or long leases` } },
+      { l: { ja: `新しい開発に条件を付ける`, en: `Attach conditions to new projects` },
+        t: { ja: `ボストン市は、新しい開発に芸術家向けの住戸を求めている。品川でも、再開発の条件として、地元の店や工房のための床を確保できる`,
+             en: `Boston asks new projects for artist homes. Shinagawa can likewise make space for local shops and workshops a condition of redevelopment` } },
+      { l: { ja: `駅の上は時間がかかる`, en: `Building over a station takes decades` },
+        t: { ja: `線路の上の開発は、交通事業者との調整を含めて約30年かかった。品川駅の周りでも、長期の段階的な計画を前提にしたい`,
+             en: `The tower took about 30 years, much of it spent working with the transit agencies. Plans around Shinagawa Station should assume a long, phased timeline` } },
+      { l: { ja: `交通の改善と一体で価値を生む`, en: `Transit improvements create the value` },
+        t: { ja: `駅の改良を伴う開発は、弱い市況でも借り手を集めた。駅との直結と乗り換えの良さは、オフィスの最大の売りになる`,
+             en: `A project that improved the station drew tenants in a weak market. A direct link to the trains and easy transfers are an office building's strongest selling point` } }
+    ] }
+  ] }
+];
+STORY['greenway'] = [
+  { k: 'place', body: [
+    { p: { ja: `サウス・ステーション前のデューイ・スクエアから北へ、高層ビルの足元に細長い公園が続く。ローズ・ケネディ・グリーンウェイだ。ここにはかつて、都心と水辺を分断する高架の高速道路が走っていた。1991年頃から2007年頃にかけて道路を地下に移す「ビッグ・ディッグ」が行われ、高架を撤去した跡地に、2008年、全長約2.4キロ、約7ヘクタールの公園が開いた。足元では、今も高速道路のトンネルを車が走っている`,
+           en: `From Dewey Square in front of South Station, a long, narrow park runs north at the feet of the towers: the Rose Kennedy Greenway. An elevated highway once ran here, cutting downtown off from the waterfront. The Big Dig moved the road underground between about 1991 and 2007, and in 2008 a park about 1.5 miles long and 17 acres in size opened where the overpass had stood. The highway still runs in a tunnel beneath your feet.` } },
+    { p: { ja: `公園の名は、ケネディ大統領の母ローズ・ケネディにちなむ。彼女は公園の北の先、ノース・エンドの生まれで、撤去された高架道路には、その父である元ボストン市長の名が付いていた。父の名の道路が消え、娘の名の公園になった`,
+           en: `The park is named for Rose Kennedy, President Kennedy's mother. She was born in the North End, just past the park's northern end, and the elevated highway that came down was named for her father, a former mayor of Boston. The father's highway gave way to the daughter's park.` } },
+    { p: { ja: `園内には、噴水などの水景が7か所、樹木が約900本。馬の代わりにロブスターやアザラシなど、ボストン港の生き物に乗る回転木馬があり、動かせるいすとテーブル、無料の無線LANもある。毎日7時から23時まで開いている。北の端の先は「リトル・イタリー」と呼ばれるノース・エンドで、イタリア料理店や菓子店が並ぶ`,
+           en: `The park has seven fountains and water features and about 900 trees. Its carousel trades horses for lobsters, seals and other creatures of Boston Harbor, and there are movable chairs and tables and free Wi-Fi. It is open daily from 7 AM to 11 PM. Past its northern end lies the North End, Boston's Little Italy, full of Italian restaurants and pastry shops.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `公園に面した建物の1階`, en: `The ground floors facing the park` },
+        t: { ja: `公園側に入口や店を開いている建物と、背を向けている建物`,
+             en: `Which buildings open doors and shops onto the park, and which turn their backs` } },
+      { l: { ja: `道路を渡る場所`, en: `The crossings` },
+        t: { ja: `公園は交差点ごとに区切られている。横断歩道の数と、渡りやすさ`,
+             en: `The park is cut by streets at every block. Count the crosswalks and judge how easy they are` } },
+      { l: { ja: `12月でも人がとどまる工夫`, en: `What keeps people there in December` },
+        t: { ja: `冬の公園で、人が足を止めている場所と、その理由`,
+             en: `Where people stop in a winter park, and why` } },
+      { l: { ja: `換気の建物`, en: `The vent buildings` },
+        t: { ja: `沿道に立つ、地下のトンネルのための換気の建物。公園の景色にどう収めているか`,
+             en: `The ventilation buildings for the tunnel below, and how they are fitted into the park` } },
+      { l: { ja: `ロブスターの回転木馬`, en: `The lobster carousel` },
+        t: { ja: `ボストン港とニューイングランドの生き物に乗る、この公園ならではの回転木馬`,
+             en: `A carousel of harbor and New England creatures, found only here` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `公園はつくるより、使われ続けるように運営するほうが難しい。グリーンウェイの答えは、土地は州が持ち、運営は非営利団体に任せ、その財源を何本にも分けることだった`,
+           en: `Building a park is easier than keeping it alive. The Greenway's answer: the state keeps the land, a nonprofit runs the park, and the money comes from many sources at once.` } },
+    { b: [
+      { l: { ja: `土地は州、運営は非営利団体`, en: `State land, nonprofit operator` },
+        t: { ja: `州の運輸局が土地を所有し、非営利団体グリーンウェイ・コンサーバンシーが2009年から管理運営する。州との協定は2028年6月末までで、10年の更新を2回選べる`,
+             en: `The state transportation department owns the land, and the nonprofit Greenway Conservancy has run the park since 2009. Its agreement with the state runs to the end of June 2028, with two optional 10-year renewals` } },
+      { l: { ja: `財源を分散する`, en: `Many sources of money` },
+        t: { ja: `2025年の運営収入は約700万ドル。事業収入18%、周辺地権者の負担金17%、寄付15%、州の運輸局14%、基金からの繰り入れ12%など。運営費の約8割を民間の資金でまかなう`,
+             en: `Operating income in 2025 was about $7 million: 18% earned income, 17% assessments on neighboring owners, 15% donations, 14% from the state transportation department and 12% from its endowment, among others. About 80% of operating costs is met by private money` } },
+      { l: { ja: `地権者が負担金を払う`, en: `Neighbors pay an assessment` },
+        t: { ja: `2018年に周辺の地権者がビジネス改善地区（BID）をつくり、市が固定資産税と一緒に負担金を徴収して運営団体に渡す。2025年は約160万ドル。2022年には、地権者自身が5年の延長を決めた`,
+             en: `In 2018 neighboring owners formed a business improvement district; the City collects the assessment with the property tax and passes it to the Conservancy. It came to about $1.6 million in 2025, and in 2022 the owners themselves voted to extend it for five years` } },
+      { l: { ja: `費用の重さ`, en: `What it costs` },
+        t: { ja: `運営費は年約770万ドル（約12億円）で、1ヘクタール当たり約1億8,000万円。年400件を超える無料の催しも、この予算から生まれる`,
+             en: `Running the park costs about $7.7 million a year, roughly $450,000 an acre, and that budget also pays for more than 400 free events a year` } }
+    ] },
+    { note: { ja: `円は1ドル159円で換算`, en: `` } }
+  ] },
+  { k: 'shina', themes: [3, 6], body: [
+    { p: { ja: `品川にも、品川セントラルガーデンのような緑の軸がある。グリーンウェイの平均の幅は30メートル弱で、セントラルガーデンの約45メートルより狭い。それでも人が集まり続けるのは、安定した財源を持つ運営者がいて、手入れと催しが途切れないからだ`,
+           en: `Shinagawa has green corridors of its own, such as the Shinagawa Central Garden. The Greenway averages a little under 100 feet wide, narrower than the Central Garden's roughly 150 feet. People keep coming because a well-funded operator keeps the care and the events going.` } },
+    { b: [
+      { l: { ja: `運営者と財源を先に決める`, en: `Settle the operator and the money first` },
+        t: { ja: `公園の質は、完成後の運営で決まる。誰が運営し、どこからお金を出すかを、計画の段階で決めたい`,
+             en: `A park's quality is decided by how it is run after it opens. Who runs it, and who pays, should be settled while it is being planned` } },
+      { l: { ja: `負担金には根拠が要る`, en: `An assessment needs a case` },
+        t: { ja: `地権者の負担金は、公園が周りの建物の価値を支えるという前提で成り立つ。品川で同じ仕組みを使うなら、価値の向上を数字で示す必要がある`,
+             en: `An assessment on owners rests on the park supporting the value of their buildings. To use the same tool in Shinagawa, that gain in value has to be shown in numbers` } },
+      { l: { ja: `1階を公園に開く`, en: `Open the ground floors to the park` },
+        t: { ja: `公園に面した1階が、店や入口で開いているかどうかで、公園のにぎわいが変わる`,
+             en: `Whether the ground floors facing a park open onto it with shops and doors changes how lively the park is` } },
+      { l: { ja: `冬と夜の理由をつくる`, en: `Give people reasons in winter and at night` },
+        t: { ja: `12月や夜にも人が来る理由を、催し、照明、飲食で用意する`,
+             en: `Use events, lighting and food to bring people in December and after dark` } }
+    ] }
+  ] }
+];
+STORY['gsd'] = [
+  { k: 'place', body: [
+    { p: { ja: `12月10日は、ハーバード大学デザイン大学院（GSD）の校舎、ガンド・ホールで一日を過ごす。品川浦をテーマにした秋学期スタジオの最終講評で、学生が学期の成果を発表し、招かれた講評者と議論する。三輪社長は講評者として参加される。9時から17時の予定で、会場はGSDの日程表によれば124号室。GSDの選択制スタジオの最終講評は12月8日から10日の3日間で、品川浦のスタジオ（科目番号STU 1306）は最終日にあたる`,
+           en: `December 10 is spent at Gund Hall, home of the Harvard Graduate School of Design (GSD), for the final review of the fall studio on Shinagawa-ura: the students present a semester's work and discuss it with invited critics. President Miwa takes part as a critic. It is planned for 9 AM to 5 PM, in Room 124 according to GSD's schedule. GSD's final reviews for its option studios run from December 8 to 10, and the Shinagawa-ura studio (course STU 1306) falls on the last day.` } },
+    { p: { ja: `GSDは1936年に、建築、ランドスケープ、都市計画の3分野をまとめて発足した。ランドスケープ・アーキテクチャー学科（1900年創設）は、この分野で世界初の学科だ。ガンド・ホール（1972年）は、卒業生の建築家John Andrewsが設計したコンクリートとガラスの校舎で、中には「トレイ」と呼ばれる階段状に重なる5層の大きな製図室がある。全学科の学生が、一つの屋根の下で制作する。2024年にガラスの外壁を更新して省エネ性能を高め、2025年には近代建築の保存に関する賞を受けた`,
+           en: `GSD was formed in 1936 by bringing architecture, landscape architecture and planning together; its landscape architecture department, founded in 1900, was the first in the world. Gund Hall (1972), a concrete and glass building by the alumnus John Andrews, holds the trays: five stepped levels of open studio where students of every department work under one roof. Its glass walls were renewed in 2024 for energy performance, and in 2025 it won an award for the preservation of modern architecture.` } },
+    { p: { ja: `クインシー通りを挟んだ向かいには、南北戦争で北軍として戦死した、ハーバード大学ゆかりの136人を追悼するメモリアル・ホール（1878年）が立つ。教会のように見えるが、教会だったことは一度もない。同じ通りには、ル・コルビュジエが北米で唯一設計した建物カーペンター・センター（1963年）と、レンゾ・ピアノの設計で2014年に改修されたハーバード美術館も並ぶ`,
+           en: `Across Quincy Street stands Memorial Hall (1878), which honors 136 Harvard men who died for the Union in the Civil War; it looks like a church but never was one. The same street holds the Carpenter Center (1963), Le Corbusier's only building in North America, and the Harvard Art Museums, renovated to Renzo Piano's design in 2014.` } },
+    { photo: 'memorial-hall' },
+    { p: { ja: `講評の後は、同じクインシー通りのハーバード・ファカルティ・クラブ（20 Quincy Street）で、夕食を兼ねた討議を行う。ガンド・ホールから約350メートル、徒歩約5分。1931年に今の場所で開業した教職員のためのクラブで、2009年からは学生も使える。クラブの案内では、ビジネスにふさわしい服装を推奨している`,
+           en: `After the review, the dinner discussion is at the Harvard Faculty Club, 20 Quincy Street, about 350 meters and a five-minute walk from Gund Hall. Opened on this site in 1931 as a club for the faculty, it has also been open to students since 2009. The club asks for business attire.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `トレイ`, en: `The trays` },
+        t: { ja: `階段状に重なる製図室。学科の違う学生が、互いの作業を見ながら制作する様子`,
+             en: `The stepped studios, where students of different departments work in sight of each other` } },
+      { l: { ja: `メモリアル・ホール`, en: `Memorial Hall` },
+        t: { ja: `ガンド・ホールの真向かい。中には約1,000席のサンダース・シアターと、1年生の食堂がある`,
+             en: `Directly opposite, holding the 1,000-seat Sanders Theatre and the first-year dining hall` } },
+      { l: { ja: `カーペンター・センター`, en: `The Carpenter Center` },
+        t: { ja: `ル・コルビュジエが北米で唯一設計した建物。講評の合間に、外から見られる`,
+             en: `Le Corbusier's only North American building, visible from the street during a break` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `ガンド・ホールは、建物の使い方そのものが教育の方針になっている。学科ごとに部屋を分けず、全員が一つの大きな空間で働くことで、分野を越えた交流を生む。築50年を超えた今も、建て替えではなく外壁の更新で性能を高め、使い続けている`,
+           en: `At Gund Hall, the way the building is used is itself the teaching method. Instead of a room per department, everyone works in one great space, which brings the disciplines together. More than 50 years on, it was upgraded by renewing its glass walls rather than replaced, and it stays in use.` } },
+    { b: [
+      { l: { ja: `一つの屋根の下に集める`, en: `Everyone under one roof` },
+        t: { ja: `仕切りのない段状の大空間が、互いの仕事が見える環境をつくる。オフィスや研究施設の計画にも通じる考え方`,
+             en: `One open, stepped space lets everyone see each other's work, an idea that carries over to offices and labs` } },
+      { l: { ja: `近代建築を直して使う`, en: `Fix modern buildings and keep them` },
+        t: { ja: `1972年のコンクリートとガラスの建物を、2024年に外壁の更新で省エネ化した。古い建物の価値は、改修の手間を惜しまないことで保たれる`,
+             en: `A 1972 concrete and glass building was made energy-efficient in 2024 by renewing its walls. The value of an older building is kept by investing in its upkeep` } },
+      { l: { ja: `建物から街を考えるスタジオ`, en: `A studio that works from buildings to the city` },
+        t: { ja: `このスタジオは、全体計画を先に定めるのではなく、個々の建築の提案を通して街の将来像を探る考え方をとる。一つの建物から街の変化を描く方法`,
+             en: `The studio does not start from a master plan; it explores the future of the area through individual architectural proposals, drawing the city from one building at a time` } }
+    ] }
+  ] },
+  { k: 'shina', body: [
+    { p: { ja: `この日は、品川浦をテーマに一学期をかけた学生の提案と、教員の講評を、直接聞ける機会だ。スタジオはElizabeth Bowie Christoforetti先生が指導し、学生は10月5日の週に東京を訪れた。GSDは、品川浦地区の開発を担う貴社との協働として、このスタジオを紹介している`,
+           en: `This day is a chance to hear, first-hand, a semester of student proposals on Shinagawa-ura and the faculty's comments on them. The studio is taught by Elizabeth Bowie Christoforetti, and the students visited Tokyo in the week of October 5. GSD presents the studio as a collaboration with your company, the developer of the Shinagawa-ura district.` } },
+    { b: [
+      { l: { ja: `テーマで整理して聞く`, en: `Sort what you hear by theme` },
+        t: { ja: `各提案が、品川の7つのテーマのどれに当たるかを意識しながら聞くと、持ち帰る内容を整理しやすい`,
+             en: `Listening for which of Shinagawa's seven themes each proposal addresses makes the takeaways easier to sort` } },
+      { l: { ja: `誰のための場所か`, en: `Who each place is for` },
+        t: { ja: `各提案が、誰のための場所を、どのような仕組みで実現しようとしているか`,
+             en: `For whom each proposal makes a place, and by what means it would come about` } },
+      { l: { ja: `住まいの提案`, en: `The housing ideas` },
+        t: { ja: `住まいの提案に、手頃な住宅や、世代の違う人が暮らす仕組みがどう組み込まれているか`,
+             en: `How the housing proposals build in affordable homes and room for different generations` } },
+      { l: { ja: `夕食の討議につなげる`, en: `Carry it into the dinner` },
+        t: { ja: `講評で気になった点は、夕食の討議で教員と掘り下げられる`,
+             en: `Points that stand out in the review can be taken further with the faculty over dinner` } }
+    ] }
+  ] }
+];
+STORY['harvard'] = [
+  { k: 'place', body: [
+    { p: { ja: `ハーバード大学は1636年創立の、米国で最も古い大学だ。学部のハーバード・カレッジと12の大学院からなり、ケンブリッジ側には、大学の始まりであるハーバード・ヤードと、学部生が暮らす寮が集まる。午後は、ハーバード・ビジネス・スクール出身の井口がご一緒に歩きながら、約300年前の建物から現代の校舎、学生寮までを回る。車はサイエンス・センターの前に着き、16時前に大学のシャトルバスでビジネス・スクールへ向かう`,
+           en: `Founded in 1636, Harvard is the oldest university in the United States. It is made up of Harvard College, for undergraduates, and 12 graduate and professional schools; the Cambridge side holds Harvard Yard, where the university began, and the houses where undergraduates live. In the afternoon, Nobu Iguchi, a Harvard Business School graduate, walks the campus with the group, from 300-year-old halls to modern buildings and student houses. The car stops at the Science Center, and before 4:00 PM Harvard's shuttle bus takes the group to the Business School.` } },
+    { sub: { ja: `サイエンス・センターと音楽ホール`, en: `The Science Center and the concert halls` } },
+    { p: { ja: `最初に見るサイエンス・センター（1973年）は、ポラロイド・カメラの発明者エドウィン・ランドの1,250万ドルの寄付で建った。設計は、当時GSDの学部長だったジョゼップ・ルイ・セルト。段々に後退する形は、カメラの蛇腹にたとえられる。前の広場には、大きな石を並べたタナー噴水（1984年）があり、キッチンカーやマーケット、コンサートでにぎわう`,
+           en: `First comes the Science Center (1973), paid for by a $12.5 million gift from Edwin Land, inventor of the Polaroid camera, and designed by Josep Lluís Sert, then dean of GSD. Its stepped shape is likened to a camera's bellows. The plaza in front holds the Tanner Fountain (1984), a field of boulders, and fills with food trucks, markets and concerts.` } },
+    { photo: 'science-center' },
+    { p: { ja: `隣のメモリアル・ホールの中には、約1,000席のサンダース・シアターがあり、チャーチル、キング牧師、ゴルバチョフもこの舞台で講演した。サイエンス・センターのすぐ裏の音楽棟には、約400席のペイン・ホール（1914年）。音響には、シンフォニー・ホール（1900年）を手がけたウォーレス・セービンが関わった`,
+           en: `Next door, Memorial Hall holds Sanders Theatre, with about 1,000 seats, where Winston Churchill, Martin Luther King Jr. and Mikhail Gorbachev all spoke. Directly behind the Science Center, the Music Building holds Paine Hall (1914), with about 400 seats; Wallace Sabine, who worked on Symphony Hall (1900), shaped its sound.` } },
+    { sub: { ja: `ロー・スクール`, en: `The Law School` } },
+    { p: { ja: `北へ少し歩くとロー・スクール。1817年創立で、今も続く法科大学院として米国で最も古く、大学の法律図書館として世界最大の図書館を持つ。卒業生から米国の最高裁判事が16人出ており、今の9人のうち4人も卒業生。オバマ元大統領もここで学んだ`,
+           en: `A short walk north is the Law School. Founded in 1817, it is the oldest law school in continuous operation in the United States and has the world's largest academic law library. Sixteen of its graduates have sat on the US Supreme Court, four of today's nine among them, and President Obama studied here.` } },
+    { photo: 'law-school' },
+    { sub: { ja: `ハーバード・ヤード`, en: `Harvard Yard` } },
+    { p: { ja: `れんがの塀と門に囲まれたハーバード・ヤードは、大学で最も古い区域だ。正門のジョンストン門（1889年）の脇には、大学に残る最古の建物マサチューセッツ・ホール（1720年）が立ち、今も学長室と1年生の寮が入る。ジョン・ハーバード像（1884年）は「3つのうその像」と呼ばれる。台座には「創立者、1638年」とあるが、彼は寄贈者で、創立は1636年、顔も本人ではない。幸運を願って触れる人が多いため、左足のつま先だけが金色に光る`,
+           en: `Ringed by brick walls and gates, Harvard Yard is the oldest part of the university. Beside Johnston Gate, the main gate (1889), stands Massachusetts Hall (1720), Harvard's oldest building, which still holds the president's office and first-year rooms. The John Harvard statue (1884) is known as the statue of three lies: the base reads "Founder, 1638", but he was a donor, the college was founded in 1636, and the face is not his. So many visitors touch the left toe for luck that it shines gold.` } },
+    { p: { ja: `ヤードの奥では、ワイドナー図書館（1915年）と白い尖塔のメモリアル教会（1932年）が向かい合う。図書館は、タイタニック号で亡くなった卒業生ハリー・ワイドナーを記念して、母が寄贈したもの。二つの建物の間の広場で、毎年卒業式が開かれる`,
+           en: `Deeper in the Yard, Widener Library (1915) faces the white steeple of the Memorial Church (1932). Eleanor Widener gave the library in memory of her son Harry, a graduate who died on the Titanic. Commencement is held every year in the space between the two.` } },
+    { photo: 'widener' },
+    { sub: { ja: `学生寮（ハウス）`, en: `The student houses` } },
+    { p: { ja: `学部生の寮（ハウス）は、1930年にローウェル学長が、オックスフォード大学とケンブリッジ大学に倣って始めた制度だ。資金を出したのは、ライバル校イェール大学の卒業生エドワード・ハークネス。母校で計画が進まず、ハーバードに寄付した。1年生はヤードの周りの寮で暮らし、「ハウジング・デー」に、2年生から卒業まで住むハウスを知らされる。12あるハウスのうち9つは、ハーバード・スクエアとチャールズ川の間に並び、塔やドームが並ぶ姿は、川の対岸からよく見える`,
+           en: `The house system was begun in 1930 by President A. Lawrence Lowell, modeled on the colleges of Oxford and Cambridge. The money came from Edward Harkness, a graduate of rival Yale, after his plan stalled at his own college. First-year students live in and around the Yard and learn on Housing Day which house will be theirs from sophomore year to graduation. Nine of the twelve houses line the land between Harvard Square and the Charles River, and their towers and domes show best from across the river.` } },
+    { p: { ja: `ローウェル・ハウス（1930年）の青い屋根の鐘楼は、この辺りの目印。かつてはモスクワの修道院から渡った鐘18個が下がっていたが、2008年に修道院へ返され、今はその複製が鳴る`,
+           en: `The blue-capped bell tower of Lowell House (1930) is the landmark here. It once held 18 bells from a Moscow monastery; they went home in 2008, and copies ring now.` } },
+    { photo: 'lowell-house' },
+    { photo: 'weeks-bridge' }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `段々に下がる高さ`, en: `The stepping heights` },
+        t: { ja: `サイエンス・センターが、メモリアル・ホールの側で低くなっていく様子`,
+             en: `How the Science Center drops in height toward Memorial Hall` } },
+      { l: { ja: `広場で座る人`, en: `Who sits on the plaza` },
+        t: { ja: `12月の広場で、人が座っている場所と、その数`,
+             en: `Where people sit on a December day, and how many` } },
+      { l: { ja: `塀と門の内と外`, en: `Inside and outside the walls` },
+        t: { ja: `ヤードに入った途端に、通りの騒がしさが消える。塀と門がつくる落ち着き`,
+             en: `The street noise fades once inside the Yard: what walls and gates do` } },
+      { l: { ja: `金色のつま先`, en: `The golden toe` },
+        t: { ja: `ジョン・ハーバード像の左足。触れるかどうかはお好みで`,
+             en: `The left shoe of the John Harvard statue. Touch it or not, as you like` } },
+      { l: { ja: `寮の中庭と通り`, en: `House courtyards and the street` },
+        t: { ja: `ハウスの中庭が、外の通りとどうつながっているか。閉じているか、開いているか`,
+             en: `How the house courtyards meet the street: closed off, or open` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `ハーバードは、約390年にわたって同じ土地を持ち続け、建て替えより使い続けることで価値を守ってきた、長期の不動産の持ち主でもある。キャンパスを歩くと、その運営の考え方が建物に表れている`,
+           en: `Harvard is also a long-term property owner: it has held the same land for nearly 390 years and protected its value by keeping buildings in use rather than replacing them. Walking the campus, you can read that approach in the buildings.` } },
+    { b: [
+      { l: { ja: `新しい大きな建物を、なじませる`, en: `Fitting a large new building in` },
+        t: { ja: `1973年のサイエンス・センターは、隣の歴史ある建物の側で段々に高さを下げ、前に広場と噴水を置いて通る人を迎える。大きさを隠すのではなく、高さの配分と広場で周りに合わせた`,
+             en: `The 1973 Science Center steps down beside its historic neighbors and greets passersby with a plaza and a fountain. It does not hide its size; it fits in through how it distributes height and through the plaza` } },
+      { l: { ja: `古い建物は、使って守る`, en: `Keep old buildings by using them` },
+        t: { ja: `1720年のマサチューセッツ・ホールは、記念物ではなく、今も学長室と1年生の寮。使い続けることで、手入れの理由と費用が生まれる`,
+             en: `Massachusetts Hall, from 1720, is not a monument but the president's office and first-year rooms. Daily use gives a reason, and a budget, to keep it in repair` } },
+      { l: { ja: `寄付が建物をつくる`, en: `Gifts build the buildings` },
+        t: { ja: `サイエンス・センターはランドの寄付、ワイドナー図書館は母の寄付、ハウス制度はハークネスの約1,300万ドル（1929年）。寄付者の名前と物語が、建物の価値の一部になっている`,
+             en: `The Science Center came from Land's gift, Widener Library from a mother's, and the house system from Harkness's roughly $13 million (1929). The donors' names and stories become part of each building's value` } },
+      { l: { ja: `住まいを、交わる場として設計する`, en: `Housing designed for people to mix` },
+        t: { ja: `ハウス制度は、家の豊かさや出身の違う学生が、同じ寮で暮らし、食事をともにすることをねらった。新築3棟と、既存の寮を改めた4棟から始まった`,
+             en: `The house system aimed to have students of different means and backgrounds live and eat together. It began with three new houses and four made from existing halls` } },
+      { l: { ja: `改修で使い続ける`, en: `Renew, then keep going` },
+        t: { ja: `ローウェル・ハウスは1930年の完成から約90年後、2017年夏から約2年かけて改修し、2019年に再開した。今は学生414人が暮らす`,
+             en: `Some 90 years after it was finished, Lowell House closed in summer 2017 for about two years of renewal and reopened in 2019. It now houses 414 students` } }
+    ] }
+  ] },
+  { k: 'shina', themes: [2, 4], body: [
+    { p: { ja: `品川で新しい大型の建物を、今ある街並みにどうなじませるか。住まいを、ただの住戸の集まりではなく、人がつながる場にできるか。ハーバードのキャンパスは、この二つに具体的な答えを示している`,
+           en: `How can large new buildings in Shinagawa fit the streets already there? And can housing be a place where people connect, not just a stack of units? Harvard's campus gives concrete answers to both.` } },
+    { b: [
+      { l: { ja: `高さの配分で周りに合わせる`, en: `Match the neighbors through height` },
+        t: { ja: `古い建物や低い街並みに接する側で高さを下げ、足元に広場を開く。旧東海道や品川浦に接する計画で使える考え方`,
+             en: `Step down where a building meets older or lower streets, and open a plaza at its foot: an approach for projects that border the old Tokaido or Shinagawa-ura` } },
+      { l: { ja: `古い建物に日常の用途を入れる`, en: `Give old buildings daily uses` },
+        t: { ja: `残す建物には、展示ではなく、事務所や住まいなど毎日使う用途を入れる。使われる建物は、手入れされ続ける`,
+             en: `Put offices or homes, not exhibits, into the buildings that stay. A building in daily use keeps getting looked after` } },
+      { l: { ja: `食堂と中庭で、住む人をつなぐ`, en: `Dining rooms and courtyards connect residents` },
+        t: { ja: `ハウスは、共用の食堂と中庭を中心に住まいを組み立てる。所得や世代の違う人が住む品川の住宅でも、共用の場の設計がつながりを生む`,
+             en: `The houses are built around shared dining halls and courtyards. In Shinagawa housing for people of different incomes and ages, the design of shared space is what creates ties` } },
+      { l: { ja: `囲う場所と開く場所を分ける`, en: `Decide what is enclosed and what is open` },
+        t: { ja: `塀で囲まれたヤードの落ち着きと、誰でも入れる広場のにぎわい。住まいの中庭と街に開く広場を、意図して分けて設計する`,
+             en: `The calm of the walled Yard and the bustle of the open plaza. Design residents' courtyards and public plazas as deliberately different places` } }
+    ] }
+  ] }
+];
+STORY['markets'] = [
+  { k: 'place', body: [
+    { p: { ja: `昼食の前に立ち寄るのは、ボストン観光の定番の一角だ。中央に立つクインシー・マーケットは、1826年開業の市場の建物。花こう岩造りのギリシャ神殿風の建物で、長さは約163メートルある。両側には、ほぼ同じ長さのノース・マーケットとサウス・マーケットが並ぶ。完成した当時は、ここが港の水際だった`,
+           en: `Before lunch, the group stops at one of Boston's classic sights. In the middle stands Quincy Market, a market hall opened in 1826: granite, built like a Greek temple and about 535 feet long, flanked by the North and South Markets of almost the same length. When it was finished, this was the edge of the harbor.` } },
+    { p: { ja: `隣のファニエル・ホール（1742年完成）は、独立の前に市民が集会を開いた建物で、「自由のゆりかご」と呼ばれる。屋根の上の金色のバッタの風見は、ボストンで最も有名な風見とされる。歩道に埋め込まれた赤いれんがの線は「フリーダム・トレイル」。独立に関わる史跡16か所を結ぶ約4キロの散策路で、ファニエル・ホールもその一つだ`,
+           en: `Next door, Faneuil Hall (1742) is where townspeople met before independence, which earned it the name Cradle of Liberty. The golden grasshopper weathervane on its roof is said to be the most famous weathervane in Boston. The red brick line in the sidewalk is the Freedom Trail, a 2.5-mile walk that links 16 sites of the Revolution, Faneuil Hall among them.` } },
+    { photo: 'faneuil-hall' },
+    { p: { ja: `クインシー・マーケットの名は、建設を進めた市長ジョサイア・クインシーから。増税も借り入れもせずに建てたと伝わる。老朽化して取り壊しも検討された建物は、1976年8月26日、開業からちょうど150年の日に、飲食と物販の施設として生まれ変わった。長い通路には軽食の店が並び、クラム・チャウダーやロブスター・ロールなど、地元の魚介料理を手軽に味わえる`,
+           en: `Quincy Market is named for Mayor Josiah Quincy, who is said to have built it without raising taxes or borrowing. Run down and once considered for demolition, it reopened as a place to eat and shop on August 26, 1976, exactly 150 years after it first opened. Its long hall is lined with food stalls, the easy place to try clam chowder or a lobster roll.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `金色のバッタの風見`, en: `The golden grasshopper` },
+        t: { ja: `ファニエル・ホールの屋根の上。見上げればすぐに見つかる`,
+             en: `On the roof of Faneuil Hall, easy to spot from the square` } },
+      { l: { ja: `赤いれんがの線`, en: `The red brick line` },
+        t: { ja: `歩道に続くフリーダム・トレイル。ここから独立の史跡をたどれる`,
+             en: `The Freedom Trail in the sidewalk, leading to the other sites of the Revolution` } },
+      { l: { ja: `店の顔ぶれ`, en: `Who the shops are` },
+        t: { ja: `全国チェーンの店と、地元の独立した店の割合`,
+             en: `How many are national chains and how many are local independents` } },
+      { l: { ja: `客の顔ぶれ`, en: `Who the customers are` },
+        t: { ja: `観光客だけでなく、近くのオフィスで働く人がここで食事をしているか`,
+             en: `Whether people from nearby offices eat here, or only visitors` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `クインシー・マーケットは、古い建物に新しい店を入れて人を集める「フェスティバル・マーケットプレイス」の、全米で最初期の成功例だ。開発事業者Rouseと設計者Benjamin Thompsonによる再生は、その後の都心の商業施設の手本になった。ただ、50年後の今、同じ仕組みが弱点として表れている`,
+           en: `Quincy Market is one of the first successes of the festival marketplace: old buildings filled with new shops to draw crowds. The renewal by the developer Rouse and the architect Benjamin Thompson became a model for downtown retail across the country. Fifty years on, the same arrangement shows its weak spots.` } },
+    { b: [
+      { l: { ja: `長い借地で、市の発言力が弱い`, en: `A long lease leaves the City little say` },
+        t: { ja: `土地は市の所有だが、1975年に結んだ99年の賃貸借契約は2074年まで続く。賃料は年10ドルで、ほかに税に代わる支払いがある。店の構成や修繕について、市が口を出す余地は小さい`,
+             en: `The City owns the land, but the 99-year lease signed in 1975 runs to 2074, at $10 a year plus a payment in lieu of taxes. The City has little say over the tenant mix or repairs` } },
+      { l: { ja: `借り手が入れ替わる`, en: `The leaseholder keeps changing` },
+        t: { ja: `借地権はRouseからGeneral Growthへ、2011年にAshkenazy（約1億4,000万ドル）へ、2024年1月にJ. Safra Groupへと渡った`,
+             en: `The lease passed from Rouse to General Growth, to Ashkenazy in 2011 (about $140 million) and to the J. Safra Group in January 2024` } },
+      { l: { ja: `修繕が追いつかない`, en: `Repairs have fallen behind` },
+        t: { ja: `市の調査は2024年、約4,500万ドル（約72億円）の修繕が必要と指摘した`,
+             en: `A City study in 2024 found about $45 million of repairs needed` } },
+      { l: { ja: `市の巻き返し`, en: `The City pushes back` },
+        t: { ja: `市は2024年、契約を2123年まで延ばす代わりに、5年ごとに店舗構成の方針を出させ、市が承認する案を示した。2026年3月には、市長が外部の専門家を集めて将来像を議論した`,
+             en: `In 2024 the City offered to extend the lease to 2123 in return for a tenant-mix plan every five years, subject to its approval. In March 2026 the mayor brought in outside experts to discuss the market's future` } },
+      { l: { ja: `地元の客が離れた`, en: `Locals have drifted away` },
+        t: { ja: `市の計画責任者は、この市場がボストン市民にとっての魅力を失ったと述べている`,
+             en: `The City's chief planner has said the market has lost its appeal for Bostonians` } }
+    ] },
+    { note: { ja: `円は1ドル159円で換算`, en: `` } }
+  ] },
+  { k: 'shina', themes: [2], body: [
+    { p: { ja: `旧東海道の品川宿のように、古い通りに新しい店を呼び込む計画は、最初の10年で成功しても、その後の50年で形を失うことがある。分かれ目は、出店者を選ぶ権限を誰が持ち続けるかだ`,
+           en: `A plan to bring new shops into an old street, such as the old Tokaido post town in Shinagawa, can succeed for ten years and lose its shape over the next fifty. What decides it is who keeps the right to choose the tenants.` } },
+    { b: [
+      { l: { ja: `出店者を選ぶ権限を手放さない`, en: `Keep the right to choose tenants` },
+        t: { ja: `土地を長く貸す場合も、店の構成を定期的に見直し、承認する権利を契約に残す`,
+             en: `Even under a long lease, write in the right to review and approve the tenant mix at set intervals` } },
+      { l: { ja: `修繕の責任を決めておく`, en: `Assign repairs at the start` },
+        t: { ja: `古い建物ほど修繕費がかさむ。誰が、いつ、どこまで負担するかを最初に決める`,
+             en: `Old buildings cost more to keep up. Decide up front who pays for what, and when` } },
+      { l: { ja: `地元の客を基準にする`, en: `Judge by local customers` },
+        t: { ja: `観光客だけを狙う店の構成は、やがて地元の人を遠ざける。近くで働く人や住む人が日常に使うかどうかを、店選びの基準にする`,
+             en: `A mix aimed only at visitors drives locals away over time. Choose shops by whether people who work and live nearby use them every day` } },
+      { l: { ja: `見直せる契約にする`, en: `Leases that can be revisited` },
+        t: { ja: `99年の固定の契約より、一定の期間ごとに条件を見直せる形のほうが、通りの質を保ちやすい`,
+             en: `Terms that can be revisited at set intervals keep a street's quality better than a fixed 99-year deal` } }
+    ] }
+  ] }
+];
+STORY['post-office-square'] = [
+  { k: 'place', body: [
+    { p: { ja: `昼食会場へ向かう途中、金融街の真ん中で約5分だけ立ち止まる。高層ビルに囲まれた約0.7ヘクタールの芝生の公園で、正式名はノーマン・B・レベンサール公園。公園の向かいには、1933年に郵便局と裁判所として建てられた、アール・デコ様式の建物が立つ`,
+           en: `On the way to lunch, the group pauses for about five minutes in the middle of the Financial District. Surrounded by towers is a lawn of about 1.7 acres, officially Norman B. Leventhal Park. Across the street stands the Art Deco post office and courthouse of 1933.` } },
+    { p: { ja: `1954年から、ここには地上の大きな立体駐車場が建っていた。近くの企業が集まってその駐車場を取り壊し、地下7層、約1,400台の駐車場をつくり、その屋根の上に公園を載せた。駐車場は1990年、公園は1992年に開業した。芝生とベンチは誰でも自由に使え、日々の手入れは地下の駐車場の係員が担っている`,
+           en: `From 1954 a large above-ground parking garage stood here. Local businesses came together to tear it down, built a seven-level garage for about 1,400 cars underground, and laid the park on its roof. The garage opened in 1990 and the park in 1992. The lawn and benches are open to all, and the garage staff look after the park every day.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `駐車場の出入口`, en: `The garage entrances` },
+        t: { ja: `1,400台の駐車場の出入口を、公園の縁でどう目立たなくしているか`,
+             en: `How the entrances for 1,400 cars are kept out of sight at the park's edges` } },
+      { l: { ja: `公園の縁`, en: `The edges` },
+        t: { ja: `どの方向からも、人が自然に入ってこられるつくりになっているか`,
+             en: `Whether people can drift in naturally from every side` } },
+      { l: { ja: `アール・デコの郵便局`, en: `The Art Deco post office` },
+        t: { ja: `公園の向かいに立つ、1933年の郵便局と裁判所の建物`,
+             en: `The 1933 post office and courthouse across the street` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `この公園は、公園の費用をその下の駐車場が払う仕組みでできている。ボストンで初めて民間の資金で整備された公園とされ、2014年には米国造園家協会のランドマーク賞を受けた`,
+           en: `This park is paid for by the garage beneath it. It is said to be the first park in Boston built with private money, and in 2014 it won the American Society of Landscape Architects' Landmark Award.` } },
+    { b: [
+      { l: { ja: `近隣企業が土地を取得`, en: `Neighbors bought the site` },
+        t: { ja: `近隣の企業でつくる非営利の団体Friends of Post Office Squareが、1987年に古い駐車場の借地権を600万ドルで買い取り、市に100万ドルを払って土地を取得した`,
+             en: `In 1987 Friends of Post Office Square, a nonprofit formed by nearby businesses, bought out the old garage's lease for $6 million and paid the City $1 million for the land` } },
+      { l: { ja: `公的資金なしで約8,000万ドル`, en: `About $80 million, no public money` },
+        t: { ja: `取得と開発の費用は約8,000万ドル。銀行借入5,000万ドルと、近隣企業が買った優先株2,925万ドルでまかなった`,
+             en: `Acquisition and construction cost about $80 million: a $50 million bank loan and $29.25 million in preferred shares bought by local companies` } },
+      { l: { ja: `駐車場の収入で返す`, en: `Parking fees repay it` },
+        t: { ja: `駐車場の料金収入で、建設費の返済と公園の維持費をまかなう。市には税として年約100万ドルを払い、運営の余剰は市の一般会計と公園の基金に回る`,
+             en: `Parking fees repay the construction cost and pay for the park's upkeep. The garage pays the City about $1 million a year in taxes, and operating surpluses go to the City's general fund and a park endowment` } },
+      { l: { ja: `40年後に市へ返す`, en: `Back to the City after 40 years` },
+        t: { ja: `返済を終える40年後に、公園と駐車場は市に返還される`,
+             en: `After 40 years, once the debt is repaid, the park and the garage return to the City` } }
+    ] }
+  ] },
+  { k: 'shina', themes: [6, 3], body: [
+    { p: { ja: `小さな公園でも、運営の財源が建物の中に組み込まれていれば、公的資金に頼らずに質を保てる。駐車場は一例で、収入を生む施設と公共の空間を一体でつくる発想が要点だ`,
+           en: `Even a small park can keep its quality without public money if the money to run it is built into the structure beneath it. The garage is one example; the point is to build an income-earning facility and the public space as one.` } },
+    { b: [
+      { l: { ja: `収入を生む施設と組み合わせる`, en: `Pair the park with an earner` },
+        t: { ja: `駐車場、店、催しの施設など、公園の下や縁に収入を生む用途を組み込み、その収入で維持費を払う`,
+             en: `Put an income-earning use under or along the park, such as parking, shops or an event space, and let it pay for upkeep` } },
+      { l: { ja: `周りの企業が資金を出す`, en: `Make the neighbors investors` },
+        t: { ja: `公園の恩恵を受ける近隣の企業が、優先株の購入などで資金を出す。大きな事業所が集まる品川の地区でも使える形`,
+             en: `Ask the companies that benefit to invest. It suits a district of large employers like Shinagawa's` } },
+      { l: { ja: `地下と地上を一体で設計する`, en: `Design above and below together` },
+        t: { ja: `車の出入口や換気の設備を公園の景色の中に収める設計が、公園の居心地を決める`,
+             en: `How well the vehicle ramps and vents are fitted into the landscape decides how comfortable the park feels` } }
+    ] }
+  ] }
+];
+STORY['seaport'] = [
+  { k: 'place', body: [
+    { p: { ja: `フィッシュ・ピアから西へ、水辺の遊歩道「ハーバーウォーク」を約25分歩く。周りの高層ビルは、ほとんどがこの20年ほどで建ったものだ。2000年頃まで、ここは港と鉄道の跡地に駐車場が広がる場所だった`,
+           en: `From the Fish Pier, the group walks west along the Harborwalk, the waterfront path, for about 25 minutes. Almost every tower around was built in the last 20 years or so. Until about 2000, this was parking lots on old port and rail land.` } },
+    { p: { ja: `途中で目を引くのが、2006年完成のボストン現代美術館（ICA）。最上階が遊歩道の上に大きく張り出し、その下は港を眺める階段状の座席になっている。誰でも座れる広場で、ボストンで約100年ぶりに建てられた美術館でもある`,
+           en: `The building that stands out on the way is the Institute of Contemporary Art (ICA), finished in 2006. Its top floor cantilevers far out over the Harborwalk, and beneath it are tiered seats facing the harbor, open to anyone. It was the first new art museum built in Boston in about 100 years.` } },
+    { p: { ja: `今のシーポートには、製薬会社Vertexやコンサルティング会社BCGの本社が置かれ、Amazonなども拠点を構える。水際の遊歩道は、州法で一般への開放が義務づけられている`,
+           en: `Today the Seaport is home to the headquarters of Vertex, the drug maker, and BCG, the consulting firm, and Amazon has offices here too. State law requires the waterfront path to stay open to the public.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `ICAの張り出しと階段席`, en: `The ICA's overhang and seats` },
+        t: { ja: `美術館が遊歩道の上に張り出し、建物の一部を誰でも使える広場として開いている`,
+             en: `A museum that reaches out over the public path and gives part of itself back as a public space` } },
+      { l: { ja: `平日10時の通り`, en: `The street at 10 AM on a weekday` },
+        t: { ja: `歩いているのは、ここで働く人か、住む人か、観光客か`,
+             en: `Who is walking: people who work here, people who live here, or visitors` } },
+      { l: { ja: `ビルの足元の店`, en: `Shops at street level` },
+        t: { ja: `オフィスビルの1階に、どんな店や飲食店が入っているか`,
+             en: `What fills the ground floors of the office buildings` } },
+      { l: { ja: `水際の遊歩道`, en: `The water's edge` },
+        t: { ja: `建物と水の間に途切れずに続く遊歩道の幅と、その使われ方`,
+             en: `How wide the unbroken path between the buildings and the water is, and how it is used` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `シーポートは、公共投資が先、民間開発が後という順序の典型だ。港の浄化、高速道路の地下化と空港へ直結するトンネル、シルバーライン、2004年開業の会議展示場が先に整い、そこへ大きな区画のまま残っていた駐車場が開発用地として出てきた`,
+           en: `The Seaport is the textbook case of public investment first, private development second. The harbor cleanup, the highway tunnel and the new tunnel to the airport, the Silver Line and the convention center that opened in 2004 all came first; then the parking lots, still in large single parcels, came to market as development sites.` } },
+    { b: [
+      { l: { ja: `開発前の土地`, en: `What the land was before` },
+        t: { ja: `中核のシーポート・スクエアの用地は、2006年時点で駐車場3,600台分、雇用は6人、固定資産税は年約120万ドルだった（開発事業者の公表値）`,
+             en: `In 2006 the core Seaport Square site held 3,600 parking spaces, 6 jobs and about $1.2 million a year in property tax, by the developer's own count` } },
+      { l: { ja: `土地の値上がり`, en: `How land values rose` },
+        t: { ja: `2006年に約9.3ヘクタールが2億400万ドルで取引された。2015年には、残りの約5ヘクタールだけで3億5,900万ドル（約570億円）`,
+             en: `About 23 acres changed hands for $204 million in 2006. In 2015 the remaining 12.5 acres alone sold for $359 million` } },
+      { l: { ja: `完成ビルの評価`, en: `What finished buildings fetch` },
+        t: { ja: `17階建てのオフィスビル「101 Seaport」は、完成の約半年後の2016年に4億5,200万ドルで売却。1平方メートル当たり約176万円`,
+             en: `101 Seaport, a 17-story office building, sold in 2016, about six months after completion, for $452 million: about $1,030 per square foot` } },
+      { l: { ja: `足元をまとめて運営する`, en: `Running the ground floors as one` },
+        t: { ja: `2015年から開発を主導するWS Developmentは、全棟の店舗部分を所有して運営し、店の組み合わせを地区全体で決めている`,
+             en: `WS Development, which has led the project since 2015, owns and runs the shops in every building and chooses the mix across the whole district` } },
+      { l: { ja: `残る課題は海面上昇`, en: `Sea-level rise` },
+        t: { ja: `埋め立て地で標高が低く、浸水への備えが欠かせない`,
+             en: `The district is low-lying landfill, so flood protection is essential` } }
+    ] },
+    { note: { ja: `円は1ドル159円で換算`, en: `` } }
+  ] },
+  { k: 'shina', themes: [4, 5, 6, 7], body: [
+    { p: { ja: `シーポートの出発点は、品川と共通している。港湾と鉄道の用地、空港への近さ、まとまった大きな区画。ただしシーポートでは、オフィスの床が先に整い、人が滞在する理由は後から加えられた。品川は、その順序を最初から計画できる`,
+           en: `The Seaport started where Shinagawa starts: port and rail land, closeness to an airport and large parcels. But here the office floors came first and the reasons to stay came later. Shinagawa can plan that order from the start.` } },
+    { b: [
+      { l: { ja: `公共投資と時期を合わせる`, en: `Time it to public investment` },
+        t: { ja: `交通と水辺の整備が先にあったから、民間の開発が一気に進んだ。品川でも、どの公共投資と時期を合わせるかが鍵`,
+             en: `Private development took off because transit and the waterfront were improved first. For Shinagawa, the question is which public works to align with, and when` } },
+      { l: { ja: `1階を一つの考えで運営する`, en: `Run the ground floors as one` },
+        t: { ja: `建物ごとに店を貸すのではなく、地区全体で1階の店を選び、運営する仕組みを最初から組み込む`,
+             en: `Rather than leasing shops building by building, build in from day one a way to choose and run the ground floors across the whole district` } },
+      { l: { ja: `滞在する理由を先に用意する`, en: `Give people a reason to stay early` },
+        t: { ja: `水辺の広場、文化施設、飲食を、オフィスの完成を待たずに用意する`,
+             en: `Put waterfront plazas, culture and food in place without waiting for the offices to be finished` } },
+      { l: { ja: `浸水への備えを計画に入れる`, en: `Plan for floods` },
+        t: { ja: `水辺の低い土地では、地盤の高さや建物の設計に、最初から浸水対策を織り込む`,
+             en: `On low waterfront land, build flood protection into ground levels and building design from the start` } }
+    ] }
+  ] }
+];
+STORY['winthrop-center'] = [
+  { k: 'place', body: [
+    { p: { ja: `昼食は、ボストン都心で最も高いビルの中でとる。2023年6月に完成したウィンスロップ・センターは、高さ約210メートル、53階建て。下の20フロアがオフィスで、その上に分譲住宅317戸が載る。オフィス部分は、省エネ性能の厳しい国際基準「パッシブハウス」に沿って建てられ、この基準のオフィスビルとして世界最大とされる`,
+           en: `Lunch is inside the tallest building in downtown Boston. Winthrop Center, finished in June 2023, is 691 feet and 53 stories tall: offices on the lower 20 floors and 317 condominiums above. The office floors were built to Passive House, a strict international energy standard, making it what is said to be the largest Passive House office building in the world.` } },
+    { p: { ja: `1階には、フェデラル・ストリートとデボンシャー・ストリートを結ぶ屋内の通り抜け「The Connector」がある。誰でも通れる公共の空間で、軽食店の集まり「The Lineup」が並ぶ。メキシコ料理、地中海料理、ハンバーガーなど`,
+           en: `On the ground floor, The Connector is an indoor passage from Federal Street to Devonshire Street, open to everyone and lined with The Lineup, a set of casual eateries: Mexican, Mediterranean, burgers and more.` } },
+    { p: { ja: `昼食の会場Vermilionは、The Connectorの2階にある、ステーキを中心とするレストラン。ミシュランの星を持つ料理人ジョン・フレイザーが2024年6月に開いた。店名は、長さ約17メートルのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）から`,
+           en: `Vermilion, the lunch venue, is a steak-focused restaurant on the second floor of The Connector, opened in June 2024 by the Michelin-starred chef John Fraser. It is named for the red-orange of the Dale Chihuly glass sculpture above its 55-foot bar.` } }
+  ] },
+  { k: 'look', body: [
+    { b: [
+      { l: { ja: `The Connectorの通り抜け`, en: `The Connector at lunchtime` },
+        t: { ja: `昼どきに、ここを通り抜ける人と、座って食べる人`,
+             en: `Who walks through and who sits down to eat` } },
+      { l: { ja: `私的な空間と公共の空間の境目`, en: `Where public ends and private begins` },
+        t: { ja: `どこまでが誰でも入れる場所で、どこからが建物の利用者だけの場所か`,
+             en: `Which spaces anyone can enter, and which belong to the building's users` } },
+      { l: { ja: `バーの上のガラス彫刻`, en: `The sculpture over the bar` },
+        t: { ja: `店名の由来になった、朱色のChihulyの作品`,
+             en: `The red-orange Chihuly work that gave the restaurant its name` } },
+      { l: { ja: `フェデラル・ストリート側の入口`, en: `The Federal Street entrance` },
+        t: { ja: `13時30分の車の乗車場所。昼食の後、ここから車でハーバード大学へ向かう`,
+             en: `The pick-up point for the 1:30 PM car to Harvard after lunch` } }
+    ] }
+  ] },
+  { k: 'dev', body: [
+    { p: { ja: `ウィンスロップ・センターは、市が公有地を高く売り、その代金を街に戻した例でもある。敷地は、市が所有し、閉鎖されていた立体駐車場の跡地。市はこれをMillennium Partnersに約1億5,300万ドルで売った。引き渡し時に1億200万ドル、残りの約5,100万ドルは分譲住宅の販売に応じて受け取る`,
+           en: `Winthrop Center is also a case of a city selling public land at a high price and putting the money back into the city. The site was a shuttered city-owned parking garage, which the City sold to Millennium Partners for about $153 million: $102 million at closing and the remaining $51 million or so as the condominiums sell.` } },
+    { b: [
+      { l: { ja: `高さと引き換えの規制緩和`, en: `Height bought with a change in the law` },
+        t: { ja: `ビルの影がボストン・コモンなど歴史的な公園にかかるため、州の日影規制の適用除外が必要だった。市議会が10対3で承認し、2017年7月に州知事が署名した`,
+             en: `The tower casts shadows on Boston Common and other historic parks, so it needed an exemption from the state shadow law. The City Council approved it 10 to 3, and the governor signed it in July 2017` } },
+      { l: { ja: `売却代金の使い道`, en: `Where the money went` },
+        t: { ja: `市は売却代金を、ボストン・コモンとフランクリン公園の改修に各2,800万ドル、公営住宅の改修に計3,500万ドルなどと充てることを約束した`,
+             en: `The City pledged the proceeds to parks and housing, including $28 million each for Boston Common and Franklin Park and $35 million for public housing renovations` } },
+      { l: { ja: `公共の通り抜けを義務にする`, en: `A public passage by contract` },
+        t: { ja: `市との協定で、The Connectorは週7日、1日16時間以上開けておく義務がある。開発事業者は運営と催しに当初最大100万ドルを出し、分譲住宅の管理組合が年7万5,000ドルを払う`,
+             en: `Under its agreement with the City, The Connector must be open seven days a week for at least 16 hours a day. The developer put up to $1 million into running and programming it at the start, and the condominium association pays $75,000 a year` } },
+      { l: { ja: `義務は守らせて初めて機能する`, en: `Rules work only when enforced` },
+        t: { ja: `2024年4月、週末に閉めていたことについて、市の計画開発局が所有者に是正を求めた`,
+             en: `In April 2024 the City's planning agency ordered the owner to stop closing the passage on weekends` } },
+      { l: { ja: `事業の規模`, en: `The scale` },
+        t: { ja: `総事業費は約13億ドル（約2,070億円）、延べ床面積は約16万7,000平方メートルを超える`,
+             en: `The project cost about $1.3 billion and holds more than 1.8 million square feet` } }
+    ] },
+    { note: { ja: `円は1ドル159円で換算`, en: `` } }
+  ] },
+  { k: 'shina', themes: [3, 6], body: [
+    { p: { ja: `駅と街をつなぐ通路を民間の建物の中に設ける手法は、品川でも使われる。ウィンスロップ・センターは、その通路を誰のために、いつ開いておくかを、契約で決めた例だ`,
+           en: `Running a public route through a private building is a tool Shinagawa uses too. Winthrop Center shows a contract that fixes who the passage is for and when it must be open.` } },
+    { b: [
+      { l: { ja: `開放の時間と費用を文書にする`, en: `Put hours and costs in writing` },
+        t: { ja: `週何日、1日何時間開けるか、運営費を誰が負担するかを、協定に書いておく`,
+             en: `Write into the agreement how many days and hours it stays open, and who pays to run it` } },
+      { l: { ja: `守られているかを確かめる`, en: `Check that it is kept` },
+        t: { ja: `義務は、行政や地域が確かめて初めて守られる。報告と是正の手順も決めておく`,
+             en: `An obligation holds only if someone checks it. Set out how it is reported and corrected` } },
+      { l: { ja: `通路に立ち寄る理由を置く`, en: `Give the passage a reason to stop` },
+        t: { ja: `通り抜けに食の店を並べると、通るだけの場所が、立ち寄る場所になる`,
+             en: `Food stalls along a passage turn a shortcut into a place people stop` } },
+      { l: { ja: `公有地の価値を街に戻す`, en: `Return the value of public land` },
+        t: { ja: `公有地を売るなら、その代金を公園や住宅など、周りの公共の改善に回す仕組みを先に決める`,
+             en: `When public land is sold, decide first how the proceeds go back into parks, housing and other public improvements nearby` } }
+    ] }
+  ] }
+];
 
 /* A story page: four sections, each a heading followed by paragraphs, bullets, subheadings and photos */
 /* In Japanese, the last phrase of a paragraph or bullet stays on one line, so no line ends with one or two characters */
@@ -3188,6 +4094,7 @@ function storyHtml(id) {
     (sec.body || []).forEach(function (b) {
       if (b.p) h += '<p>' + keepTail(t(b.p)) + '</p>';
       else if (b.sub) h += '<h4 class="st-sub">' + t(b.sub) + '</h4>';
+      else if (b.note) { if (b.note[lang]) h += '<p class="st-note">' + t(b.note) + '</p>'; }
       else if (b.b) h += '<ul class="st-b">' + b.b.map(function (it) {
         return '<li><b>' + t(it.l) + (lang === 'ja' ? '：' : ':') + '</b>' + (lang === 'ja' ? '' : ' ') + keepTail(t(it.t)) + '</li>';
       }).join('') + '</ul>';
