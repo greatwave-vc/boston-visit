@@ -272,6 +272,33 @@ button.card:active { transform: scale(.985); }
 .story .ttags { margin: 0 0 12px; }
 .story .photo.inset { margin: 8px 0 18px; }
 .story .nw { white-space: nowrap; }
+/* Previous and Next: arrows in the bar, cards at the foot of a page or a day */
+.sheet .bar .pager { flex: 1; display: flex; justify-content: center; gap: 8px; min-width: 0; }
+.sheet .bar .lang { margin-left: auto; }
+.sheet .bar .pg { padding: 7px 10px; }
+.sheet .bar .pg svg { width: 18px; height: 18px; stroke-width: 2; }
+.sheet .bar .pg:disabled { opacity: .3; cursor: default; }
+.sheet .bar .pg:disabled:hover { background: var(--glass-inverse); }
+.flips { display: grid; gap: 10px; margin: 30px 0 0; padding-top: 18px; border-top: 2px solid var(--border-default); }
+#view-schedule .flips { margin-top: 26px; }
+.flip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; width: 100%; margin: 0; text-align: left; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 10px; padding: 12px 14px; cursor: pointer; color: var(--text-heading); font: inherit; box-shadow: var(--shadow-xs); transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.flip:hover { background: var(--surface-brand-subtle); }
+.flip:active { transform: scale(.99); }
+.flip.next { border-color: var(--gwv-wave-blue); order: -1; }
+.flip.prev { grid-template-columns: auto 1fr; }
+.flip > span { grid-column: 1; min-width: 0; }
+.flip.prev > span { grid-column: 2; }
+.flip svg { grid-row: 1 / span 3; width: 20px; height: 20px; stroke: var(--text-brand); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flip.next svg { grid-column: 2; }
+.flip.prev svg { grid-column: 1; }
+.flip .flip-k { font-family: var(--font-display); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-brand); }
+:root[lang="ja"] .flip .flip-k { font-family: var(--font-ja); font-size: 12.5px; letter-spacing: .06em; }
+.flip .flip-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text-heading); }
+.flip .flip-sub { font-size: 14px; color: var(--text-muted); }
+@media (min-width: 560px) {
+  .flips.two { grid-template-columns: 1fr 1fr; }
+  .flips.two .flip.next { order: 0; }
+}
 .story .st-note { margin: -4px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 /* The in-depth section, folded */
 details.guide { margin: 28px 0 0; border-top: 2px solid var(--border-default); }
@@ -429,7 +456,10 @@ details.guide[open] > summary.guide-head::after { transform: rotate(-135deg); }
   <div id="sheet" class="sheet" hidden>
     <div class="bar">
       <button type="button" class="btn inverse" id="sheet-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span data-ui="back"></span></button>
-      <span class="crumb" id="sheet-crumb"></span>
+      <div class="pager" id="sheet-pager">
+        <button type="button" class="btn inverse pg" id="sheet-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="btn inverse pg" id="sheet-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -473,6 +503,8 @@ details.guide[open] > summary.guide-head::after { transform: rotate(-135deg); }
       a place shows: the first is the one at the top of its page, on its card and on its schedule rows.
       A schedule row can name another photo with photo, as the South Station row does.
       The page needs the img folder beside it: publish and upload both.
+  15. Previous and Next on the place pages follow the order of the day: the order in which the schedule first links
+      each page (December 8, 9, then 10), then the background pages. Reorder the schedule and the pages follow.
    Rules: no invented times, names or prices. Write 貴社. No em dashes or en dashes. */
 
 /* ---------- Text shown around the content ---------- */
@@ -484,6 +516,12 @@ var UI = {
     bannerText: ``,
     tabs: { schedule: `日程`, places: `見学先`, essentials: `基本情報` },
     back: `戻る`,
+    prev: `前へ`,
+    next: `次へ`,
+    prevDay: `前の日`,
+    nextDay: `次の日`,
+    flipAria: `前後のページ`,
+    dayFlipAria: `前後の日`,
     guided: `12月10日の会場`,
     route: `歩いて回る順路`,
     routeLede: `名称を押すと、その見学先の解説を表示。「04」などの番号は「ボストン視察先候補」（2026年10月）の項目番号`,
@@ -552,6 +590,12 @@ var UI = {
     bannerText: ``,
     tabs: { schedule: `Schedule`, places: `Places`, essentials: `Essentials` },
     back: `Back`,
+    prev: `Previous`,
+    next: `Next`,
+    prevDay: `Previous day`,
+    nextDay: `Next day`,
+    flipAria: `Previous and next pages`,
+    dayFlipAria: `Previous and next days`,
     guided: `December 10 venue`,
     route: `Walking route`,
     routeLede: `Tap a name to open the guide to that stop. Numbers such as 04 are the stop numbers in Boston Visit Candidates (October 2026).`,
@@ -718,8 +762,8 @@ var DAYS = {
       { meal: {
           time: { ja: `12:00`, en: `12:00 PM` },
           title: { ja: `昼食|（Vermilion）`, en: `Lunch, Vermilion` },
-          detail: { ja: `金融街の高層ビル「ウィンスロップ・センター」内。ボストン都心で最も高いビルで、建物を通り抜ける公共空間「The Connector」の中2階にある、ステーキを中心とするレストラン`,
-                    en: `In Winthrop Center, the tallest tower in downtown Boston. The restaurant sits on the mezzanine of The Connector, the public space that runs through the building, and is known for steak.` },
+          detail: { ja: `金融街の高層ビル「ウィンスロップ・センター」内。ボストン都心で最も高いビルで、建物を通り抜ける公共空間「The Connector」の中2階にある、ステーキを中心に魚介料理も出すレストラン`,
+                    en: `In Winthrop Center, the tallest tower in downtown Boston. The restaurant, a steakhouse that also serves seafood, sits on the mezzanine of The Connector, the public space that runs through the building.` },
           addr: `115 Federal Street, Boston, MA 02110`,
           map: `Vermilion, 115 Federal Street, Boston, MA 02110`,
           link: { id: 'winthrop-center', label: { ja: `この建物の解説`, en: `About the building` } } } },
@@ -2321,8 +2365,8 @@ var TOUR = {
         t: { ja: `下の20フロアがオフィス、その上は分譲住宅317戸。オフィス部分は、省エネ性能の厳しい国際基準「パッシブハウス」に沿って建てられ、この基準のオフィスビルとして世界最大とされる`,
              en: `The lower 20 floors are offices, with 317 condominiums above. The office part was built to Passive House, a strict international energy standard, and is described as the largest Passive House office building in the world` } },
       { h: { ja: `店名は朱色のガラス彫刻から`, en: `Named for a red-orange sculpture` },
-        t: { ja: `昼食のVermilionは、ミシュランの星を持つ料理人ジョン・フレイザーが、2024年6月に開いた、ステーキを中心とするレストラン。店名は、長さ約17mのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）に由来`,
-             en: `Vermilion, the lunch venue, is a restaurant known for steak, opened in June 2024 by the Michelin-starred chef John Fraser. It is named for the red-orange (vermilion) color of the Dale Chihuly glass sculpture above its 55-foot bar` } },
+        t: { ja: `昼食のVermilionは、ミシュランの星を持つ料理人ジョン・フレイザーが、2024年6月に開いた、ステーキを中心に魚介料理も出すレストラン。店名は、長さ約17mのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）に由来`,
+             en: `Vermilion, the lunch venue, is a steakhouse that also serves seafood, opened in June 2024 by the Michelin-starred chef John Fraser. It is named for the red-orange (vermilion) color of the Dale Chihuly glass sculpture above its 55-foot bar` } },
       { h: { ja: `通り抜けの中の食堂街`, en: `Eateries in the passage` },
         t: { ja: `建物を通り抜ける「The Connector」には、同じ料理人が手がける軽食店の集まり「The Lineup」もある。メキシコ料理、地中海料理、ハンバーガーなど`,
              en: `The Connector through the building also holds The Lineup, a set of casual eateries by the same chef: Mexican, Mediterranean, burgers and more` } }
@@ -2873,7 +2917,6 @@ function renderChrome() {
   $('hero-tagline').textContent = seg(ui().tagline);
   $('banner-text').textContent = seg(ui().bannerText);
   document.querySelector('.banner').hidden = !ui().bannerText;
-  $('sheet-crumb').textContent = ui().tabs.places;
   document.querySelectorAll('[data-ui]').forEach(function (el) {
     var k = el.getAttribute('data-ui');
     el.textContent = k === 'back' ? ui().back : ui().tabs[k.replace('tab-', '')];
@@ -2995,6 +3038,7 @@ function renderSchedule() {
       return '<button type="button" class="tagbtn" data-open="' + id + '">' + t(P[id].short) + ' →</button>';
     }).join('') + '</div>';
   }
+  h += dayFlipHtml();
   h += photoCreditsHtml(dayPhotos);
   $('view-schedule').innerHTML = h;
 }
@@ -4018,8 +4062,8 @@ STORY['winthrop-center'] = [
            en: `Lunch is inside the tallest building in downtown Boston. Winthrop Center, finished in June 2023, is 691 feet and 53 stories tall: offices on the lower 20 floors and 317 condominiums above. The office floors were built to Passive House, a strict international energy standard, making it what is said to be the largest Passive House office building in the world.` } },
     { p: { ja: `1階には、フェデラル・ストリートとデボンシャー・ストリートを結ぶ屋内の通り抜け「The Connector」がある。誰でも通れる公共の空間で、軽食店の集まり「The Lineup」が並ぶ。メキシコ料理、地中海料理、ハンバーガーなど`,
            en: `On the ground floor, The Connector is an indoor passage from Federal Street to Devonshire Street, open to everyone and lined with The Lineup, a set of casual eateries: Mexican, Mediterranean, burgers and more.` } },
-    { p: { ja: `昼食の会場Vermilionは、The Connectorの2階にある、ステーキを中心とするレストラン。ミシュランの星を持つ料理人ジョン・フレイザーが2024年6月に開いた。店名は、長さ約17メートルのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）から`,
-           en: `Vermilion, the lunch venue, is a steak-focused restaurant on the second floor of The Connector, opened in June 2024 by the Michelin-starred chef John Fraser. It is named for the red-orange of the Dale Chihuly glass sculpture above its 55-foot bar.` } }
+    { p: { ja: `昼食の会場Vermilionは、The Connectorの2階にある、ステーキを中心に魚介料理も出すレストラン。ミシュランの星を持つ料理人ジョン・フレイザーが2024年6月に開いた。店名は、長さ約17メートルのバーの上に飾られた、Dale Chihuly作のガラス彫刻の朱色（バーミリオン）から`,
+           en: `Vermilion, the lunch venue, is a steakhouse on the second floor of The Connector that also serves seafood. The Michelin-starred chef John Fraser opened it in June 2024, and it is named for the red-orange of the Dale Chihuly glass sculpture above its 55-foot bar.` } }
   ] },
   { k: 'look', body: [
     { b: [
@@ -4110,8 +4154,75 @@ function relatedHtml(p) {
   }).join('') + '</div>';
 }
 
+/* ---------- Previous and Next ----------
+   The place pages are read in the order of the day: the order in which the schedule first links each page,
+   day by day, then any place not linked, then the background pages. */
+var FLIP_ORDER = null;
+function flipOrder() {
+  if (FLIP_ORDER) return FLIP_ORDER;
+  var out = [];
+  var add = function (id) { if (id && P[id] && !P[id].noSheet && out.indexOf(id) < 0) out.push(id); };
+  ['d0', 'd1', 'd2'].forEach(function (k) {
+    DAYS[k].items.forEach(function (it) {
+      [it, it.meal || {}].forEach(function (m) {
+        (m.links || []).forEach(function (l) { add(l.id); });
+        if (m.link) add(m.link.id);
+      });
+    });
+  });
+  ROUTE.concat(PASSBY, GUIDED).forEach(add);
+  BACKGROUND.forEach(add);
+  return (FLIP_ORDER = out);
+}
+function flip(d) {
+  var f = flipOrder(), i = f.indexOf(openId), k = i < 0 ? null : f[i + d];
+  if (k) go('p-' + k);
+}
+var ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+var ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+function flipCard(cls, attr, label, name, sub) {
+  return '<button type="button" class="flip ' + cls + '" ' + attr + '>' + (cls === 'prev' ? ARROW_L : '') +
+    '<span class="flip-k">' + esc(label) + '</span><span class="flip-name">' + name + '</span>' +
+    (sub ? '<span class="flip-sub">' + sub + '</span>' : '') + (cls === 'next' ? ARROW_R : '') + '</button>';
+}
+function flipsHtml(prev, next, aria) {
+  var n = (prev ? 1 : 0) + (next ? 1 : 0);
+  return n ? '<nav class="flips' + (n === 2 ? ' two' : '') + '" aria-label="' + escPlain(aria) + '">' + prev + next + '</nav>' : '';
+}
+/* the two cards at the foot of a place page */
+function flipHtml(id) {
+  var f = flipOrder(), i = f.indexOf(id), u = ui();
+  if (i < 0) return '';
+  var a = i > 0 ? f[i - 1] : null, b = i < f.length - 1 ? f[i + 1] : null;
+  return flipsHtml(a ? flipCard('prev', 'data-open="' + a + '"', u.prev, t(P[a].name)) : '',
+                   b ? flipCard('next', 'data-open="' + b + '"', u.next, t(P[b].name)) : '', u.flipAria);
+}
+/* the two arrows in the bar at the top of a place page */
+function setPager() {
+  var f = flipOrder(), i = f.indexOf(openId), u = ui(), sep = lang === 'ja' ? '：' : ': ';
+  var label = function (k) { return k ? sep + String(P[k].name[lang]).split('|').join('') : ''; };
+  var a = i > 0 ? f[i - 1] : null, b = i >= 0 && i < f.length - 1 ? f[i + 1] : null;
+  $('sheet-pager').hidden = i < 0;
+  $('sheet-prev').disabled = !a;
+  $('sheet-next').disabled = !b;
+  $('sheet-prev').setAttribute('aria-label', u.prev + label(a));
+  $('sheet-next').setAttribute('aria-label', u.next + label(b));
+}
+/* the two cards at the foot of a day in the schedule */
+function dayFlipHtml() {
+  var keys = ['d0', 'd1', 'd2'], i = keys.indexOf(day), u = ui();
+  var card = function (k, cls, label) { return flipCard(cls, 'data-dayflip="' + k + '"', label, t(DAYS[k].title), t(DAYS[k].eyebrow)); };
+  return flipsHtml(i > 0 ? card(keys[i - 1], 'prev', u.prevDay) : '', i < keys.length - 1 ? card(keys[i + 1], 'next', u.nextDay) : '', u.dayFlipAria);
+}
+/* after a day card: the new day opens at its top, with the day buttons in view */
+function toDayTop() {
+  var sc = $('scroller'), main = document.querySelector('main'), top = document.querySelector('.top');
+  sc.scrollTop = main.offsetTop - top.offsetHeight;
+}
+
 function renderSheet() {
   if (!openId) { $('sheet').hidden = true; return; }
+  setPager();
   var p = P[openId], u = ui(), h = '', pks = photoKeys(openId);
   /* photos shown inside the highlights are left out of the others: the top photo, one per later part, one before the developer facts */
   var used = tourKeys(p);
@@ -4135,7 +4246,7 @@ function renderSheet() {
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
   if (STORY[openId]) {
-    h += storyHtml(openId) + relatedHtml(p);
+    h += storyHtml(openId) + relatedHtml(p) + flipHtml(openId);
     $('sheet-body').innerHTML = h;
     $('sheet').hidden = false;
     return;
@@ -4161,6 +4272,7 @@ function renderSheet() {
     return '<button type="button" class="tagbtn" data-open="' + id + '">' + t(P[id].short || P[id].name) + ' →</button>';
   }).join('') + '</div>';
   if (p.sources) h += srcHtml(p.sources);
+  h += flipHtml(openId);
   $('sheet-body').innerHTML = h;
   $('sheet').hidden = false;
 }
@@ -4188,7 +4300,7 @@ function go(h) {
 window.addEventListener('hashchange', function () { applyHash((location.hash || '').replace(/^#/, '') || 'schedule'); });
 
 document.addEventListener('click', function (ev) {
-  var el = ev.target.closest('[data-open], [data-view], [data-lang], [data-day], #sheet-back, #copy-addr');
+  var el = ev.target.closest('[data-open], [data-view], [data-lang], [data-day], [data-dayflip], #sheet-back, #sheet-prev, #sheet-next, #copy-addr');
   if (!el) return;
   if (el.hasAttribute('data-open')) { go('p-' + el.getAttribute('data-open')); }
   else if (el.hasAttribute('data-view')) { go(el.getAttribute('data-view')); }
@@ -4198,6 +4310,8 @@ document.addEventListener('click', function (ev) {
     paint();
   }
   else if (el.hasAttribute('data-day')) { day = el.getAttribute('data-day'); renderSchedule(); }
+  else if (el.hasAttribute('data-dayflip')) { day = el.getAttribute('data-dayflip'); renderSchedule(); toDayTop(); }
+  else if (el.id === 'sheet-prev' || el.id === 'sheet-next') { flip(el.id === 'sheet-next' ? 1 : -1); }
   else if (el.id === 'sheet-back') { go(view); }
   else if (el.id === 'copy-addr') {
     var label = el.querySelector('span');
@@ -4206,6 +4320,12 @@ document.addEventListener('click', function (ev) {
       navigator.clipboard.writeText(VENUE_ADDR).then(done, function () { selectAddr(); });
     } catch (e) { selectAddr(); }
   }
+});
+/* on a computer: the left and right arrow keys turn the pages, Escape closes a page */
+document.addEventListener('keydown', function (ev) {
+  if (!openId || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); flip(ev.key === 'ArrowRight' ? 1 : -1); }
+  else if (ev.key === 'Escape') { go(view); }
 });
 document.addEventListener('keydown', function (ev) {
   if (ev.key !== 'Enter' && ev.key !== ' ') return;
