@@ -509,6 +509,9 @@ details.guide[open] > summary.guide-head::after { transform: rotate(-135deg); }
       each page (December 8, 9, then 10), then the background pages. Reorder the schedule and the pages follow.
   16. A row with sub: true is a stop inside the row above it (the GSD tour on December 9): it has no time of its own
       and shows a rule on its left. photo: 'none' on its link keeps the page's main photo from repeating.
+  17. Each stop of the tour has its own photos: one on its row (photo on the link) and one or more beside its
+      passage in the guide ({ photo: 'key' } in STORY). A new photo needs an entry in PHOTOS, a place in
+      PLACE_PHOTOS in page order, and its files in the img folder (scripts/photo_build.py makes them).
    Rules: no invented times, names or prices. Write 貴社. No em dashes or en dashes. */
 
 /* ---------- Text shown around the content ---------- */
@@ -780,7 +783,7 @@ var DAYS = {
         detail: { ja: `18時までに終了。GSDのご案内で、次の5か所を回る予定。回る順番と各所の時刻は、決まり次第掲載`,
                   en: `Ends by 6:00 PM. GSD hosts the tour, which is planned to take in the five places below. Their order and times will be added once they are set.` } },
       { sub: true,
-        links: [{ id: 'harvard', label: { ja: `「ガラスの花」|（自然史博物館）`, en: `Glass Flowers, Museum of Natural History` }, photo: 'none', sec: 0 }],
+        links: [{ id: 'harvard', label: { ja: `「ガラスの花」|（自然史博物館）`, en: `Glass Flowers, Museum of Natural History` }, photo: 'glass-ginger', sec: 0 }],
         detail: { ja: `約4,300点のガラス製の植物模型。ガラス職人の父子が、1886年から50年をかけて、ハーバードのためだけに作った`,
                   en: `About 4,300 glass models of plants, made for Harvard alone by a father and son over 50 years from 1886.` } },
       { sub: true,
@@ -788,11 +791,11 @@ var DAYS = {
         detail: { ja: `ハーバード・ヤードに立つ、大学の図書館の中心。1912年にタイタニック号で亡くなった卒業生を記念して、母が寄贈した`,
                   en: `The center of Harvard's libraries, in Harvard Yard, given by a mother in memory of a son who died on the Titanic in 1912.` } },
       { sub: true,
-        links: [{ id: 'harvard', label: { ja: `カーペンター・センター`, en: `Carpenter Center` }, photo: 'none', sec: 2 }],
+        links: [{ id: 'harvard', label: { ja: `カーペンター・センター`, en: `Carpenter Center` }, photo: 'carpenter-center', sec: 2 }],
         detail: { ja: `ル・コルビュジエが北米で設計した、ただ一つの建物（1963年開館）。建物の中央を、歩行者用のスロープが通り抜ける`,
                   en: `Le Corbusier's only building in North America, opened in 1963, with a pedestrian ramp running through its middle.` } },
       { sub: true,
-        links: [{ id: 'harvard', label: { ja: `ハーバード美術館`, en: `Harvard Art Museums` }, photo: 'none', sec: 3 }],
+        links: [{ id: 'harvard', label: { ja: `ハーバード美術館`, en: `Harvard Art Museums` }, photo: 'art-museums-courtyard', sec: 3 }],
         detail: { ja: `3つの美術館を一つの建物にまとめ、レンゾ・ピアノの設計で2014年に再び開館。ガラスの屋根をかけた中庭が中心にある`,
                   en: `Three museums in one building, reopened in 2014 to Renzo Piano's design, around a courtyard under a glass roof.` } },
       { sub: true,
@@ -2597,12 +2600,24 @@ var PHOTO_FILES = {
   'faneuil-hall': { l: 'img/faneuil-hall-2b8d69ff.jpg', s: 'img/faneuil-hall-2b8d69ff-s.jpg', t: 'img/faneuil-hall-2b8d69ff-t.jpg', w: 1200, h: 801 },
   'science-center': { l: 'img/science-center-274f1511.jpg', s: 'img/science-center-274f1511-s.jpg', t: 'img/science-center-274f1511-t.jpg', w: 1200, h: 732 },
   'law-school': { l: 'img/law-school-91256c3b.jpg', s: 'img/law-school-91256c3b-s.jpg', t: 'img/law-school-91256c3b-t.jpg', w: 1200, h: 802 },
-  'lowell-house': { l: 'img/lowell-house-532eb7b0.jpg', s: 'img/lowell-house-532eb7b0-s.jpg', t: 'img/lowell-house-532eb7b0-t.jpg', w: 1200, h: 802 }
+  'lowell-house': { l: 'img/lowell-house-532eb7b0.jpg', s: 'img/lowell-house-532eb7b0-s.jpg', t: 'img/lowell-house-532eb7b0-t.jpg', w: 1200, h: 802 },
+  'glass-flowers': { l: 'img/glass-flowers-7a03e949.jpg', s: 'img/glass-flowers-7a03e949-s.jpg', t: 'img/glass-flowers-7a03e949-t.jpg', w: 1200, h: 711 },
+  'glass-ginger': { l: 'img/glass-ginger-a8c099d7.jpg', s: 'img/glass-ginger-a8c099d7-s.jpg', t: 'img/glass-ginger-a8c099d7-t.jpg', w: 888, h: 810 },
+  'natural-history-museum': { l: 'img/natural-history-museum-65fe7ee1.jpg', s: 'img/natural-history-museum-65fe7ee1-s.jpg', t: 'img/natural-history-museum-65fe7ee1-t.jpg', w: 1081, h: 729 },
+  'harvard-yard': { l: 'img/harvard-yard-22a89d18.jpg', s: 'img/harvard-yard-22a89d18-s.jpg', t: 'img/harvard-yard-22a89d18-t.jpg', w: 1200, h: 799 },
+  'widener-reading-room': { l: 'img/widener-reading-room-e89c08e1.jpg', s: 'img/widener-reading-room-e89c08e1-s.jpg', t: 'img/widener-reading-room-e89c08e1-t.jpg', w: 1200, h: 599 },
+  'carpenter-center': { l: 'img/carpenter-center-2eb1bd07.jpg', s: 'img/carpenter-center-2eb1bd07-s.jpg', t: 'img/carpenter-center-2eb1bd07-t.jpg', w: 1200, h: 674 },
+  'carpenter-ramp': { l: 'img/carpenter-ramp-97186ebc.jpg', s: 'img/carpenter-ramp-97186ebc-s.jpg', t: 'img/carpenter-ramp-97186ebc-t.jpg', w: 892, h: 810 },
+  'art-museums-courtyard': { l: 'img/art-museums-courtyard-2d2da61c.jpg', s: 'img/art-museums-courtyard-2d2da61c-s.jpg', t: 'img/art-museums-courtyard-2d2da61c-t.jpg', w: 1132, h: 810 },
+  'art-museums-front': { l: 'img/art-museums-front-1cf1bcd4.jpg', s: 'img/art-museums-front-1cf1bcd4-s.jpg', t: 'img/art-museums-front-1cf1bcd4-t.jpg', w: 1200, h: 687 },
+  'art-museums-wing': { l: 'img/art-museums-wing-5e03680a.jpg', s: 'img/art-museums-wing-5e03680a-s.jpg', t: 'img/art-museums-wing-5e03680a-t.jpg', w: 1200, h: 674 },
+  'gund-trays': { l: 'img/gund-trays-f6c88997.jpg', s: 'img/gund-trays-f6c88997-s.jpg', t: 'img/gund-trays-f6c88997-t.jpg', w: 1081, h: 729 },
+  'gund-roof': { l: 'img/gund-roof-9d4e3b4d.jpg', s: 'img/gund-roof-9d4e3b4d-s.jpg', t: 'img/gund-roof-9d4e3b4d-t.jpg', w: 1200, h: 662 }
 };
 /* PHOTO-FILES-END */
 var CC = { by4: `https://creativecommons.org/licenses/by/4.0/`, bysa4: `https://creativecommons.org/licenses/by-sa/4.0/`,
            by2: `https://creativecommons.org/licenses/by/2.0/`, bysa2: `https://creativecommons.org/licenses/by-sa/2.0/`,
-           by3: `https://creativecommons.org/licenses/by/3.0/` };
+           by3: `https://creativecommons.org/licenses/by/3.0/`, bysa3: `https://creativecommons.org/licenses/by-sa/3.0/` };
 var PHOTOS = {
   'gsd': { cap: { ja: `GSDの校舎、ガンド・ホール（2025年11月）`, en: `Gund Hall, the GSD building, November 2025` },
     by: `ajay_suresh`, lic: `CC BY 4.0`, licUrl: CC.by4,
@@ -2682,13 +2697,50 @@ var PHOTOS = {
     src: `https://commons.wikimedia.org/wiki/File:Langdell_Hall_-_Harvard_15942079876.jpg` },
   'lowell-house': { cap: { ja: `上空から見た学生寮。青い屋根の塔がローウェル・ハウス（2015年11月）`, en: `The student houses from the air; the blue-topped tower is Lowell House, November 2015` },
     by: `Nick Allen`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
-    src: `https://commons.wikimedia.org/wiki/File:Winthrop_House_Lowell_House_Harvard_aerial.JPG` }
+    src: `https://commons.wikimedia.org/wiki/File:Winthrop_House_Lowell_House_Harvard_aerial.JPG` },
+  'glass-flowers': { cap: { ja: `自然史博物館の展示ケースに並ぶ、ガラス製の植物模型（2022年7月）`, en: `Glass models of plants in a display case at the Museum of Natural History, July 2022` },
+    by: `Rhododendrites`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Glass_Flowers_(00489).jpg` },
+  'glass-ginger': { cap: { ja: `ガラスの模型の一つ。北米の野草カナダ・ワイルド・ジンジャーで、右は、おしべを40倍、花の断面を3倍に拡大した模型（2022年7月）`, en: `One of the glass models: Canada wild ginger, a North American wildflower; at right, its stamen enlarged 40 times and a section of its flower enlarged 3 times, July 2022` },
+    by: `Rhododendrites`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Glass_Flowers_-_Canada_Wild_Ginger_(00454).jpg` },
+  'natural-history-museum': { cap: { ja: `ガラスの花を展示する、ハーバード自然史博物館の建物（2013年6月）`, en: `The Harvard Museum of Natural History, where the Glass Flowers are shown, June 2013` },
+    by: `John Phelan`, lic: `CC BY 4.0`, licUrl: CC.by4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:University_Museum_building_at_Harvard,_Cambridge_MA.jpg` },
+  'harvard-yard': { cap: { ja: `ハーバード・ヤードの木立とメモリアル教会。この前の広場で卒業式が開かれる（2021年9月）`, en: `Memorial Church through the trees of Harvard Yard, where Commencement is held, September 2021` },
+    by: `Chris Rycroft`, lic: `CC BY 2.0`, licUrl: CC.by2,
+    src: `https://commons.wikimedia.org/wiki/File:Memorial_Church_in_Harvard_Yard.jpg` },
+  'widener-reading-room': { cap: { ja: `ワイドナー図書館のローカー閲覧室（2014年5月）`, en: `The Loker Reading Room in Widener Library, May 2014` },
+    by: `jerem43`, lic: `CC BY-SA 3.0`, licUrl: CC.bysa3, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Loker_Reading_Room.jpg` },
+  'carpenter-center': { cap: { ja: `カーペンター・センター。左に、建物へ上がるスロープが見える（2025年11月）`, en: `The Carpenter Center, with the ramp rising toward the building at left, November 2025` },
+    by: `ajay_suresh`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:Carpenter_Center_for_the_Visual_Arts_(54941110699).jpg` },
+  'carpenter-ramp': { cap: { ja: `カーペンター・センターのスロープ。通りから建物の中へ上がる（2018年5月）`, en: `The ramp of the Carpenter Center, rising from the street into the building, May 2018` },
+    by: `Gunnar Klack`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4,
+    src: `https://commons.wikimedia.org/wiki/File:Carpenter-Center-for-Visual-Arts-Quincy-St-Cambridge-MA-05-2018.jpg` },
+  'art-museums-courtyard': { cap: { ja: `ハーバード美術館の中庭。1927年の回廊の上に、ガラスの壁の展示階が重なる（2019年11月）`, en: `The courtyard of the Harvard Art Museums: glass-walled gallery floors above the 1927 arcades, November 2019` },
+    by: `Daderot`, lic: ``, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:Interior_view_of_the_Harvard_Art_Museums_-_Harvard_University_-_Cambridge,_MA_-_DSC01785.jpg` },
+  'art-museums-front': { cap: { ja: `クインシー・ストリートに面した、1927年のれんが造りの正面（2018年5月）`, en: `The 1927 brick front of the Harvard Art Museums on Quincy Street, May 2018` },
+    by: `JanManu`, lic: `CC BY-SA 4.0`, licUrl: CC.bysa4, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:FoggMuseumOfArt.jpg` },
+  'art-museums-wing': { cap: { ja: `プレスコット・ストリート側に足した、レンゾ・ピアノ設計の新しい棟（2025年11月）`, en: `The new wing by Renzo Piano on the Prescott Street side, November 2025` },
+    by: `ajay_suresh`, lic: `CC BY 4.0`, licUrl: CC.by4,
+    src: `https://commons.wikimedia.org/wiki/File:Harvard_Art_Museums_(54941166385).jpg` },
+  'gund-trays': { cap: { ja: `ガンド・ホールの製図室「トレイ」。5層の床が、一つの屋根の下で階段状に重なる（2023年3月）`, en: `The trays, the studio of Gund Hall: five levels stepping up under one roof, March 2023` },
+    by: `Bobak Ha'Eri`, lic: `CC BY 3.0`, licUrl: CC.by3, cut: true,
+    src: `https://commons.wikimedia.org/wiki/File:2023-0323-Harvard_GSD_Building-04.jpg` },
+  'gund-roof': { cap: { ja: `ガンド・ホールの階段状のガラス屋根。この下に製図室「トレイ」がある。奥はメモリアル・ホールの塔（2018年4月）`, en: `The stepped glass roof of Gund Hall, with the trays beneath it and the tower of Memorial Hall behind, April 2018` },
+    by: `Daniel Hartwig`, lic: `CC BY 2.0`, licUrl: CC.by2,
+    src: `https://commons.wikimedia.org/wiki/File:Gund_Hall.jpg` }
 };
 var PLACE_PHOTOS = {   /* in the order the photos appear on the page */
-  'gsd': ['gsd', 'memorial-hall'], 'charles-square': ['charles-square', 'charles-yard-1925'], 'ferry': ['ferry'], 'fish-pier': ['fish-pier'],
+  'gsd': ['gsd', 'gund-roof', 'gund-trays', 'memorial-hall'], 'charles-square': ['charles-square', 'charles-yard-1925'], 'ferry': ['ferry'], 'fish-pier': ['fish-pier'],
   'seaport': ['seaport'], 'fort-point': ['fort-point', 'tea-party', 'south-station-tower'], 'greenway': ['greenway'], 'markets': ['markets', 'faneuil-hall'],
   'post-office-square': ['post-office-square'], 'winthrop-center': ['winthrop-center'],
-  'harvard': ['john-harvard', 'widener'],
+  'harvard': ['john-harvard', 'glass-flowers', 'glass-ginger', 'natural-history-museum', 'harvard-yard', 'widener', 'widener-reading-room',
+              'carpenter-center', 'carpenter-ramp', 'art-museums-courtyard', 'art-museums-front', 'art-museums-wing'],
   'big-dig': ['big-dig', 'zakim'], 'made-land': ['made-land'], 'chapter-91': ['chapter-91']
 };
 
@@ -3668,8 +3720,10 @@ STORY['gsd'] = [
   { k: 'place', body: [
     { p: { ja: `12月10日は、ハーバード大学デザイン大学院（GSD）の校舎、ガンド・ホールで一日を過ごす。品川浦をテーマにした秋学期スタジオの最終講評で、学生が学期の成果を発表し、招かれた講評者と議論する。三輪社長は講評者として参加される。9時から17時の予定で、会場はGSDの日程表によれば124号室。GSDの選択制スタジオの最終講評は12月8日から10日の3日間で、品川浦のスタジオ（科目番号STU 1306）は最終日にあたる`,
            en: `December 10 is spent at Gund Hall, home of the Harvard Graduate School of Design (GSD), for the final review of the fall studio on Shinagawa-ura: the students present a semester's work and discuss it with invited critics. President Miwa takes part as a critic. It is planned for 9 AM to 5 PM, in Room 124 according to GSD's schedule. GSD's final reviews for its option studios run from December 8 to 10, and the Shinagawa-ura studio (course STU 1306) falls on the last day.` } },
+    { photo: 'gund-roof' },
     { p: { ja: `GSDは1936年に、建築、ランドスケープ、都市計画の3分野をまとめて発足した。ランドスケープ・アーキテクチャー学科（1900年創設）は、この分野で世界初の学科だ。ガンド・ホール（1972年）は、卒業生の建築家John Andrewsが設計したコンクリートとガラスの校舎で、中には「トレイ」と呼ばれる階段状に重なる5層の大きな製図室がある。全学科の学生が、一つの屋根の下で制作する。2024年にガラスの外壁を更新して省エネ性能を高め、2025年には近代建築の保存に関する賞を受けた`,
            en: `GSD was formed in 1936 by bringing architecture, landscape architecture and planning together; its landscape architecture department, founded in 1900, was the first in the world. Gund Hall (1972), a concrete and glass building by the alumnus John Andrews, holds the trays: five stepped levels of open studio where students of every department work under one roof. Its glass walls were renewed in 2024 for energy performance, and in 2025 it won an award for the preservation of modern architecture.` } },
+    { photo: 'gund-trays' },
     { p: { ja: `クインシー通りを挟んだ向かいには、南北戦争で北軍として戦死した、ハーバード大学ゆかりの136人を追悼するメモリアル・ホール（1878年）が立つ。教会のように見えるが、教会だったことは一度もない。同じ通りには、ル・コルビュジエが北米で唯一設計した建物カーペンター・センター（1963年）と、レンゾ・ピアノの設計で2014年に改修されたハーバード美術館も並ぶ`,
            en: `Across Quincy Street stands Memorial Hall (1878), which honors 136 Harvard men who died for the Union in the Civil War; it looks like a church but never was one. The same street holds the Carpenter Center (1963), Le Corbusier's only building in North America, and the Harvard Art Museums, renovated to Renzo Piano's design in 2014.` } },
     { photo: 'memorial-hall' },
@@ -3728,26 +3782,36 @@ STORY['harvard'] = [
     { p: { ja: `ハーバード大学は1636年創立の、米国で最も古い大学だ。学部のハーバード・カレッジと12の大学院からなり、ケンブリッジ側には、大学の始まりであるハーバード・ヤードを中心に、図書館、博物館、美術館が集まる。午後は、デザイン大学院（GSD）のご案内で、ガラスの植物模型で知られる自然史博物館、大学の図書館の中心であるワイドナー図書館、ル・コルビュジエが設計したカーペンター・センター、レンゾ・ピアノの設計で改修されたハーバード美術館を回り、最後にGSDの校舎ガンド・ホールを見学する。見学先は12月7日時点の予定で、回る順番と各所の時刻は決まり次第、日程に掲載する`,
            en: `Founded in 1636, Harvard is the oldest university in the United States. It is made up of Harvard College, for undergraduates, and 12 graduate and professional schools; on the Cambridge side, its libraries and museums cluster around Harvard Yard, where the university began. In the afternoon the Graduate School of Design (GSD) hosts the group on a tour of four places: the Museum of Natural History, known for its glass models of plants; Widener Library, the center of the university's libraries; the Carpenter Center, designed by Le Corbusier; and the Harvard Art Museums, renovated to Renzo Piano's design. The tour ends at Gund Hall, the GSD building. The stops are the plan as of December 7; their order and times will be added to the schedule once they are set.` } },
     { sub: { ja: `自然史博物館の「ガラスの花」`, en: `The Glass Flowers at the Museum of Natural History` } },
+    { photo: 'glass-flowers' },
     { p: { ja: `ハーバード自然史博物館の「ガラスの花」は、本物の植物にしか見えない、ガラス製の植物模型のコレクションだ。ドイツで活動したチェコ出身のガラス職人の父子、レオポルト・ブラシュカとルドルフ・ブラシュカが、1886年から1936年までの50年をかけて、ハーバードのためだけに約4,300点、780種を作った。依頼したのは、大学の植物博物館の初代館長ジョージ・グッデール教授。費用はメアリー・リー・ウェアと母エリザベスが負担し、コレクションにはウェア家の名が付いている`,
            en: `The Glass Flowers at the Harvard Museum of Natural History are models of plants made of glass, so lifelike that visitors take them for the real thing. Leopold and Rudolf Blaschka, Czech father-and-son glass artists working in Germany, made about 4,300 models of 780 species over fifty years, from 1886 to 1936, all of them for Harvard alone. Professor George Lincoln Goodale, the first director of Harvard's Botanical Museum, commissioned them; Mary Lee Ware and her mother Elizabeth paid for them, and the collection carries the Ware name.` } },
+    { photo: 'glass-ginger' },
     { p: { ja: `模型は、ガラスの管や棒を炎で熱して形を作り、茎にはガラスで覆った針金を使う。葉の裏まで実物どおりで、健康な植物だけでなく、病気にかかった植物の模型もある。植物学の教材として作られたが、今ではハーバードで最も知られた収蔵品の一つだ。展示室は2016年に改修された。博物館は毎日9時から17時まで開いている`,
            en: `The models were shaped by melting glass tubes and rods in a flame, with glass-coated wire for the stems. They are accurate down to the backs of the leaves and show plants in disease as well as in health. Made for teaching botany, they are now among Harvard's best-known treasures. The gallery was renovated in 2016, and the museum is open daily from 9 AM to 5 PM.` } },
+    { photo: 'natural-history-museum' },
     { sub: { ja: `ハーバード・ヤードとワイドナー図書館`, en: `Harvard Yard and Widener Library` } },
+    { photo: 'harvard-yard' },
     { p: { ja: `れんがの塀と門に囲まれたハーバード・ヤードは、大学で最も古い区域だ。正門のジョンストン門（1889年）の脇には、大学に残る最古の建物マサチューセッツ・ホール（1720年）が立ち、今も学長室と1年生の寮が入る。ジョン・ハーバード像（1884年）は「3つの嘘の像」と呼ばれる。台座には「創立者、1638年」とあるが、彼は寄贈者で、創立は1636年、顔も本人ではない。幸運を願って触れる人が多いため、左足のつま先だけが金色に光る`,
            en: `Ringed by brick walls and gates, Harvard Yard is the oldest part of the university. Beside Johnston Gate, the main gate (1889), stands Massachusetts Hall (1720), Harvard's oldest building, which still holds the president's office and first-year rooms. The John Harvard statue (1884) is known as the statue of three lies: the base reads "Founder, 1638", but he was a donor, the college was founded in 1636, and the face is not his. So many visitors touch the left toe for luck that it shines gold.` } },
+    { photo: 'widener' },
     { p: { ja: `ヤードの奥では、ワイドナー図書館（1915年）と白い尖塔のメモリアル教会（1932年）が向かい合い、その間の広場で毎年卒業式が開かれる。図書館は、1912年にタイタニック号の沈没で亡くなった卒業生ハリー・ワイドナーを記念して、母エレノアが寄贈した。ハーバードの図書館の中心で、地上6層、地下4層の書庫に、合わせて約92km（57マイル）の書架と約350万冊の本が並ぶ。グーテンベルク聖書も所蔵する。館内に入れるのは、通常は大学の関係者とその同伴者に限られる`,
            en: `Deeper in the Yard, Widener Library (1915) faces the white steeple of the Memorial Church (1932), and Commencement is held every year in the space between them. Eleanor Widener gave the library in memory of her son Harry, a graduate who died when the Titanic sank in 1912. It is the center of Harvard's libraries: its stacks, six levels above ground and four below, hold about 57 miles (92 km) of shelves and some 3.5 million books, and it owns a Gutenberg Bible. Normally only Harvard ID holders and their guests may enter.` } },
-    { photo: 'widener' },
+    { photo: 'widener-reading-room' },
     { sub: { ja: `カーペンター・センター`, en: `The Carpenter Center` } },
+    { photo: 'carpenter-center' },
     { p: { ja: `カーペンター視覚芸術センター（1963年開館）は、東京・上野の国立西洋美術館を設計した建築家ル・コルビュジエが、北米で設計したただ一つの建物だ。れんが造りの建物が並ぶ通りに、曲面のコンクリートの建物が立ち、建物の中央を歩行者用のスロープが通り抜けて、表のクインシー・ストリートと裏のプレスコット・ストリートを結ぶ。スロープを上がった所に、スタジオと展示室の入口がある`,
            en: `The Carpenter Center for the Visual Arts, opened in 1963, is the only building in North America designed by Le Corbusier, the architect of the National Museum of Western Art in Ueno, Tokyo. On a street of brick buildings it is a curving concrete form, and a pedestrian ramp runs through its middle, linking Quincy Street at the front with Prescott Street at the back. At the top of the ramp are the doors to the studios and exhibition spaces.` } },
+    { photo: 'carpenter-ramp' },
     { p: { ja: `工事のための図面は、当時GSDの学部長だったジョゼップ・ルイ・セルトの事務所が作った。ル・コルビュジエは体調が優れず、完成した建物を見ることはなかった。建設費の150万ドルは、オレゴン州で果樹園を営むカーペンター夫妻が寄付した。今は、美術、映画、視覚研究の学科が入り、ハーバード・フィルム・アーカイブの上映会場にもなっている`,
            en: `The office of Josep Lluís Sert, then dean of GSD, produced the drawings for construction. Le Corbusier, in poor health, never saw the finished building. The $1.5 million to build it came from Alfred and Helen Carpenter, who ran orchards in Oregon. Today it houses Harvard's Department of Art, Film, and Visual Studies and the screenings of the Harvard Film Archive.` } },
     { sub: { ja: `ハーバード美術館`, en: `The Harvard Art Museums` } },
+    { photo: 'art-museums-courtyard' },
     { p: { ja: `ハーバード美術館は、フォッグ、ブッシュ・ライジンガー、アーサー・M・サックラーの3つの美術館を一つの建物にまとめた、大学の美術館だ。所蔵品は25万点を超え、ゴッホ、モネ、ポロックの作品も持つ。イタリアの建築家レンゾ・ピアノの設計で改修と増築を行い、2014年11月に再び開館した。1927年に開館したれんが造りの建物は、通りに面した外観と中央の中庭を残し、中庭の上にガラスの屋根をかけ、裏のプレスコット・ストリート側に新しい棟を足して、展示室を4割以上増やした`,
            en: `The Harvard Art Museums bring three museums, the Fogg, the Busch-Reisinger and the Arthur M. Sackler, into one building. The collection has more than 250,000 objects, with works by Van Gogh, Monet and Pollock among them. The building reopened in November 2014 after a renovation and expansion designed by the Italian architect Renzo Piano. The brick building that opened in 1927 kept its street front and its central courtyard; a glass roof now covers the courtyard, and a new wing on the Prescott Street side added more than 40 percent to the gallery space.` } },
+    { photo: 'art-museums-front' },
     { p: { ja: `開館は火曜から日曜の10時から17時。2023年6月からは、誰でも無料で入館できる`,
-           en: `The museums are open Tuesday to Sunday, 10 AM to 5 PM, and since June 2023 admission has been free for everyone.` } }
+           en: `The museums are open Tuesday to Sunday, 10 AM to 5 PM, and since June 2023 admission has been free for everyone.` } },
+    { photo: 'art-museums-wing' }
   ] },
   { k: 'look', body: [
     { b: [
