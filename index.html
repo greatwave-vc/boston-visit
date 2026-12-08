@@ -334,6 +334,8 @@ details.guide[open] > summary.guide-head::after { transform: rotate(-135deg); }
 .srcs p { margin: 6px 0 0; }
 .srcs ul { padding-left: 18px; margin: 8px 0 0; }
 .srcs li { margin: 7px 0; overflow-wrap: anywhere; word-break: normal; }
+.story .srcs.plain { margin: 0; padding: 0; border-top: 0; }
+.story .srcs.plain p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 
 /* A second possible time under the first */
 .item .time .alt { display: block; margin-top: 1px; font-size: 12.5px; }
@@ -535,7 +537,7 @@ var UI = {
     or: `または`,
     passby: `道中で通る場所`,
     passbyLede: `順路の番号のない場所。歩いて通る場所、昼食会場など`,
-    placesLede: `各見学先のページは、どんな場所か、現地で見たいもの、開発の視点、品川に生かせることの順`,
+    placesLede: `各見学先のページは、どんな場所か、現地で見たいもの、開発の視点、品川に生かせることの順。最後に基本データ、歴史、出典`,
     themeLede: `「テーマ3」などは、12月にお送りした資料の7つのテーマの番号`,
     themeWord: `テーマ`,
     lookTitle: `現地で見る点`,
@@ -554,7 +556,7 @@ var UI = {
     keyTitle: `基本データ`,
     historyTitle: `歴史`,
     sourcesTitle: `出典`,
-    sourcesNote: `数字と年は、以下の公開資料による（2026年12月4日までに確認）`,
+    sourcesNote: `数字と年の主な出典`,
     mapAria: `12月9日午前の順路の地図`,
     mapWalk: `徒歩（順路の目安）`,
     mapFerry: `フェリー`,
@@ -588,7 +590,7 @@ var UI = {
     bgLede: `当日の見学先の多くに共通する、ボストンの3つの背景`,
     copy: `住所をコピー`,
     copied: `コピーしました`,
-    updated: `最終更新：2026年12月7日`
+    updated: `最終更新：2026年12月8日`
   },
   en: {
     eyebrow: `December 9 to 10, 2026`,
@@ -609,7 +611,7 @@ var UI = {
     or: `or`,
     passby: `Along the way`,
     passbyLede: `Places without a route number: places the group walks past and the lunch venue.`,
-    placesLede: `Each page covers what the place is, what to look for, the developer's view and the lessons for Shinagawa.`,
+    placesLede: `Each page covers what the place is, what to look for, the developer's view and the lessons for Shinagawa, then key facts, history and sources.`,
     themeLede: `Theme numbers refer to the seven themes of the deck sent in December.`,
     themeWord: `Theme `,
     lookTitle: `What to look for`,
@@ -628,7 +630,7 @@ var UI = {
     keyTitle: `Key facts`,
     historyTitle: `History`,
     sourcesTitle: `Sources`,
-    sourcesNote: `Figures and dates come from these public sources, checked by December 4, 2026.`,
+    sourcesNote: `Main sources for the figures and dates.`,
     mapAria: `Map of the December 9 morning walking route`,
     mapWalk: `On foot (approximate route)`,
     mapFerry: `Ferry`,
@@ -662,7 +664,7 @@ var UI = {
     bgLede: `Three pieces of Boston background that explain most of the stops.`,
     copy: `Copy address`,
     copied: `Copied`,
-    updated: `Last updated: December 7, 2026`
+    updated: `Last updated: December 8, 2026`
   }
 };
 
@@ -1823,7 +1825,7 @@ var GUIDE = {
     related: ['fort-point', 'seaport'],
     key: [{ rows: [
       { k: { ja: `延長`, en: `Length` },
-        v: { ja: `完成時は約76km。現在は約8割が整備済み`, en: `About 47 miles (76 km) when complete. About four fifths is built` } },
+        v: { ja: `計画の全長は約76km`, en: `About 47 miles (76 km) when complete` } },
       { k: { ja: `始まり`, en: `Started` },
         v: { ja: `1980年代。港の再生に合わせて構想`, en: `Conceived in the 1980s as the harbor began to revive` } },
       { k: { ja: `範囲`, en: `Extent` },
@@ -2053,8 +2055,8 @@ var STOPS = {
     plan: { ja: `昼食会場のある建物。昼食の前後に通り抜ける`, en: `The building where the group has lunch, walked through before or after.` },
     addr: `115 Federal Street, Boston, MA 02110`,
     maps: [{ q: `Winthrop Center, 115 Federal Street, Boston, MA 02110` }],
-    visit: { ja: [`12月9日（水） 12:00から13:30。この建物の中のVermilionで昼食`],
-             en: [`Wednesday, December 9, 12:00 to 1:30 PM. Lunch is at Vermilion, inside this building.`] },
+    visit: { ja: [`12月9日（水） 12:00から14:00。この建物の中のVermilionで昼食`],
+             en: [`Wednesday, December 9, 12:00 to 2:00 PM. Lunch is at Vermilion, inside this building.`] },
     why: { ja: `1階が公共の空間になっている例。The Connectorは、市との協定により、週7日、1日16時間以上、一般に開放する義務がある。2024年4月、週末に閉めていたことについて、市の計画開発局が所有者に是正を求めた。民間の建物の中の公共の通路は、義務を文書で定め、守らせて初めて機能する`,
            en: `The ground floor is a public room. Under an agreement with the City, The Connector must stay open to the public seven days a week, at least 16 hours a day. In April 2024 the City's planning agency told the owner to end its weekend closures. A public route through private space works when the duty is written and enforced.` },
     look: { ja: [`昼どきにThe Connectorを使っている人`, `私的な空間と公共の空間の境目`], en: [`Who uses The Connector at lunch`, `Where private and public space meet`] },
@@ -4076,8 +4078,8 @@ STORY['winthrop-center'] = [
         t: { ja: `店名の由来になった、朱色のChihulyの作品`,
              en: `The red-orange Chihuly work that gave the restaurant its name` } },
       { l: { ja: `フェデラル・ストリート側の入口`, en: `The Federal Street entrance` },
-        t: { ja: `13時30分の車の乗車場所。昼食の後、ここから車でハーバード大学へ向かう`,
-             en: `The pick-up point for the 1:30 PM car to Harvard after lunch` } }
+        t: { ja: `14時の車の乗車場所。昼食の後、ここから車でハーバード大学へ向かう`,
+             en: `The pick-up point for the 2:00 PM car to Harvard after lunch` } }
     ] }
   ] },
   { k: 'dev', body: [
@@ -4145,6 +4147,30 @@ function storyHtml(id) {
     });
   });
   return h + '</div>';
+}
+/* December 8: a story page also shows, in full, the question to ask, the key facts, the history and the sources.
+   GUIDE_SKIP lists pages whose stored key facts, history and sources describe an earlier version of the page. */
+var GUIDE_SKIP = ['harvard'];
+function askHtml(p) {
+  var asks = [];
+  if (p.ask) asks.push(p.ask);
+  (p.parts || []).forEach(function (x) { if (x.ask) asks.push(x.ask); });
+  if (!asks.length) return '';
+  return '<div class="ask"><div class="eyebrow">' + esc(ui().askTitle) + '</div>' + asks.map(function (a) { return '<p>' + t(a) + '</p>'; }).join('') + '</div>';
+}
+function guideHtml(id, p) {
+  if (GUIDE_SKIP.indexOf(id) >= 0) return '';
+  var u = ui(), h = '';
+  if (p.key) h += '<h3 class="display st-h">' + esc(u.keyTitle) + '</h3>' + kvHtml(p.key);
+  if (p.history) h += '<h3 class="display st-h">' + esc(u.historyTitle) + '</h3>' + histHtml(p.history);
+  return h ? '<div class="story">' + h + '</div>' : '';
+}
+function srcListHtml(id, p) {
+  if (GUIDE_SKIP.indexOf(id) >= 0 || !p.sources || !p.sources.length) return '';
+  var u = ui();
+  return '<div class="story"><h3 class="display st-h">' + esc(u.sourcesTitle) + '</h3><div class="srcs plain"><p>' + esc(u.sourcesNote) + '</p><ul>' + p.sources.map(function (x) {
+    return '<li lang="en"><a href="' + x.u.replace(/&/g, '&amp;').replace(/"/g, '%22') + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></li>';
+  }).join('') + '</ul></div></div>';
 }
 function relatedHtml(p) {
   if (!p.related) return '';
@@ -4245,7 +4271,7 @@ function renderSheet() {
   var visit = p.visit ? p.visit[lang] : (p.n ? [p.time ? u.routeDay + (lang === 'ja' ? ' ' : ', ') + p.time[lang] : u.routeDay] : null);
   if (visit) h += '<div class="visit"><div class="eyebrow">' + esc(u.scheduleTitle) + '</div>' + visit.map(function (v) { return '<p>' + esc(v) + '</p>'; }).join('') + '</div>';
   if (STORY[openId]) {
-    h += storyHtml(openId) + relatedHtml(p) + flipHtml(openId);
+    h += storyHtml(openId) + askHtml(p) + guideHtml(openId, p) + relatedHtml(p) + srcListHtml(openId, p) + flipHtml(openId);
     $('sheet-body').innerHTML = h;
     $('sheet').hidden = false;
     return;
